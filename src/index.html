@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <title>StudiaItalia</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1b4f8f" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <script>
+      // Runs before first paint: avoids a theme flash and sends returning visitors to their language.
+      (function () {
+        var read = function (key) {
+          try {
+            return JSON.parse(localStorage.getItem('studia:' + key));
+          } catch (e) {
+            return null;
+          }
+        };
+        var theme = read('theme');
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+        var lang = read('lang');
+        if (location.pathname === '/' && (lang === 'ar' || lang === 'en')) {
+          location.replace('/' + lang);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <app-root></app-root>
+  </body>
+</html>

@@ -1,0 +1,58 @@
+<ng-container *transloco="let t">
+  <section class="border-b border-line bg-primary-tint">
+    <div class="page grid items-center gap-8 py-10 sm:py-14 lg:grid-cols-[3fr_2fr] lg:py-20">
+      <div>
+        <p class="font-semibold text-primary-strong">{{ t('home.eyebrow', years) }}</p>
+        <h1 class="mt-3 text-3xl sm:text-4xl lg:text-5xl">{{ t('home.heading') }}</h1>
+        <p class="mt-4 max-w-prose text-lg text-ink-soft">{{ t('home.lead') }}</p>
+        <a class="button-primary mt-7" [routerLink]="'parcours' | localePath: language()">
+          {{ t('home.cta') }}
+          <app-icon name="arrow" />
+        </a>
+        <p class="mt-6 max-w-prose border-s-4 border-accent ps-4 text-sm text-ink-soft">
+          {{ t('home.rulesNote', years) }}
+        </p>
+      </div>
+
+      <!-- The crossing from Tunis to Italy. It is geography, so it is not mirrored in Arabic. -->
+      <svg
+        viewBox="0 0 320 300"
+        class="mx-auto hidden w-full max-w-sm lg:block"
+        aria-hidden="true"
+        direction="ltr"
+      >
+        <path
+          d="M62 250C40 170 150 190 160 130S220 60 258 52"
+          class="fill-none stroke-primary"
+          stroke-width="4"
+          stroke-linecap="round"
+          stroke-dasharray="2 13"
+        />
+        <circle cx="62" cy="250" r="9" class="fill-surface stroke-primary" stroke-width="4" />
+        <circle cx="258" cy="52" r="13" class="fill-accent" />
+        <text x="84" y="257" class="fill-ink text-xl font-bold">Tunis</text>
+        <text x="258" y="24" text-anchor="middle" class="fill-ink text-xl font-bold">Italia</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="page py-12">
+    <h2 class="text-2xl">{{ t('home.entriesTitle') }}</h2>
+    <ul class="mt-5 grid gap-4 md:grid-cols-3">
+      @for (entry of entries; track entry.id) {
+        <li>
+          <a
+            class="flex h-full flex-col rounded-card border border-line bg-surface p-5 hover:border-primary"
+            [routerLink]="entry.page | localePath: language()"
+          >
+            <h3 class="flex items-center justify-between gap-3 text-xl">
+              {{ t('nav.' + entry.id) }}
+              <app-icon name="arrow" class="text-primary" />
+            </h3>
+            <p class="mt-2 text-ink-soft">{{ t('home.entries.' + entry.id) }}</p>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+</ng-container>

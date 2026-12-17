@@ -1,0 +1,14 @@
+<a
+  *transloco="let t"
+  href="#main"
+  class="button-primary sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-2 focus:z-30"
+  (click)="skipToContent($event)"
+  >{{ t('common.skipToContent') }}</a
+>
+<app-header />
+<app-breadcrumb />
+<main #main id="main" tabindex="-1" class="flex-1">
+  <router-outlet />
+</main>
+<app-footer />
+<app-back-to-top />

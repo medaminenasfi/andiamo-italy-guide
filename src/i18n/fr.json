@@ -1,0 +1,105 @@
+{
+  "common": {
+    "skipToContent": "Aller au contenu",
+    "backToTop": "Retour en haut",
+    "toggleTheme": "Changer de thème (clair ou sombre)",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "menu": "Menu",
+    "mainNavigation": "Navigation principale",
+    "breadcrumb": "Fil d’Ariane",
+    "language": "Langue",
+    "home": "Accueil"
+  },
+  "nav": {
+    "before": "Avant le visa",
+    "find": "Trouver un programme",
+    "after": "Après l’arrivée",
+    "resources": "Ressources"
+  },
+  "footer": {
+    "disclaimerTitle": "Guide indépendant, non officiel",
+    "disclaimer": "Les règles, les frais et les délais changent chaque année. Vérifiez toujours auprès de votre université, de l’Ambassade d’Italie et d’Almaviva avant d’agir.",
+    "rules": "Règles de référence : {{rules}}, à confirmer pour {{year}}."
+  },
+  "home": {
+    "eyebrow": "Pour préparer la rentrée {{year}}",
+    "heading": "Étudier en Italie depuis la Tunisie, étape par étape",
+    "lead": "De la première candidature à vos premiers mois sur place : les démarches, les documents, et tout ce qui vous attend après le visa.",
+    "cta": "Voir le parcours",
+    "rulesNote": "Les règles affichées sont les dernières publiées ({{rules}}). Confirmez-les pour {{year}} avant de déposer un dossier.",
+    "entriesTitle": "Où en êtes-vous ?",
+    "entries": {
+      "before": "Déclaration de valeur, Universitaly, garant, dossier de visa : chaque étape avec ses documents.",
+      "find": "Filtrez les programmes par langue, domaine, ville et frais de candidature.",
+      "after": "Permesso di soggiorno, codice fiscale, logement, banque : vos premières semaines sans panique."
+    }
+  },
+  "comingSoon": {
+    "heading": "Cette page est en préparation",
+    "text": "Son contenu sera publié une fois les informations relues.",
+    "back": "Retour à l’accueil"
+  },
+  "notFound": {
+    "text": "L’adresse est peut-être incorrecte, ou la page a été déplacée.",
+    "back": "Retour à l’accueil"
+  },
+  "pages": {
+    "home": {
+      "title": "Étudier en Italie depuis la Tunisie",
+      "description": "Guide indépendant pour les étudiants tunisiens : candidature, visa, logement et premières démarches en Italie. Préparez la rentrée {{year}}."
+    },
+    "parcours": {
+      "title": "Parcours",
+      "description": "Toutes les étapes pour étudier en Italie depuis la Tunisie, de la traduction des diplômes au visa."
+    },
+    "checklists": {
+      "title": "Checklists",
+      "description": "Les documents et démarches à cocher : candidature, bourse et foyer, visa, arrivée en Italie."
+    },
+    "garant": {
+      "title": "Garant",
+      "description": "Qui peut être votre garant et quels documents réunir selon sa situation."
+    },
+    "dates-limites": {
+      "title": "Dates limites",
+      "description": "Les dates clés de la candidature, du visa et de l’inscription en Italie."
+    },
+    "programmes": {
+      "title": "Programmes",
+      "description": "Trouvez un programme universitaire en Italie par langue, domaine, ville et frais."
+    },
+    "apres-arrivee": {
+      "title": "Après l’arrivée",
+      "description": "Permesso di soggiorno, codice fiscale, santé, banque et transport : vos démarches en Italie."
+    },
+    "logement": {
+      "title": "Logement",
+      "description": "Types de location, vocabulaire italien et signes d’arnaque pour se loger en Italie."
+    },
+    "villes": {
+      "title": "Villes",
+      "description": "Transport, coût de la vie et adresses utiles dans les villes étudiantes italiennes."
+    },
+    "budget": {
+      "title": "Budget",
+      "description": "Estimez votre budget mensuel d’étudiant en Italie."
+    },
+    "lexique": {
+      "title": "Lexique",
+      "description": "Les mots des démarches en italien, français et arabe."
+    },
+    "faq": {
+      "title": "FAQ",
+      "description": "Les questions fréquentes des étudiants tunisiens qui partent en Italie."
+    },
+    "a-propos": {
+      "title": "À propos et sources",
+      "description": "Sources, dates de vérification et avertissement de ce guide indépendant."
+    },
+    "notFound": {
+      "title": "Page introuvable",
+      "description": "Cette page n’existe pas."
+    }
+  }
+}

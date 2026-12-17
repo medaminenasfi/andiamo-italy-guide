@@ -1,0 +1,184 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+@import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Design tokens. Colours are semantic: each one switches value with the theme. */
+:root {
+  --canvas: #f4f7fa;
+  --surface: #ffffff;
+  --sunken: #e8eef4;
+  --ink: #12263a;
+  --ink-soft: #465a6e;
+  --line: #cbd6e1;
+  --control: #74879a;
+  --primary: #1b4f8f;
+  --primary-strong: #123a6c;
+  --on-primary: #ffffff;
+  --primary-tint: #e3edf8;
+  --accent: #f0b23e;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --canvas: #0d1823;
+  --surface: #15232f;
+  --sunken: #1d2f3e;
+  --ink: #e9f0f6;
+  --ink-soft: #a9bac9;
+  --line: #2f4557;
+  --control: #7b91a4;
+  --primary: #8fc0f5;
+  --primary-strong: #b9d8fa;
+  --on-primary: #0d1823;
+  --primary-tint: #1b3550;
+  --accent: #f0b23e;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-on-primary: var(--on-primary);
+  --color-primary-tint: var(--primary-tint);
+  --color-accent: var(--accent);
+}
+
+@theme {
+  --font-sans: 'Inter Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --radius-control: 0.5rem;
+  --radius-card: 0.875rem;
+  --container-page: 72rem;
+  --spacing-touch: 2.75rem; /* 44px: minimum touch target */
+}
+
+@layer base {
+  html {
+    scroll-padding-block-start: 5rem;
+    overflow-wrap: anywhere;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-base leading-relaxed text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-bold leading-tight;
+    text-wrap: balance;
+  }
+
+  /* Arabic glyphs are taller and joined: more leading, never letter-spacing. */
+  :lang(ar) {
+    letter-spacing: 0;
+  }
+
+  html[lang='ar'] body {
+    @apply leading-loose;
+  }
+
+  html[lang='ar'] :is(h1, h2, h3) {
+    @apply leading-snug;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-2 outline-primary;
+  }
+
+  main:focus-visible {
+    outline: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      /* !important: must beat every component transition to honour the user's setting. */
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  @media print {
+    :root,
+    :root[data-theme='dark'] {
+      --canvas: #ffffff;
+      --surface: #ffffff;
+      --ink: #000000;
+      --ink-soft: #333333;
+      --line: #999999;
+      color-scheme: light;
+    }
+  }
+}
+
+@layer components {
+  .page {
+    @apply mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8;
+  }
+
+  .icon-button {
+    @apply inline-flex size-touch shrink-0 items-center justify-center rounded-control text-ink hover:bg-sunken;
+  }
+
+  .button-primary {
+    @apply inline-flex min-h-touch items-center justify-center gap-2 rounded-control bg-primary px-5 py-2 font-semibold text-on-primary hover:bg-primary-strong;
+  }
+}
+
+/* Side drawer: native <dialog> sliding in from the inline-end edge. */
+@layer components {
+  .drawer {
+    --drawer-offset: 100%;
+    @apply m-0 ms-auto h-dvh max-h-none w-[min(22rem,88vw)] max-w-none overflow-y-auto bg-surface text-ink;
+    translate: var(--drawer-offset) 0;
+    transition:
+      translate 220ms ease-out,
+      overlay 220ms allow-discrete,
+      display 220ms allow-discrete;
+  }
+
+  [dir='rtl'] .drawer {
+    --drawer-offset: -100%;
+  }
+
+  .drawer[open] {
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .drawer[open] {
+      translate: var(--drawer-offset) 0;
+    }
+  }
+
+  .drawer::backdrop {
+    background: rgb(8 18 28 / 0.55);
+  }
+
+  html:has(.drawer[open]) {
+    overflow: hidden;
+  }
+}

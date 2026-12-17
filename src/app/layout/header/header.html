@@ -1,0 +1,40 @@
+<header *transloco="let t" class="border-b border-line bg-surface">
+  <div class="page flex min-h-16 items-center gap-1">
+    <a
+      class="me-auto inline-flex min-h-touch items-center gap-2 font-bold"
+      [routerLink]="'' | localePath: language()"
+    >
+      <img src="favicon.svg" alt="" width="28" height="28" class="hidden min-[360px]:block" />
+      <span dir="ltr">{{ siteName }}</span>
+    </a>
+
+    <nav class="hidden lg:block" [attr.aria-label]="t('common.mainNavigation')">
+      <ul class="flex items-center">
+        @for (page of pages; track page) {
+          <li>
+            <a
+              class="flex min-h-touch items-center rounded-control px-3 hover:bg-sunken"
+              routerLinkActive="bg-primary-tint font-semibold text-primary-strong"
+              ariaCurrentWhenActive="page"
+              [routerLink]="page | localePath: language()"
+              >{{ t('pages.' + page + '.title') }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <app-language-switcher role="group" [attr.aria-label]="t('common.language')" />
+    <app-theme-toggle class="hidden sm:block" />
+    <button
+      type="button"
+      class="icon-button"
+      aria-haspopup="dialog"
+      [attr.aria-label]="t('common.openMenu')"
+      (click)="drawer.open()"
+    >
+      <app-icon name="menu" />
+    </button>
+  </div>
+</header>
+<app-drawer #drawer />

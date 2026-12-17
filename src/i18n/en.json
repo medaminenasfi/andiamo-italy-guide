@@ -1,0 +1,105 @@
+{
+  "common": {
+    "skipToContent": "Skip to content",
+    "backToTop": "Back to top",
+    "toggleTheme": "Switch theme (light or dark)",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu",
+    "mainNavigation": "Main navigation",
+    "breadcrumb": "Breadcrumb",
+    "language": "Language",
+    "home": "Home"
+  },
+  "nav": {
+    "before": "Before the visa",
+    "find": "Find a program",
+    "after": "After you arrive",
+    "resources": "Resources"
+  },
+  "footer": {
+    "disclaimerTitle": "Independent guide, not official",
+    "disclaimer": "Rules, fees and deadlines change every year. Always check with your university, the Italian Embassy and Almaviva before you act.",
+    "rules": "Reference rules: {{rules}}, to be confirmed for {{year}}."
+  },
+  "home": {
+    "eyebrow": "For students starting in {{year}}",
+    "heading": "Study in Italy from Tunisia, step by step",
+    "lead": "From your first application to your first months there: the procedures, the documents, and everything that comes after the visa.",
+    "cta": "See the steps",
+    "rulesNote": "The rules shown are the latest published ones ({{rules}}). Confirm them for {{year}} before you submit anything.",
+    "entriesTitle": "Where are you now?",
+    "entries": {
+      "before": "Declaration of value, Universitaly, guarantor, visa file: each step with its documents.",
+      "find": "Filter programs by language, field, city and application fee.",
+      "after": "Residence permit, tax code, housing, bank: your first weeks without the panic."
+    }
+  },
+  "comingSoon": {
+    "heading": "This page is being prepared",
+    "text": "It will be published once the information has been reviewed.",
+    "back": "Back to home"
+  },
+  "notFound": {
+    "text": "The address may be wrong, or the page has moved.",
+    "back": "Back to home"
+  },
+  "pages": {
+    "home": {
+      "title": "Study in Italy from Tunisia",
+      "description": "Independent guide for Tunisian students: application, visa, housing and first steps in Italy. Get ready for {{year}}."
+    },
+    "parcours": {
+      "title": "Step by step",
+      "description": "Every step to study in Italy from Tunisia, from translating diplomas to the visa."
+    },
+    "checklists": {
+      "title": "Checklists",
+      "description": "Documents and tasks to tick off: application, scholarship and housing, visa, arrival in Italy."
+    },
+    "garant": {
+      "title": "Guarantor",
+      "description": "Who can be your guarantor and which documents to collect for their situation."
+    },
+    "dates-limites": {
+      "title": "Deadlines",
+      "description": "Key dates for applications, the visa and enrolment in Italy."
+    },
+    "programmes": {
+      "title": "Programs",
+      "description": "Find a university program in Italy by language, field, city and fee."
+    },
+    "apres-arrivee": {
+      "title": "After you arrive",
+      "description": "Residence permit, tax code, health, bank and transport: your paperwork in Italy."
+    },
+    "logement": {
+      "title": "Housing",
+      "description": "Rental types, Italian vocabulary and scam warning signs for finding housing in Italy."
+    },
+    "villes": {
+      "title": "Cities",
+      "description": "Transport, cost of living and useful places in Italian student cities."
+    },
+    "budget": {
+      "title": "Budget",
+      "description": "Estimate your monthly student budget in Italy."
+    },
+    "lexique": {
+      "title": "Glossary",
+      "description": "The words you need for paperwork, in Italian, French and Arabic."
+    },
+    "faq": {
+      "title": "FAQ",
+      "description": "Frequent questions from Tunisian students going to Italy."
+    },
+    "a-propos": {
+      "title": "About and sources",
+      "description": "Sources, verification dates and disclaimer for this independent guide."
+    },
+    "notFound": {
+      "title": "Page not found",
+      "description": "This page does not exist."
+    }
+  }
+}
