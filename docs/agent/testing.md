@@ -1,0 +1,25 @@
+# Testing
+
+## Commands
+
+- `npm test`: unit (Vitest), files `src/**/*.spec.ts`
+- `npm run build && npm run e2e`: Playwright on the production build, files `e2e/`
+- First time: `npx playwright install chromium`
+- Stale results: stop any preview server on 4300 and rebuild
+
+## What to test
+
+- Unit: every service, key components, data files against their schema
+- e2e per page and language: one h1, no console error or warning, no overflow at 9 widths (`e2e/pages.spec.ts`)
+- e2e: axe in light and dark, touch targets ≥ 44px, keyboard flows
+- New page: add its path to `PAGES` in `e2e/pages.spec.ts`
+- Look at screenshots at QA sizes, in fr and ar
+
+## Gotchas
+
+- App tests use `localizationProviders` + `provideRouter`, not `appConfig` (its blocking navigation hangs)
+
+## Targets
+
+- Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 95
+- Initial bundle: warning 400 kB, error 500 kB raw (`angular.json`)
