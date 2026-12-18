@@ -1,6 +1,6 @@
 # Phases
 
-**Now: Phase 2 done. Phase 3 is next.** Section numbers (§) refer to `content/source/guide-etudes-italie-tunisie.md`.
+**Now: Phase 4 done. Phase 5 is next.** Section numbers (§) refer to `content/source/guide-etudes-italie-tunisie.md`.
 
 ## Phase 0: Plan ✅
 
@@ -46,21 +46,21 @@ Home:
 
 - [x] Timeline preview and key dates
 
-## Phase 3: Checklists and Garant ⏳ next
+## Phase 3: Checklists and Garant ✅
 
-- [ ] §16 checklists: avant la candidature, candidature, bourse/foyer, visa, arrivée
-- [ ] Tickable scam red-flags list on Logement
-- [ ] Progress bars, saved on the device, reset with confirmation, print, text export
-- [ ] §8.2 guarantor documents by profile: salarié, retraité, commerçant; family up to the 4th degree or recognised institution
+- [x] §16 checklists: avant la candidature, candidature, bourse/foyer, visa, arrivée
+- [x] Tickable scam red-flags list on Logement
+- [x] Progress bars, saved on the device, reset with confirmation, print, text export
+- [x] §8.2 guarantor documents by profile: salarié, retraité, commerçant; family up to the 4th degree or recognised institution
 
-## Phase 4: Programmes and Dates limites
+## Phase 4: Programmes and Dates limites ✅
 
-- [ ] §15 five universities with fee and portal, marked À vérifier
-- [ ] Research 20 to 30 programs on official sites, reviewed by the owner
-- [ ] Filters, search, sort, favourites, shareable links
-- [ ] Dated rules from §1 and §9 (30/11/2026, 31/01/2027), labelled 2026/27; `.ics` export
+- [x] §15 five universities with fee and portal, marked À vérifier; official fee shown beside it when found
+- [x] 24 programs researched on official sites (Pavia, Ca' Foscari, Messina); owner review pending (`docs/TODO-CONTENT.md`)
+- [x] Filters, search, sort, favourites, shareable links
+- [x] Dated rules from §1 and §9 (30/11/2026, 31/01/2027), labelled 2026/27; university calendars 2027/28; `.ics` export
 
-## Phase 5: Remaining pages
+## Phase 5: Remaining pages ⏳ next
 
 - [ ] Budget: editable amounts, researched costs, 783,06 €/month reference (§8.2)
 - [ ] Lexique: intro "Lexique rapide" and terms used across the guide

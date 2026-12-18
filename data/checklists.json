@@ -1,0 +1,553 @@
+[
+  {
+    "id": "avant-candidature",
+    "title": {
+      "fr": "Avant la candidature",
+      "ar": "قبل الترشح",
+      "en": "Before you apply"
+    },
+    "items": [
+      {
+        "id": "diplomes-traduits",
+        "label": {
+          "fr": "Diplômes traduits",
+          "ar": "ترجمة الشهادات",
+          "en": "Diplomas translated"
+        },
+        "details": {
+          "fr": "Bac, et Licence pour un Master",
+          "ar": "البكالوريا، والإجازة لمن يترشح للماجستير",
+          "en": "Baccalaureate, plus Bachelor’s for a Master’s"
+        },
+        "page": "parcours/traduction-diplomes",
+        "required": true,
+        "status": "testimony"
+      },
+      {
+        "id": "compte-prenotami",
+        "label": {
+          "fr": "Compte Prenot@mi créé",
+          "ar": "إنشاء حساب على Prenot@mi",
+          "en": "Prenot@mi account created"
+        },
+        "page": "parcours/declaration-de-valeur",
+        "required": true,
+        "status": "testimony"
+      },
+      {
+        "id": "rendez-vous-dov",
+        "label": {
+          "fr": "Rendez-vous obtenu pour la déclaration de valeur",
+          "ar": "الحصول على موعد تصريح القيمة",
+          "en": "Declaration of value appointment booked"
+        },
+        "page": "parcours/declaration-de-valeur",
+        "required": true,
+        "status": "testimony"
+      },
+      {
+        "id": "programme-choisi",
+        "label": {
+          "fr": "Programme choisi et conditions lues",
+          "ar": "اختيار البرنامج وقراءة شروطه",
+          "en": "Program chosen and requirements read"
+        },
+        "page": "parcours/choisir-programme",
+        "required": true,
+        "status": "testimony"
+      },
+      {
+        "id": "test-reserve",
+        "label": {
+          "fr": "Test de langue ou TOLC réservé",
+          "ar": "حجز اختبار اللغة أو TOLC",
+          "en": "Language test or TOLC booked"
+        },
+        "page": "parcours/tests",
+        "required": true,
+        "status": "testimony"
+      }
+    ]
+  },
+  {
+    "id": "candidature",
+    "title": {
+      "fr": "Candidature",
+      "ar": "الترشح",
+      "en": "Application"
+    },
+    "items": [
+      {
+        "id": "candidature-envoyee",
+        "label": {
+          "fr": "Candidature envoyée sur le portail de l’université",
+          "ar": "إرسال الترشح عبر موقع الجامعة",
+          "en": "Application sent on the university portal"
+        },
+        "page": "parcours/candidature-universitaly",
+        "required": true,
+        "status": "testimony"
+      },
+      {
+        "id": "admission-recue",
+        "label": {
+          "fr": "Admission reçue",
+          "ar": "الحصول على القبول",
+          "en": "Admission received"
+        },
+        "required": true,
+        "status": "testimony"
+      },
+      {
+        "id": "pre-inscription",
+        "label": {
+          "fr": "Pré-inscription Universitaly faite",
+          "ar": "إتمام التسجيل الأولي في Universitaly",
+          "en": "Universitaly pre-enrolment done"
+        },
+        "details": {
+          "fr": "Un seul programme possible",
+          "ar": "برنامج واحد فقط",
+          "en": "One program only"
+        },
+        "page": "parcours/candidature-universitaly",
+        "required": true,
+        "status": "testimony"
+      },
+      {
+        "id": "lettre-verifiee",
+        "label": {
+          "fr": "Lettre de pré-inscription vérifiée, sans erreur",
+          "ar": "التثبت من رسالة التسجيل الأولي وخلوها من الأخطاء",
+          "en": "Pre-enrolment letter checked for mistakes"
+        },
+        "required": true,
+        "status": "testimony"
+      }
+    ]
+  },
+  {
+    "id": "bourse-foyer",
+    "title": {
+      "fr": "Bourse et foyer",
+      "ar": "المنحة والسكن الجامعي",
+      "en": "Scholarship and housing"
+    },
+    "items": [
+      {
+        "id": "impots",
+        "label": {
+          "fr": "Déclarations d’impôts du père et de la mère",
+          "ar": "التصريح الجبائي للأب والأم",
+          "en": "Tax returns of father and mother"
+        },
+        "page": "parcours/bourse-foyer",
+        "required": true,
+        "status": "unverified"
+      },
+      {
+        "id": "propriete",
+        "label": {
+          "fr": "Certificats de propriété ou de non-propriété",
+          "ar": "شهادات الملكية أو عدم الملكية",
+          "en": "Certificates of property or of no property"
+        },
+        "page": "parcours/bourse-foyer",
+        "required": true,
+        "status": "testimony"
+      },
+      {
+        "id": "vie-collective",
+        "label": {
+          "fr": "Attestation de vie collective",
+          "ar": "شهادة الحياة الجماعية",
+          "en": "Family composition certificate"
+        },
+        "page": "parcours/bourse-foyer",
+        "required": true,
+        "status": "unverified"
+      },
+      {
+        "id": "bourse-traduite",
+        "label": {
+          "fr": "Tous les documents traduits",
+          "ar": "ترجمة كل الوثائق",
+          "en": "All documents translated"
+        },
+        "required": true,
+        "status": "testimony"
+      },
+      {
+        "id": "bourse-envoyee",
+        "label": {
+          "fr": "Dossier envoyé avant la date limite de la région",
+          "ar": "إرسال الملف قبل الأجل الذي تحدده الجهة",
+          "en": "File sent before the region’s deadline"
+        },
+        "required": true,
+        "status": "testimony"
+      }
+    ]
+  },
+  {
+    "id": "visa",
+    "title": {
+      "fr": "Visa",
+      "ar": "التأشيرة",
+      "en": "Visa"
+    },
+    "items": [
+      {
+        "id": "pre-inscription-transmise",
+        "label": {
+          "fr": "Pré-inscription validée et transmise par l’université",
+          "ar": "مصادقة الجامعة على التسجيل الأولي وإرساله",
+          "en": "Pre-enrolment validated and sent by the university"
+        },
+        "page": "parcours/candidature-universitaly",
+        "required": true,
+        "status": "official"
+      },
+      {
+        "id": "email-almaviva",
+        "label": {
+          "fr": "E-mail d’Almaviva reçu avec la date du rendez-vous",
+          "ar": "استلام رسالة ألمافيفا مع تاريخ الموعد",
+          "en": "Almaviva email received with the appointment date"
+        },
+        "details": {
+          "fr": "La date ne peut pas être modifiée",
+          "ar": "لا يمكن تغيير التاريخ",
+          "en": "The date cannot be changed"
+        },
+        "page": "parcours/rendez-vous-visa",
+        "required": true,
+        "status": "official"
+      },
+      {
+        "id": "formulaire",
+        "label": {
+          "fr": "Formulaire de visa rempli et signé",
+          "ar": "تعبئة استمارة التأشيرة وإمضاؤها",
+          "en": "Visa form completed and signed"
+        },
+        "page": "parcours/dossier-visa",
+        "required": true,
+        "status": "official"
+      },
+      {
+        "id": "passeport-photo",
+        "label": {
+          "fr": "Passeport et photo",
+          "ar": "جواز السفر والصورة",
+          "en": "Passport and photo"
+        },
+        "details": {
+          "fr": "Passeport valide plus de 15 mois, photo aux normes ICAO",
+          "ar": "جواز صالح لأكثر من 15 شهرًا، وصورة مطابقة لمعايير ICAO",
+          "en": "Passport valid for over 15 months, photo to ICAO standards"
+        },
+        "page": "parcours/dossier-visa",
+        "required": true,
+        "status": "official"
+      },
+      {
+        "id": "lettre-x2",
+        "label": {
+          "fr": "Lettre de pré-inscription en 2 exemplaires",
+          "ar": "رسالة التسجيل الأولي في نسختين",
+          "en": "Two copies of the pre-enrolment letter"
+        },
+        "page": "parcours/dossier-visa",
+        "required": true,
+        "status": "official"
+      },
+      {
+        "id": "diplome",
+        "label": {
+          "fr": "Diplôme original et copie",
+          "ar": "الشهادة الأصلية ونسخة منها",
+          "en": "Original diploma and a copy"
+        },
+        "details": {
+          "fr": "Traduit et légalisé, avec la DoV ou la CIMEA si l’université l’exige",
+          "ar": "مترجمة ومصادق عليها، مع تصريح القيمة أو CIMEA إذا طلبتها الجامعة",
+          "en": "Translated and legalised, with the DoV or CIMEA if the university requires it"
+        },
+        "page": "parcours/dossier-visa",
+        "required": true,
+        "status": "official"
+      },
+      {
+        "id": "langue",
+        "label": {
+          "fr": "Certificat de langue",
+          "ar": "شهادة اللغة",
+          "en": "Language certificate"
+        },
+        "details": {
+          "fr": "Italien B2 minimum, ou anglais pour un programme en anglais",
+          "ar": "الإيطالية بمستوى B2 على الأقل، أو الإنجليزية لبرنامج بالإنجليزية",
+          "en": "Italian B2 or above, or English for a program in English"
+        },
+        "page": "parcours/tests",
+        "required": true,
+        "status": "official"
+      },
+      {
+        "id": "test-aptitude",
+        "label": {
+          "fr": "Test d’aptitude, si l’université l’exige",
+          "ar": "اختبار القبول إذا طلبته الجامعة",
+          "en": "Admission test, if the university requires it"
+        },
+        "page": "parcours/dossier-visa",
+        "required": true,
+        "status": "official"
+      },
+      {
+        "id": "billet-logement",
+        "label": {
+          "fr": "Billet aller-retour et preuve de logement",
+          "ar": "تذكرة ذهاب وإياب وإثبات السكن",
+          "en": "Return ticket and proof of accommodation"
+        },
+        "page": "parcours/dossier-visa",
+        "required": true,
+        "status": "official"
+      },
+      {
+        "id": "assurance",
+        "label": {
+          "fr": "Assurance santé de 365 jours",
+          "ar": "تأمين صحي لمدة 365 يومًا",
+          "en": "365-day health insurance"
+        },
+        "details": {
+          "fr": "Avec la déclaration « sans limitation »",
+          "ar": "مع تصريح «دون تحديد»",
+          "en": "With the “no limitation” statement"
+        },
+        "page": "parcours/dossier-visa",
+        "required": true,
+        "status": "official"
+      },
+      {
+        "id": "blocage",
+        "label": {
+          "fr": "Attestation de blocage et RIB, en original",
+          "ar": "شهادة تجميد المبلغ وكشف الهوية البنكية، أصلية",
+          "en": "Blocked-funds certificate and bank details, originals"
+        },
+        "details": {
+          "fr": "Au moins 10 179,85 €, signée et tamponnée",
+          "ar": "10179,85 يورو على الأقل، ممضاة ومختومة",
+          "en": "At least €10,179.85, signed and stamped"
+        },
+        "page": "parcours/dossier-visa",
+        "required": true,
+        "status": "official"
+      },
+      {
+        "id": "prise-en-charge",
+        "label": {
+          "fr": "Prise en charge",
+          "ar": "التزام بالكفالة",
+          "en": "Sponsorship letter"
+        },
+        "details": {
+          "fr": "Parents ou famille jusqu’au 4ᵉ degré",
+          "ar": "الوالدان أو العائلة حتى الدرجة الرابعة",
+          "en": "Parents or family up to the 4th degree"
+        },
+        "page": "garant",
+        "required": true,
+        "status": "official"
+      },
+      {
+        "id": "documents-garant",
+        "label": {
+          "fr": "Documents du garant",
+          "ar": "وثائق الكفيل",
+          "en": "Guarantor’s documents"
+        },
+        "page": "garant",
+        "required": true,
+        "status": "official"
+      },
+      {
+        "id": "naissance-famille",
+        "label": {
+          "fr": "Extrait de naissance et certificat de famille",
+          "ar": "مضمون الولادة وشهادة العائلة",
+          "en": "Birth certificate and family certificate"
+        },
+        "details": {
+          "fr": "Originaux apostillés et traduits",
+          "ar": "أصلية، مع الأبوستيل والترجمة",
+          "en": "Originals, with apostille and translation"
+        },
+        "page": "parcours/dossier-visa",
+        "required": true,
+        "status": "official"
+      },
+      {
+        "id": "socio-economique",
+        "label": {
+          "fr": "Attestation de situation socio-économique",
+          "ar": "شهادة الوضعية الاجتماعية والاقتصادية",
+          "en": "Certificate of socio-economic situation"
+        },
+        "details": {
+          "fr": "Délivrée par le ministère tunisien compétent",
+          "ar": "تسلمها الوزارة التونسية المختصة",
+          "en": "Issued by the relevant Tunisian ministry"
+        },
+        "page": "parcours/dossier-visa",
+        "required": true,
+        "status": "official"
+      },
+      {
+        "id": "tout-traduit",
+        "label": {
+          "fr": "Documents traduits en italien et apostillés",
+          "ar": "ترجمة الوثائق إلى الإيطالية مع الأبوستيل",
+          "en": "Documents translated into Italian with apostille"
+        },
+        "page": "parcours/dossier-visa",
+        "required": true,
+        "status": "official"
+      },
+      {
+        "id": "motivation",
+        "label": {
+          "fr": "Lettre de motivation",
+          "ar": "رسالة التحفيز",
+          "en": "Motivation letter"
+        },
+        "page": "parcours/dossier-visa",
+        "required": false,
+        "status": "official"
+      }
+    ]
+  },
+  {
+    "id": "arrivee",
+    "title": {
+      "fr": "Arrivée en Italie",
+      "ar": "الوصول إلى إيطاليا",
+      "en": "Arrival in Italy"
+    },
+    "items": [
+      {
+        "id": "kit-permesso",
+        "label": {
+          "fr": "Kit du permesso déposé dans les 8 jours",
+          "ar": "إيداع ملف تصريح الإقامة خلال 8 أيام",
+          "en": "Permesso kit submitted within 8 days"
+        },
+        "details": {
+          "fr": "Gardez la ricevuta (le reçu)",
+          "ar": "احتفظ بالوصل (ricevuta)",
+          "en": "Keep the ricevuta (receipt)"
+        },
+        "page": "apres-arrivee/permesso-di-soggiorno",
+        "required": true,
+        "status": "official"
+      },
+      {
+        "id": "rester-italie",
+        "label": {
+          "fr": "Premier permesso reçu avant de quitter l’Italie",
+          "ar": "استلام أول تصريح إقامة قبل مغادرة إيطاليا",
+          "en": "First permesso received before leaving Italy"
+        },
+        "page": "apres-arrivee/permesso-di-soggiorno",
+        "required": true,
+        "status": "official"
+      },
+      {
+        "id": "inscrit-universitaly",
+        "label": {
+          "fr": "Inscription Universitaly à jour avant la date fixée",
+          "ar": "إتمام التسجيل في Universitaly قبل التاريخ المحدد",
+          "en": "Enrolled on Universitaly before the set date"
+        },
+        "details": {
+          "fr": "Sinon le visa est révoqué. Pour 2026/27 : 31 janvier 2027",
+          "ar": "وإلا تُلغى التأشيرة. لسنة 2026/27: 31 جانفي 2027",
+          "en": "Otherwise the visa is revoked. For 2026/27: 31 January 2027"
+        },
+        "page": "apres-arrivee",
+        "required": true,
+        "status": "official"
+      },
+      {
+        "id": "questura",
+        "label": {
+          "fr": "Rendez-vous à la Questura",
+          "ar": "موعد Questura",
+          "en": "Questura appointment"
+        },
+        "page": "apres-arrivee/permesso-di-soggiorno",
+        "required": true,
+        "status": "testimony"
+      },
+      {
+        "id": "codice-fiscale",
+        "label": {
+          "fr": "Codice fiscale obtenu",
+          "ar": "الحصول على الرقم الجبائي",
+          "en": "Codice fiscale obtained"
+        },
+        "page": "apres-arrivee/codice-fiscale",
+        "required": true,
+        "status": "testimony"
+      },
+      {
+        "id": "inscription",
+        "label": {
+          "fr": "Inscription définitive à l’université",
+          "ar": "التسجيل النهائي في الجامعة",
+          "en": "Final university enrolment"
+        },
+        "page": "apres-arrivee/inscription-universite",
+        "required": true,
+        "status": "testimony"
+      },
+      {
+        "id": "adresse",
+        "label": {
+          "fr": "Logement avec une adresse légale",
+          "ar": "سكن بعنوان قانوني",
+          "en": "Housing with a legal address"
+        },
+        "page": "logement",
+        "required": true,
+        "status": "testimony"
+      },
+      {
+        "id": "sante",
+        "label": {
+          "fr": "Assurance santé ou SSN",
+          "ar": "التأمين الصحي أو SSN",
+          "en": "Health insurance or SSN"
+        },
+        "page": "apres-arrivee/sante",
+        "required": true,
+        "status": "unverified"
+      },
+      {
+        "id": "sim-banque",
+        "label": {
+          "fr": "SIM et compte bancaire",
+          "ar": "شريحة هاتف وحساب بنكي",
+          "en": "SIM card and bank account"
+        },
+        "page": "apres-arrivee/banque-et-sim",
+        "required": true,
+        "status": "testimony"
+      }
+    ]
+  }
+]

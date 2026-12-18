@@ -18,6 +18,7 @@
 ## Gotchas
 
 - App tests use `localizationProviders` + `provideRouter`, not `appConfig` (its blocking navigation hangs)
+- e2e: a select or a link query changed before hydration is reset by it; retry with `expect(...).toPass()` or wait for a post-hydration `href`
 
 ## Targets
 

@@ -1,0 +1,47 @@
+<div *transloco="let t" class="page py-6">
+  <app-page-header [page]="content()" />
+
+  <app-program-filters class="mt-8 block" [cities]="cities()" />
+
+  <section class="mt-10" aria-labelledby="results-title">
+    <h2 id="results-title" class="text-2xl">{{ t('programmesPage.resultsTitle') }}</h2>
+    @if (finder.filters().shared) {
+      <div class="callout callout-info flex-wrap items-center justify-between print:hidden">
+        <p>{{ t('programmesPage.shared') }}</p>
+        <button
+          type="button"
+          class="button-secondary shrink-0"
+          (click)="finder.update({ shared: null })"
+        >
+          {{ t('programmesPage.showAll') }}
+        </button>
+      </div>
+    }
+    <p class="mt-2 text-ink-soft" aria-live="polite">
+      {{
+        t('programmesPage.count', { count: results().length, total: programs().programs.length })
+      }}
+    </p>
+
+    @if (results().length) {
+      <ul class="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        @for (program of results(); track program.id) {
+          @if (universities().get(program.university); as university) {
+            <li class="break-inside-avoid">
+              <app-program-card [program]="program" [university]="university" />
+            </li>
+          }
+        }
+      </ul>
+    } @else {
+      <p class="mt-4 rounded-card bg-sunken p-5">{{ t('programmesPage.none') }}</p>
+    }
+  </section>
+
+  <app-university-cards class="mt-12 block" [universities]="programs().universities" />
+
+  <div class="max-w-3xl">
+    <app-content-body class="mt-12 block" [page]="content()" />
+    <app-verification-note class="mt-10 block" [page]="content()" />
+  </div>
+</div>

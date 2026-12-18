@@ -1,21 +1,10 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { PAGE_IDS } from '../src/app/core/routing/pages';
 import { CONTENT_PATHS } from '../src/generated/content-paths';
 
 const WIDTHS = [320, 360, 390, 414, 768, 1024, 1280, 1440, 1920];
-const PAGES = [
-  '',
-  ...CONTENT_PATHS,
-  'checklists',
-  'garant',
-  'dates-limites',
-  'programmes',
-  'villes',
-  'budget',
-  'lexique',
-  'faq',
-  'a-propos',
-];
+const PAGES = new Set<string>(['', ...CONTENT_PATHS, ...PAGE_IDS]);
 
 for (const language of ['', 'ar', 'en']) {
   for (const page of PAGES) {
@@ -52,6 +41,11 @@ for (const url of [
   '/ar/parcours/rendez-vous-visa',
   '/apres-arrivee',
   '/logement',
+  '/checklists',
+  '/ar/garant',
+  '/programmes',
+  '/ar/programmes',
+  '/dates-limites',
 ]) {
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`${url} has no accessibility violation in ${colorScheme} mode`, async ({ page }) => {
@@ -61,7 +55,7 @@ for (const url of [
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
       await page.locator('header button[aria-haspopup=dialog]').click();
-      await expect(page.locator('dialog')).toBeVisible();
+      await expect(page.locator('dialog.drawer')).toBeVisible();
       expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
     });
   }
@@ -71,6 +65,11 @@ for (const [width, url] of [
   [320, '/'],
   [320, '/parcours/dossier-visa'],
   [1440, '/parcours/dossier-visa'],
+  [320, '/checklists'],
+  [320, '/garant'],
+  [320, '/programmes'],
+  [1440, '/programmes'],
+  [320, '/dates-limites'],
 ] as const) {
   test(`touch targets of ${url} are at least 44px at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
@@ -80,7 +79,8 @@ for (const [width, url] of [
       .locator('a:visible, button:visible, summary:visible')
       .evaluateAll((elements) =>
         elements
-          .filter((element) => !element.matches('.sr-only, .rich-text a'))
+          // Hydration can replace compiled HTML: skip nodes already removed from the page.
+          .filter((element) => element.isConnected && !element.matches('.sr-only, .rich-text a'))
           .map((element) => ({ text: element.textContent, box: element.getBoundingClientRect() }))
           .filter(({ box }) => box.height < 44 || box.width < 44)
           .map(({ text, box }) => `${text?.trim()} ${box.width}x${box.height}`),

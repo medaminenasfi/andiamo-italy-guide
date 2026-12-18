@@ -5,5 +5,4 @@ test-results
 playwright-report
 package-lock.json
 content/source
-docs/guide-etudes-italie-tunisie.md
 src/generated

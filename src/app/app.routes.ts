@@ -15,15 +15,44 @@ const SECTION_PAGES: Partial<Record<ContentPath, Route['loadComponent']>> = {
   parcours: () => import('./features/parcours/parcours').then((m) => m.Parcours),
   'apres-arrivee': () =>
     import('./features/apres-arrivee/apres-arrivee').then((m) => m.ApresArrivee),
+  garant: () => import('./features/garant/garant').then((m) => m.Garant),
+  programmes: () => import('./features/programmes/programmes').then((m) => m.Programmes),
+  'dates-limites': () =>
+    import('./features/dates-limites/dates-limites').then((m) => m.DatesLimites),
 };
 
+const checklists = () => import('../generated/data/checklists').then((m) => m.default);
+const guarantors = () => import('../generated/data/guarantors').then((m) => m.default);
+const programs = () => import('../generated/data/programs').then((m) => m.default);
+const deadlines = () => import('../generated/data/deadlines').then((m) => m.default);
+
 const contentIndex = () => inject(ContentService).index();
+
+const SECTION_DATA: Partial<Record<ContentPath, Route['resolve']>> = {
+  garant: { guarantors },
+  programmes: { programs },
+  'dates-limites': { deadlines, programs },
+};
+
+/** Interactive pages that are not written in Markdown. */
+const TOOL_ROUTES: Routes = [
+  {
+    path: 'checklists',
+    title: 'pages.checklists',
+    resolve: { groups: checklists },
+    loadComponent: () => import('./features/checklists/checklists').then((m) => m.Checklists),
+  },
+];
 
 function contentRoute(path: ContentPath): Route {
   return {
     path,
     pathMatch: 'full',
-    resolve: { content: () => inject(ContentService).page(path), index: contentIndex },
+    resolve: {
+      content: () => inject(ContentService).page(path),
+      index: contentIndex,
+      ...SECTION_DATA[path],
+    },
     loadComponent: SECTION_PAGES[path] ?? contentPage,
   };
 }
@@ -38,7 +67,10 @@ function comingSoon(id: PageId): Route {
 }
 
 function pageRoutes(): Routes {
-  const built: readonly string[] = CONTENT_PATHS;
+  const built = new Set<string | undefined>([
+    ...CONTENT_PATHS,
+    ...TOOL_ROUTES.map(({ path }) => path),
+  ]);
   return [
     {
       path: '',
@@ -48,7 +80,8 @@ function pageRoutes(): Routes {
       loadComponent: () => import('./features/home/home').then((m) => m.Home),
     },
     ...CONTENT_PATHS.map(contentRoute),
-    ...PAGE_IDS.filter((id) => !built.includes(id)).map(comingSoon),
+    ...TOOL_ROUTES,
+    ...PAGE_IDS.filter((id) => !built.has(id)).map(comingSoon),
     // Explicit path so the page is prerendered; the build copies it to 404.html.
     { path: '404', title: 'pages.notFound', data: { noindex: true }, loadComponent: notFound },
     { path: '**', title: 'pages.notFound', data: { noindex: true }, loadComponent: notFound },

@@ -52,7 +52,8 @@
       "enrolment": {
         "when": "31 January 2027",
         "what": "Universitaly enrolment required for 2026/27"
-      }
+      },
+      "all": "All deadlines"
     },
     "steps": {
       "title": "The 8 steps before you leave",
@@ -101,6 +102,123 @@
   },
   "arrivalIndex": {
     "topics": "What you need to do"
+  },
+  "checklists": {
+    "intro": "Tick items as you go. Your progress stays on this device and is never sent.",
+    "progress": "{{done}} of {{total}}",
+    "progressLabel": "Progress: {{group}}",
+    "optional": "Optional",
+    "more": "Learn more",
+    "groups": "The lists",
+    "print": "Print",
+    "export": "Download as text",
+    "reset": "Untick everything",
+    "resetGroup": "Untick this list",
+    "confirmTitle": "Untick these items?",
+    "confirmText": "Ticked items will be cleared on this device. This cannot be undone.",
+    "confirm": "Untick",
+    "cancel": "Cancel"
+  },
+  "garantPage": {
+    "legend": "What is your guarantor’s situation?",
+    "documents": "Documents to collect: {{profile}}",
+    "note": "Indicative list: the Embassy may ask for other documents."
+  },
+  "redFlags": {
+    "none": "No sign ticked. Still visit the place before you pay.",
+    "some": "Signs ticked: {{count}}. Do not send money, and look for another place."
+  },
+  "programs": {
+    "degree": {
+      "bachelor": "Bachelor's",
+      "master": "Master's"
+    },
+    "language": {
+      "it": "Taught in Italian",
+      "en": "Taught in English",
+      "mixed": "Italian and English"
+    },
+    "field": {
+      "computer-science": "Computing, AI and data",
+      "engineering": "Engineering",
+      "economics": "Economics and management",
+      "sciences": "Sciences",
+      "social-sciences": "Humanities and social sciences"
+    },
+    "access": {
+      "open": "Open access",
+      "restricted": "Limited places"
+    },
+    "tests": {
+      "tolc": "TOLC (CISIA)",
+      "tolc-e": "TOLC-E (CISIA)",
+      "tolc-i": "TOLC-I (CISIA)",
+      "sat": "SAT",
+      "entry-test": "University entry test",
+      "assessment": "Knowledge check, not selective",
+      "interview": "Interview",
+      "interview-optional": "Interview or test if the committee asks",
+      "cv": "File review (CV, transcripts)",
+      "italian-b2": "Italian B2 (certificate or test)",
+      "english-b2": "English B2"
+    },
+    "noTests": "Not stated on the official page"
+  },
+  "programmesPage": {
+    "filters": "Filter programmes",
+    "search": "Search",
+    "searchHint": "Programme name, university or city",
+    "degree": "Level",
+    "language": "Teaching language",
+    "field": "Field",
+    "city": "City",
+    "access": "Admission",
+    "sort": "Sort by",
+    "any": "All",
+    "sorts": {
+      "name": "Programme name",
+      "university": "University",
+      "city": "City",
+      "fee": "Application fee"
+    },
+    "favouritesOnly": "Only my favourites",
+    "reset": "Clear filters",
+    "share": "Copy the link to this search",
+    "copied": "Link copied. With “Only my favourites”, it contains your selection.",
+    "copyFailed": "Could not copy. Copy this link: {{url}}",
+    "count": "Programmes shown: {{count}} of {{total}}",
+    "none": "No programme matches. Clear a filter to see more.",
+    "shared": "You are viewing a selection shared with you.",
+    "showAll": "Show all programmes",
+    "favourite": "Add to favourites: {{name}}",
+    "admission": "Admission",
+    "fee": "Application fee",
+    "feeGuide": "{{amount}} (cited in the guide)",
+    "officialPage": "Official page",
+    "dates": "University dates",
+    "read": "Read on the official website on {{date}}",
+    "resultsTitle": "Programmes",
+    "universitiesTitle": "The 5 universities in the guide",
+    "universitiesIntro": "List shared in a Facebook group (section 15 of the guide). Sessions and fees change every year: check the portal.",
+    "guideFee": "Fee cited in the guide: {{amount}}",
+    "officialFee": "Fee on the official website: {{amount}}",
+    "officialFeeYear": "{{year}} fee on the official website: {{amount}}",
+    "portal": "Application portal",
+    "source": "Official source"
+  },
+  "datesPage": {
+    "visaTitle": "Visa and enrolment: {{rules}} rules",
+    "visaIntro": "Latest official dates published. The {{year}} dates are not known yet.",
+    "universitiesTitle": "University calendars",
+    "universitiesIntro": "Dates read on the official websites. They can differ by nationality and programme.",
+    "noDates": "No dates collected here. Check the university portal.",
+    "period": "From {{start}} to {{end}}",
+    "academicYear": "Academic year {{year}}",
+    "add": "Add to calendar",
+    "addAll": "Add all dates to calendar",
+    "addHint": "Downloads an .ics file that Google Calendar, Outlook and phone calendars can open.",
+    "source": "Source",
+    "icsDescription": "Academic year {{year}}. Check the official website before acting: {{url}}"
   },
   "pages": {
     "home": {

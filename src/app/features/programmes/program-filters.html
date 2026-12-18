@@ -1,0 +1,73 @@
+<section
+  *transloco="let t"
+  class="rounded-card border border-line bg-surface p-4 sm:p-5 print:hidden"
+  aria-labelledby="filters-title"
+>
+  <h2 id="filters-title" class="text-xl">{{ t('programmesPage.filters') }}</h2>
+
+  <div class="mt-4 grid grid-cols-2 gap-x-3 gap-y-4 lg:grid-cols-3">
+    <div class="col-span-2 flex flex-col gap-1 lg:col-span-3">
+      <label for="filter-query" class="font-semibold">{{ t('programmesPage.search') }}</label>
+      <input
+        #query
+        id="filter-query"
+        type="search"
+        class="field"
+        [placeholder]="t('programmesPage.searchHint')"
+        [value]="finder.filters().query"
+        (input)="finder.update({ query: query.value })"
+      />
+    </div>
+
+    @for (select of selects(); track select.param) {
+      <div class="flex min-w-0 flex-col gap-1">
+        <label class="font-semibold" [for]="'filter-' + select.param">{{ t(select.label) }}</label>
+        <select
+          #control
+          class="field"
+          [id]="'filter-' + select.param"
+          (change)="finder.setParam(select.param, control.value)"
+        >
+          @if (select.any) {
+            <option value="" [selected]="!select.value">{{ t('programmesPage.any') }}</option>
+          }
+          @for (option of select.options; track option.value) {
+            <option [value]="option.value" [selected]="option.value === select.value">
+              {{ option.translate ? t(option.label) : option.label }}
+            </option>
+          }
+        </select>
+      </div>
+    }
+  </div>
+
+  <label class="choice mt-4 w-fit">
+    <input
+      #favourites
+      type="checkbox"
+      class="checkbox"
+      [checked]="finder.filters().favourites"
+      (change)="finder.update({ favourites: favourites.checked })"
+    />
+    {{ t('programmesPage.favouritesOnly') }}
+  </label>
+
+  <div class="mt-4 flex flex-wrap gap-3">
+    <button type="button" class="button-secondary" (click)="share()">
+      {{ t('programmesPage.share') }}
+    </button>
+    <button type="button" class="button-secondary" (click)="finder.reset(); copy.set(null)">
+      {{ t('programmesPage.reset') }}
+    </button>
+  </div>
+  <p class="mt-3 text-sm" aria-live="polite">
+    @if (copy(); as copy) {
+      @if (copy.ok) {
+        {{ t('programmesPage.copied') }}
+      } @else {
+        {{ t('programmesPage.copyFailed', { url: '' })
+        }}<bdi dir="ltr" class="break-all">{{ copy.url }}</bdi>
+      }
+    }
+  </p>
+</section>

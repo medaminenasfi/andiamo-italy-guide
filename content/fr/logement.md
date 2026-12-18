@@ -26,12 +26,14 @@ La réservation des premiers jours sert aussi de preuve de logement pour [le dos
 
 ## Reconnaître une arnaque
 
-> [!CAUTION] Arrêtez tout si
+Cochez ce que vous constatez dans l'annonce ou les messages.
+
+> [!REDFLAGS]
 >
-> - le prix est trop bas pour le quartier ;
-> - le propriétaire est « à l'étranger » et ne peut pas faire visiter ;
-> - on vous presse de payer par Western Union ou par virement ;
-> - on vous demande un acompte avant la visite.
+> - Le prix est trop bas pour le quartier
+> - Le propriétaire est « à l'étranger » et ne peut pas faire visiter
+> - On vous presse de payer par Western Union ou par virement
+> - On vous demande un acompte avant la visite
 
 **N'envoyez jamais d'acompte** sans avoir vérifié le logement et le propriétaire.
 

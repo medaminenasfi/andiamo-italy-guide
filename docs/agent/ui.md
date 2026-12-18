@@ -19,6 +19,8 @@
 - `localePath` pipe: adds language prefix to links
 - `app-status-badge`, `app-badge-legend`: verification status
 - `content/`: page-header, page-facts, content-body, content-blocks, responsive-table, document-cards, table-of-contents, step-card, step-timeline, verification-note, page-navigation
+- `app-progress-bar`, `app-confirm-dialog`; classes `button-secondary`, `checkbox`, `choice`, `field` (input, select), `text-link` (44px link), `tag`
+- `app-icon [filled]`: solid icon, e.g. a saved favourite star
 - `appRichHtml`: compiled HTML only; localizes internal links
 
 ## Adding a page
@@ -26,6 +28,7 @@
 - Id + menu group: `src/app/core/routing/pages.ts`
 - Route: `src/app/app.routes.ts`; replace `comingSoon(id)`, drop `noindex`
 - Text: `pages.<id>.title` and `.description` (also used for SEO)
+- Tool page: add to `TOOL_ROUTES`; Markdown page with own layout: `SECTION_PAGES`
 - Guide page: only add `content/fr/<path>.md`; route and menu title exist
 
 ## Rules

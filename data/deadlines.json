@@ -1,0 +1,154 @@
+[
+  {
+    "id": "visa-appointment",
+    "label": {
+      "fr": "Date limite des rendez-vous visa chez Almaviva",
+      "ar": "آخر أجل لمواعيد التأشيرة لدى Almaviva",
+      "en": "Last date for visa appointments at Almaviva"
+    },
+    "date": "2026-11-30",
+    "kind": "visa",
+    "academicYear": "2026/27",
+    "sourceUrl": "https://www.avs.com.tn",
+    "lastVerified": "2026-11-25",
+    "status": "official"
+  },
+  {
+    "id": "universitaly-enrolment",
+    "label": {
+      "fr": "Être inscrit sur Universitaly, sinon le visa est révoqué",
+      "ar": "يجب أن تكون مسجلًا في Universitaly، وإلا تُلغى التأشيرة",
+      "en": "Be enrolled on Universitaly, or the visa is revoked"
+    },
+    "date": "2027-01-31",
+    "kind": "enrolment",
+    "academicYear": "2026/27",
+    "sourceUrl": "https://www.avs.com.tn",
+    "lastVerified": "2026-11-25",
+    "status": "official"
+  },
+  {
+    "id": "pavia-window-1",
+    "label": {
+      "fr": "1re période de candidature",
+      "ar": "الفترة الأولى للترشح",
+      "en": "1st application window"
+    },
+    "start": "2026-11-12",
+    "date": "2026-11-18",
+    "kind": "application",
+    "academicYear": "2027/28",
+    "university": "pavia",
+    "sourceUrl": "https://en.unipv.it/en/node/1148",
+    "lastVerified": "2026-12-18",
+    "status": "unverified"
+  },
+  {
+    "id": "pavia-visa-open",
+    "label": {
+      "fr": "Pré-inscription Universitaly et demande de visa : programmes à accès libre",
+      "ar": "التسجيل المسبق في Universitaly وطلب التأشيرة: البرامج ذات الدخول الحر",
+      "en": "Universitaly pre-enrolment and visa application: open-access programmes"
+    },
+    "date": "2027-05-24",
+    "kind": "visa",
+    "academicYear": "2027/28",
+    "university": "pavia",
+    "sourceUrl": "https://en.unipv.it/en/node/1148",
+    "lastVerified": "2026-12-18",
+    "status": "unverified"
+  },
+  {
+    "id": "pavia-visa-restricted",
+    "label": {
+      "fr": "Pré-inscription Universitaly et demande de visa : programmes à places limitées",
+      "ar": "التسجيل المسبق في Universitaly وطلب التأشيرة: البرامج ذات المقاعد المحدودة",
+      "en": "Universitaly pre-enrolment and visa application: restricted-access programmes"
+    },
+    "date": "2027-08-31",
+    "kind": "visa",
+    "academicYear": "2027/28",
+    "university": "pavia",
+    "sourceUrl": "https://en.unipv.it/en/node/1148",
+    "lastVerified": "2026-12-18",
+    "status": "unverified"
+  },
+  {
+    "id": "messina-call-1",
+    "label": {
+      "fr": "1er appel « Early Bird » : seulement avec un dossier complet (diplômes, certificat de langue, DoV ou CIMEA)",
+      "ar": "الدعوة الأولى «Early Bird»: فقط بملف كامل (الشهادات، شهادة اللغة، DoV أو CIMEA)",
+      "en": "1st “Early Bird” call: only with a complete file (diplomas, language certificate, DoV or CIMEA)"
+    },
+    "start": "2026-12-01",
+    "date": "2026-12-20",
+    "kind": "application",
+    "academicYear": "2027/28",
+    "university": "messina",
+    "sourceUrl": "https://international.unime.it/study-us/application-and-admission",
+    "lastVerified": "2026-12-18",
+    "status": "unverified"
+  },
+  {
+    "id": "messina-call-2",
+    "label": {
+      "fr": "2e appel : candidats qui demandent un visa",
+      "ar": "الدعوة الثانية: المترشحون الذين يطلبون تأشيرة",
+      "en": "2nd call: applicants who need a visa"
+    },
+    "start": "2027-02-02",
+    "date": "2027-03-19",
+    "kind": "application",
+    "academicYear": "2027/28",
+    "university": "messina",
+    "sourceUrl": "https://international.unime.it/study-us/application-and-admission",
+    "lastVerified": "2026-12-18",
+    "status": "unverified"
+  },
+  {
+    "id": "messina-call-3",
+    "label": {
+      "fr": "3e appel : candidats qui demandent un visa",
+      "ar": "الدعوة الثالثة: المترشحون الذين يطلبون تأشيرة",
+      "en": "3rd call: applicants who need a visa"
+    },
+    "start": "2027-04-08",
+    "date": "2027-05-08",
+    "kind": "application",
+    "academicYear": "2027/28",
+    "university": "messina",
+    "sourceUrl": "https://international.unime.it/study-us/application-and-admission",
+    "lastVerified": "2026-12-18",
+    "status": "unverified"
+  },
+  {
+    "id": "venezia-master-opening",
+    "label": {
+      "fr": "Ouverture des candidatures en master",
+      "ar": "فتح الترشحات للماجستير",
+      "en": "Master's applications open"
+    },
+    "date": "2026-12-17",
+    "kind": "opening",
+    "academicYear": "2027/28",
+    "university": "venezia",
+    "sourceUrl": "https://www.unive.it/pag/12520/",
+    "lastVerified": "2026-12-18",
+    "status": "unverified"
+  },
+  {
+    "id": "venezia-bachelor-opening",
+    "label": {
+      "fr": "Ouverture des candidatures en licence",
+      "ar": "فتح الترشحات للإجازة",
+      "en": "Bachelor's applications open"
+    },
+    "date": "2027-02-04",
+    "kind": "opening",
+    "academicYear": "2027/28",
+    "university": "venezia",
+    "sourceUrl": "https://www.unive.it/pag/12520/",
+    "lastVerified": "2026-12-18",
+    "status": "unverified"
+  }
+]

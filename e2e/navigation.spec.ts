@@ -29,7 +29,10 @@ test('a click outside the menu closes it', async ({ page }) => {
 
 test('the chosen language keeps the page and is remembered', async ({ page }) => {
   await page.goto('/parcours?x=1');
-  await page.getByRole('link', { name: 'العربية' }).click();
+  const arabic = page.getByRole('link', { name: 'العربية' });
+  // The prerendered link has no query: wait until the app has hydrated and added it.
+  await expect(arabic).toHaveAttribute('href', '/ar/parcours?x=1');
+  await arabic.click();
   await expect(page).toHaveURL('/ar/parcours?x=1');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
 
@@ -69,4 +72,18 @@ test('content is readable without JavaScript', async ({ browser }) => {
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await expect(page.locator('h1')).toContainText('الدراسة في إيطاليا');
   await context.close();
+});
+
+test('filters of the programme finder follow the visitor into another language', async ({
+  page,
+}) => {
+  await page.goto('/programmes');
+  // A choice made before hydration is reset by it: retry until the app has applied it.
+  await expect(async () => {
+    await page.getByLabel('Niveau').selectOption('master');
+    await expect(page).toHaveURL('/programmes?degree=master', { timeout: 500 });
+  }).toPass();
+  await page.getByRole('link', { name: 'English' }).click();
+  await expect(page).toHaveURL('/en/programmes?degree=master');
+  await expect(page.getByLabel('Level')).toHaveValue('master');
 });

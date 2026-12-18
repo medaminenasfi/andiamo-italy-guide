@@ -43,7 +43,14 @@ export interface DocumentsBlock {
   readonly items: readonly DocumentItem[];
 }
 
-export type ContentBlock = HtmlBlock | HeadingBlock | TableBlock | CalloutBlock | DocumentsBlock;
+/** Warning signs the visitor can tick; nothing is saved. */
+export interface RedFlagsBlock {
+  readonly type: 'redFlags';
+  readonly items: readonly string[];
+}
+
+export type ContentBlock =
+  HtmlBlock | HeadingBlock | TableBlock | CalloutBlock | DocumentsBlock | RedFlagsBlock;
 
 export interface ContentFact {
   readonly kind: 'period' | 'where' | 'cost' | 'delay';

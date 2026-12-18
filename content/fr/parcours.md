@@ -20,6 +20,10 @@ Si vous lisez d'anciens témoignages, ces points ne sont plus valables. {officie
 - **Tous les documents** doivent être en français, traduits en italien et apostillés.
 - **Le visa est révoqué** si vous n'êtes pas inscrit sur Universitaly à la date fixée (31 janvier 2027 pour 2026/27).
 
+## Suivre votre avancement
+
+Cochez vos documents et vos démarches dans les [checklists](/checklists). Elles restent enregistrées sur votre téléphone.
+
 ## Un exemple réel
 
 Un étudiant raconte [son dossier de visa accepté en 2025, pièce par pièce](/parcours/temoignage). {temoignage}

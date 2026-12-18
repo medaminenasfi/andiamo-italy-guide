@@ -1,6 +1,8 @@
-// Compiles content/{fr,ar,en}/**/*.md into typed, lazy-loaded modules in src/generated/.
+// Compiles content/{fr,ar,en}/**/*.md and data/*.json into typed, lazy-loaded modules in src/generated/.
 import { glob, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import { PAGE_IDS } from '../src/app/core/routing/pages.ts';
+import { checkChecklists, checkDeadlines, checkPrograms } from './content/data.mjs';
 import { buildPage } from './content/page.mjs';
 
 const root = join(import.meta.dirname, '..');
@@ -28,7 +30,7 @@ async function write(file, source) {
 
 function checkLinks(page, paths) {
   for (const [, href] of JSON.stringify(page.blocks).matchAll(/href=\\"(\/[^"#\\]*)/g)) {
-    if (!paths.includes(href.slice(1))) {
+    if (!paths.includes(href.slice(1)) && !PAGE_IDS.includes(href.slice(1))) {
       throw new Error(`link to unknown page ${href}`);
     }
   }
@@ -80,6 +82,29 @@ for (const language of LANGUAGES) {
     `content/${language}/index.ts`,
     `import type { ContentIndex } from '@models/content';\n\n` +
       `const index: ContentIndex = ${JSON.stringify(index, null, 2)};\nexport default index;\n`,
+  );
+}
+
+const DATA = {
+  checklists: { type: 'readonly ChecklistGroup[]', name: 'ChecklistGroup', model: 'checklist' },
+  guarantors: { type: 'GuarantorData', name: 'GuarantorData', model: 'guarantor' },
+  programs: { type: 'ProgramData', name: 'ProgramData', model: 'program' },
+  deadlines: { type: 'readonly Deadline[]', name: 'Deadline', model: 'deadline' },
+};
+let universities = new Set();
+for (const [file, { type, name, model }] of Object.entries(DATA)) {
+  const data = JSON.parse(await readText(join(root, `data/${file}.json`)));
+  if (file === 'checklists') {
+    checkChecklists(data, [...paths, ...PAGE_IDS]);
+  } else if (file === 'programs') {
+    universities = checkPrograms(data);
+  } else if (file === 'deadlines') {
+    checkDeadlines(data, universities);
+  }
+  await write(
+    `data/${file}.ts`,
+    `import type { ${name} } from '@models/${model}';\n\n` +
+      `const data: ${type} = ${JSON.stringify(data, null, 2)};\nexport default data;\n`,
   );
 }
 

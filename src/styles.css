@@ -150,6 +150,10 @@
   }
 
   @media print {
+    html {
+      font-size: 11px;
+    }
+
     :root,
     :root[data-theme='dark'] {
       --canvas: #ffffff;
@@ -177,6 +181,50 @@
 
   .page-link {
     @apply flex flex-col rounded-card border border-line bg-surface p-4 hover:border-primary;
+  }
+
+  .button-secondary {
+    @apply inline-flex min-h-touch items-center justify-center rounded-control border border-control bg-surface px-5 py-2 font-semibold hover:bg-sunken;
+  }
+
+  .choice {
+    @apply flex min-h-touch cursor-pointer items-center gap-3 rounded-control border border-control px-4 py-2 font-semibold has-checked:border-primary has-checked:bg-primary-tint;
+  }
+
+  .checkbox {
+    @apply mt-0.5 size-6 shrink-0 cursor-pointer accent-primary;
+  }
+
+  .progress {
+    @apply h-2 w-full appearance-none overflow-hidden rounded-full bg-sunken;
+
+    &::-webkit-progress-bar {
+      @apply bg-sunken;
+    }
+
+    &::-webkit-progress-value {
+      @apply rounded-full bg-primary;
+    }
+
+    &::-moz-progress-bar {
+      @apply rounded-full bg-primary;
+    }
+  }
+
+  .dialog {
+    @apply m-auto w-[min(28rem,calc(100vw-2rem))] rounded-card bg-surface p-6 text-ink;
+  }
+
+  .field {
+    @apply min-h-touch w-full rounded-control border border-control bg-surface px-3 py-2 text-ink;
+  }
+
+  .text-link {
+    @apply inline-flex min-h-touch items-center text-primary underline underline-offset-4 hover:text-primary-strong;
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-full bg-sunken px-3 py-0.5;
   }
 
   .button-primary {
@@ -277,7 +325,8 @@
     }
   }
 
-  .drawer::backdrop {
+  .drawer::backdrop,
+  .dialog::backdrop {
     background: rgb(8 18 28 / 0.55);
   }
 

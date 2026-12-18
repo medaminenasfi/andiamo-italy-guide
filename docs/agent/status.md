@@ -1,9 +1,10 @@
-# Status (2026-12-17)
+# Status (2026-12-18)
 
-- Phase: 2 done, waiting for user OK to start Phase 3
-- Done: content compiler, 21 French pages (Parcours, Après l'arrivée, Logement), home timeline and dates
-- Arabic and English: titles and key facts drafted, bodies fall back to French
-- Next (Phase 3): checklists, Garant helper, tickable scam list
-- Other 9 pages: `coming-soon` placeholder, noindex
-- Full plan and guide coverage: `docs/PHASES.md`
-- Open, not blocking: site name (StudiaItalia or Andiamo), Arabic reviewer, public URL, contact for error reports, old guide copy in `docs/`
+- Phase: 4 done, waiting for user OK to start Phase 5
+- Done: Programmes finder (24 programs, filters, search, sort, favourites, share link) and Dates limites (visa rules 2026/27, university calendars 2027/28, `.ics`)
+- Data: `data/programs.json`, `data/deadlines.json`, all "À vérifier" until owner review
+- Torino and Milano-Bicocca refused automated reading: only the guide's fee and portal
+- Arabic and English: interface, titles, data labels drafted; page bodies fall back to French
+- Next (Phase 5): Budget, Lexique, FAQ, Villes, À propos (still `coming-soon`, noindex)
+- Full plan: `docs/PHASES.md`; research to review: `docs/TODO-CONTENT.md`
+- Open, not blocking: site name, Arabic reviewer, public URL, contact for error reports

@@ -1,0 +1,144 @@
+{
+  "common": [
+    {
+      "id": "prise-en-charge",
+      "label": {
+        "fr": "Prise en charge, en original",
+        "ar": "التزام بالكفالة، نسخة أصلية",
+        "en": "Sponsorship letter, original"
+      },
+      "status": "official"
+    },
+    {
+      "id": "releve",
+      "label": {
+        "fr": "Relevé de compte des 6 derniers mois",
+        "ar": "كشف حساب لآخر 6 أشهر",
+        "en": "Bank statement for the last 6 months"
+      },
+      "status": "official"
+    },
+    {
+      "id": "propriete",
+      "label": {
+        "fr": "Certificat de propriété",
+        "ar": "شهادة ملكية",
+        "en": "Property certificate"
+      },
+      "status": "official"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "salarie",
+      "label": {
+        "fr": "Salarié",
+        "ar": "أجير",
+        "en": "Employee"
+      },
+      "documents": [
+        {
+          "id": "travail",
+          "label": {
+            "fr": "Attestation de travail",
+            "ar": "شهادة عمل",
+            "en": "Employment certificate"
+          },
+          "status": "official"
+        },
+        {
+          "id": "bulletins",
+          "label": {
+            "fr": "6 derniers bulletins de salaire",
+            "ar": "آخر 6 بطاقات خلاص",
+            "en": "Last 6 payslips"
+          },
+          "status": "official"
+        },
+        {
+          "id": "cnss",
+          "label": {
+            "fr": "Attestation CNSS",
+            "ar": "شهادة من الصندوق الوطني للضمان الاجتماعي (CNSS)",
+            "en": "CNSS certificate"
+          },
+          "status": "official"
+        }
+      ]
+    },
+    {
+      "id": "retraite",
+      "label": {
+        "fr": "Retraité",
+        "ar": "متقاعد",
+        "en": "Retired"
+      },
+      "documents": [
+        {
+          "id": "retraite",
+          "label": {
+            "fr": "Attestation de retraite",
+            "ar": "شهادة تقاعد",
+            "en": "Pension certificate"
+          },
+          "status": "official"
+        },
+        {
+          "id": "cnss",
+          "label": {
+            "fr": "Attestation d’affiliation CNSS et retenues de l’année",
+            "ar": "شهادة انخراط في CNSS والاقتطاعات السنوية",
+            "en": "CNSS membership certificate and yearly deductions"
+          },
+          "status": "testimony"
+        }
+      ]
+    },
+    {
+      "id": "commercant",
+      "label": {
+        "fr": "Commerçant ou patente",
+        "ar": "تاجر أو صاحب باتيندة",
+        "en": "Shopkeeper or self-employed"
+      },
+      "documents": [
+        {
+          "id": "entreprise",
+          "label": {
+            "fr": "Attestations d’entreprise",
+            "ar": "شهادات المؤسسة",
+            "en": "Business certificates"
+          },
+          "status": "official"
+        },
+        {
+          "id": "registre",
+          "label": {
+            "fr": "Extrait du registre du commerce",
+            "ar": "مضمون من السجل التجاري",
+            "en": "Trade register extract"
+          },
+          "status": "official"
+        },
+        {
+          "id": "comptes",
+          "label": {
+            "fr": "Comptes courants de l’entreprise",
+            "ar": "الحسابات الجارية للمؤسسة",
+            "en": "Business current accounts"
+          },
+          "status": "official"
+        },
+        {
+          "id": "pv",
+          "label": {
+            "fr": "Procès-verbaux",
+            "ar": "محاضر الجلسات",
+            "en": "Minutes of company meetings"
+          },
+          "status": "official"
+        }
+      ]
+    }
+  ]
+}

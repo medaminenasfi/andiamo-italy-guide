@@ -1,0 +1,90 @@
+/** Checks what types cannot: unique ids (they are saved on devices) and existing pages. */
+export function checkChecklists(groups, pages) {
+  const seen = new Set();
+  for (const { id, page } of groups.flatMap((group) => group.items)) {
+    if (seen.has(id)) {
+      throw new Error(`data/checklists.json: duplicate item id "${id}"`);
+    }
+    if (page && !pages.includes(page)) {
+      throw new Error(`data/checklists.json: unknown page "${page}" in "${id}"`);
+    }
+    seen.add(id);
+  }
+}
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+function checkUnique(file, items) {
+  const seen = new Set();
+  for (const { id } of items) {
+    if (seen.has(id)) {
+      throw new Error(`data/${file}.json: duplicate id "${id}"`);
+    }
+    seen.add(id);
+  }
+  return seen;
+}
+
+function checkUrl(file, id, url) {
+  if (!/^https:\/\/[^\s]+$/.test(url)) {
+    throw new Error(`data/${file}.json: "${id}" needs an https link, got "${url}"`);
+  }
+}
+
+function checkDate(file, id, date) {
+  // Round trip: Date accepts 30 February and rolls it over to March.
+  const parsed = new Date(`${date}T00:00:00Z`);
+  if (
+    !ISO_DATE.test(date) ||
+    Number.isNaN(parsed.getTime()) ||
+    parsed.toISOString().slice(0, 10) !== date
+  ) {
+    throw new Error(`data/${file}.json: invalid date "${date}" in "${id}"`);
+  }
+}
+
+/** Programmes must point to a known university and to an official page. */
+export function checkPrograms({ universities, programs }) {
+  const known = checkUnique('programs', universities);
+  checkUnique('programs', programs);
+  for (const university of universities) {
+    checkUrl('programs', university.id, university.portal);
+    if (university.fee) {
+      checkUrl('programs', university.id, university.fee.sourceUrl);
+      checkDate('programs', university.id, university.fee.lastVerified);
+    }
+  }
+  for (const program of programs) {
+    if (!known.has(program.university)) {
+      throw new Error(
+        `data/programs.json: unknown university "${program.university}" in "${program.id}"`,
+      );
+    }
+    checkUrl('programs', program.id, program.officialUrl);
+    checkDate('programs', program.id, program.lastVerified);
+  }
+  return known;
+}
+
+/** Dates must be real, periods must not end before they start. */
+export function checkDeadlines(deadlines, universities) {
+  checkUnique('deadlines', deadlines);
+  for (const deadline of deadlines) {
+    const { id, start, date, university, academicYear } = deadline;
+    checkDate('deadlines', id, date);
+    checkDate('deadlines', id, deadline.lastVerified);
+    checkUrl('deadlines', id, deadline.sourceUrl);
+    if (start !== undefined) {
+      checkDate('deadlines', id, start);
+      if (start > date) {
+        throw new Error(`data/deadlines.json: "${id}" ends before it starts`);
+      }
+    }
+    if (university !== undefined && !universities.has(university)) {
+      throw new Error(`data/deadlines.json: unknown university "${university}" in "${id}"`);
+    }
+    if (!/^\d{4}\/\d{2}$/.test(academicYear)) {
+      throw new Error(`data/deadlines.json: "${id}" needs an academic year like 2026/27`);
+    }
+  }
+}

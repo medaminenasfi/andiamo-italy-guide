@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { CalloutKind, ContentBlock } from '../../core/models/content';
 import { Icon, IconName } from '../ui/icon';
 import { DocumentCards } from './document-cards';
+import { RedFlags } from './red-flags';
 import { ResponsiveTable } from './responsive-table';
 import { RichHtml } from './rich-html';
 
@@ -15,7 +16,7 @@ const CALLOUT_ICONS: Readonly<Record<CalloutKind, IconName>> = {
 /** Renders compiled content. Callouts contain blocks, so the component renders itself. */
 @Component({
   selector: 'app-content-blocks',
-  imports: [DocumentCards, Icon, ResponsiveTable, RichHtml],
+  imports: [DocumentCards, Icon, RedFlags, ResponsiveTable, RichHtml],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './content-blocks.html',
 })

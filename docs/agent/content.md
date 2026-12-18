@@ -6,7 +6,8 @@
 - Pages: `content/{fr,ar,en}/**/*.md`; path = URL; French required
 - Compiler: `scripts/build-content.mjs` → `src/generated/` (never edit); types: `src/app/core/models/content.ts`
 - Runs before start, build, test, lint. After editing Markdown during `npm start`: `npm run content`
-- Data (Phases 3–5, not built): `data/*.json`
+- Data: `data/{checklists,guarantors,programs,deadlines}.json` → `src/generated/data/`; types in `core/models/`; register new files in `DATA` (compiler), checks in `scripts/content/data.mjs`
+- Labels: `{fr, ar, en}`. Never rename a checklist item id (saved on devices)
 
 ## Front matter
 
@@ -19,13 +20,16 @@
 - `{officiel}` `{verifier}` `{temoignage}`: inline badges
 - `*term*`: Italian only; `##` and `###` only; no raw HTML; internal links `/path`
 - `> [!NOTE|TIP|WARNING|CAUTION] Title`: callout (title required)
+- `> [!REDFLAGS]` + plain list: tickable warning signs
 - `> [!DOCUMENTS]` + `> - Titre | statut | forme | détail`: document cards
 
-## JSON fields, planned (`?` = optional)
+## JSON fields (`?` = optional)
 
-- Program: id, university, name, degree (licence|master), language (it|en), field, city, region, applicationFee?, deadlines[{label, date}], testsRequired[], officialUrl, lastVerified, status
-- ChecklistItem: id, group, label, details?, required, status
-- Deadline: id, label, date, type, sourceUrl?, status; GlossaryEntry: it, fr, ar, en?, category
+- University (`programs.json`): id, name, city, region, portal, guideFee (§15), fee {amount, academicYear, note, sourceUrl, lastVerified} | null, note
+- Program: id, name (official), nameLang, university, degree (bachelor|master), language (it|en|mixed), field, city, access (open|restricted), tests[] (ids in `models/program.ts`, empty = not stated), note, officialUrl, lastVerified, status
+- Deadline (`deadlines.json`): id, label, start?, date, kind, academicYear, university?, sourceUrl, lastVerified, status
+- Fees and dates live on the university, not the programme. Never rename a programme id (saved as favourite)
+- Planned: GlossaryEntry: it, fr, ar, en?, category
 - CostEntry: city, category, min, max, currency (EUR), note?, lastVerified
 - Dated facts: `academicYear`. Samples: `sample: true`, unverified, "Exemple" badge
 

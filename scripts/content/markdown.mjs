@@ -3,6 +3,7 @@
 //   {officiel} {verifier} {temoignage}   inline verification badges
 //   *terme*                              Italian term (marked up with lang="it")
 //   > [!NOTE|TIP|WARNING|CAUTION] Titre  callout
+//   > [!REDFLAGS]                        tickable warning signs, from a plain list
 //   > [!DOCUMENTS]                       cards, from "- Titre | statut | forme | détail" items
 import { Marked } from 'marked';
 import { slugify } from './typography.mjs';
@@ -84,6 +85,9 @@ export function createMarkdown(badgeLabels) {
     if (match?.[1] === 'DOCUMENTS') {
       return { type: 'documents', items: documents(match[3]) };
     }
+    if (match?.[1] === 'REDFLAGS') {
+      return { type: 'redFlags', items: listItems(match[3]).map(inline) };
+    }
     const kind = CALLOUTS[match?.[1]];
     if (!kind || !match[2]) {
       throw new Error(`callout needs a known type and a title: ${text.slice(0, 60)}`);
@@ -91,22 +95,26 @@ export function createMarkdown(badgeLabels) {
     return { type: 'callout', kind, title: match[2].trim(), blocks: toBlocks(match[3]) };
   }
 
-  function documents(text) {
+  function listItems(text) {
     return text
       .split('\n')
       .filter((line) => line.startsWith('- '))
-      .map((line) => {
-        const [title, mark, form, detail, ...rest] = line.slice(2).split('|');
-        if (detail === undefined || rest.length || (mark.trim() && !STATUS_MARKS[mark.trim()])) {
-          throw new Error(`document must be "- Titre | statut | forme | détail": ${line}`);
-        }
-        return {
-          title: title.trim(),
-          status: STATUS_MARKS[mark.trim()] ?? null,
-          form: form.trim(),
-          html: inline(detail),
-        };
-      });
+      .map((line) => line.slice(2));
+  }
+
+  function documents(text) {
+    return listItems(text).map((line) => {
+      const [title, mark, form, detail, ...rest] = line.split('|');
+      if (detail === undefined || rest.length || (mark.trim() && !STATUS_MARKS[mark.trim()])) {
+        throw new Error(`document must be "- Titre | statut | forme | détail": ${line}`);
+      }
+      return {
+        title: title.trim(),
+        status: STATUS_MARKS[mark.trim()] ?? null,
+        form: form.trim(),
+        html: inline(detail),
+      };
+    });
   }
 
   return { inline, toBlocks };

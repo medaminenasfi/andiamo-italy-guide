@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { checkChecklists, checkDeadlines, checkPrograms } from './data.mjs';
 import { parseFrontMatter } from './front-matter.mjs';
 import { createMarkdown } from './markdown.mjs';
 import { buildPage } from './page.mjs';
@@ -64,4 +65,69 @@ test('official pages must carry a verification date, sources an https URL', () =
   );
   const insecure = page('status: testimony\nsources:\n- X | http://x.it');
   assert.throws(() => buildPage('x', 'fr', { fr: insecure }, badges), /https/);
+});
+
+test('red flags become plain tickable items', () => {
+  assert.deepEqual(toBlocks('> [!REDFLAGS]\n> - Prix trop bas\n> - **Pas** de visite'), [
+    { type: 'redFlags', items: ['Prix trop bas', '<strong>Pas</strong> de visite'] },
+  ]);
+});
+
+test('checklists reject duplicate ids and unknown pages', () => {
+  const groups = (...items) => [{ items }];
+  assert.doesNotThrow(() => checkChecklists(groups({ id: 'a', page: 'x' }, { id: 'b' }), ['x']));
+  assert.throws(() => checkChecklists(groups({ id: 'a' }, { id: 'a' }), []), /duplicate/);
+  assert.throws(() => checkChecklists(groups({ id: 'a', page: 'y' }), ['x']), /unknown page/);
+});
+
+test('programme data must point to known universities and https pages', () => {
+  const university = { id: 'pv', portal: 'https://apply.unipv.eu', fee: null };
+  const program = {
+    id: 'ai',
+    university: 'pv',
+    officialUrl: 'https://x.it',
+    lastVerified: '2026-12-18',
+  };
+  assert.deepEqual([...checkPrograms({ universities: [university], programs: [program] })], ['pv']);
+  assert.throws(
+    () =>
+      checkPrograms({ universities: [university], programs: [{ ...program, university: 'to' }] }),
+    /unknown university "to"/,
+  );
+  assert.throws(
+    () =>
+      checkPrograms({
+        universities: [university],
+        programs: [{ ...program, officialUrl: 'http://x.it' }],
+      }),
+    /https link/,
+  );
+  assert.throws(
+    () => checkPrograms({ universities: [university], programs: [program, program] }),
+    /duplicate id "ai"/,
+  );
+});
+
+test('deadlines need real dates, an academic year and a known university', () => {
+  const deadline = {
+    id: 'call',
+    date: '2027-03-19',
+    start: '2027-02-02',
+    academicYear: '2027/28',
+    university: 'me',
+    sourceUrl: 'https://x.it',
+    lastVerified: '2026-12-18',
+  };
+  const known = new Set(['me']);
+  assert.doesNotThrow(() => checkDeadlines([deadline], known));
+  assert.throws(() => checkDeadlines([{ ...deadline, date: '2027-02-30' }], known), /invalid date/);
+  assert.throws(() => checkDeadlines([{ ...deadline, start: '2027-04-01' }], known), /ends before/);
+  assert.throws(
+    () => checkDeadlines([{ ...deadline, university: 'to' }], known),
+    /unknown university/,
+  );
+  assert.throws(
+    () => checkDeadlines([{ ...deadline, academicYear: '2027' }], known),
+    /academic year/,
+  );
 });

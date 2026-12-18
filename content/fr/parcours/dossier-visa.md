@@ -55,7 +55,7 @@ D'anciens témoignages disent que n'importe qui peut être garant : **ce n'est p
 
 ### Documents du garant
 
-Cette liste est indicative et dépend de sa situation. {officiel}
+Cette liste est indicative et dépend de sa situation. {officiel} La page [Garant](/garant) affiche celle qui vous concerne.
 
 | Situation                           | Documents                                                                                                      |
 | ----------------------------------- | -------------------------------------------------------------------------------------------------------------- |

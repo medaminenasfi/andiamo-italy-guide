@@ -26,5 +26,7 @@ Une seule démarche a un délai officiel : le _permesso di soggiorno_, à demand
 1. Ouvrez un [compte bancaire et prenez une SIM](/apres-arrivee/banque-et-sim).
 2. Choisissez votre [assurance santé](/apres-arrivee/sante) pour la durée du séjour.
 
+Vous pouvez cocher ces démarches dans la [checklist d'arrivée](/checklists#arrivee).
+
 > [!TIP] Un dossier toujours sur vous
 > Gardez ensemble vos originaux, quelques photocopies, des photos d'identité et votre assurance : les mêmes documents reviennent à chaque guichet.

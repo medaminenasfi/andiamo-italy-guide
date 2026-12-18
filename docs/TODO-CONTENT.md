@@ -27,9 +27,21 @@
 - [ ] 783,06 € × 13 = 10 179,78 €, but the official minimum is stated as 10 179,85 €
 - [ ] Which documents need translation and apostille: the official list says all, some guides disagree
 
+## Phase 4 research (read on official sites on 2026-12-18, to review)
+
+- [ ] Review the 24 programmes in `data/programs.json` (Pavia 8, Ca' Foscari 8, Messina 8) against their official pages
+- [ ] Torino and Milano-Bicocca: their sites refused automated reading, no programme or date collected; add some by hand
+- [ ] Torino fee (60 €) and Pavia fee (35 €, only found for the Artificial Intelligence bachelor): only the guide's amounts
+- [ ] Pavia 2027/28: 2nd and 3rd windows are printed "January 12–20, 2026" and "March 12–22, 2026" on en.unipv.it/en/node/1148 (probably 2027): ask or recheck before adding
+- [ ] Pavia Artificial Intelligence: SAT 979/1600 and the April–May window, year not printed on bai.unipv.it (looks like 2026/27)
+- [ ] Ca' Foscari 2027/28: only opening dates found (17/12/2026 master, 04/02/2027 licence); round deadlines are in a Google Drive file linked from apply.unive.it
+- [ ] Ca' Foscari Data Analytics for Business and Society: the programme page says interview, the fee page lists an entry test for visa applicants
+- [ ] Messina: fee 40 € for 2027/28 replaces the guide's 30 €; check the admission-by-country PDF for Tunisian documents
+- [ ] Admission tests marked "Non précisé" on 5 programmes: read the linked course pages
+- [ ] Arabic and English labels in `data/programs.json` and `data/deadlines.json`
+
 ## Missing from the source guide
 
-- [ ] University programs (only 5 universities with a fee and a portal)
 - [ ] City information for Ancona and Fermo
 - [ ] Monthly living costs
 - [ ] SIM cards and local transport
@@ -39,5 +51,7 @@
 
 - [ ] Housing vocabulary in Logement (Italian, French, Arabic): general vocabulary, not in the source guide
 - [ ] Order of "Votre première semaine": only the 8-day rule is official, the order is our advice
-- [ ] Guarantor documents grouped by situation in "Dossier de visa": the source gives one indicative list
+- [ ] Guarantor documents grouped by situation in "Dossier de visa" and "Garant": the source gives one indicative list
 - [ ] Arabic and English titles and key facts (`content/ar`, `content/en`)
+- [ ] Arabic and English labels of the checklists and guarantor documents (`data/`)
+- [ ] Scam sign "acompte avant la visite": derived from the guide's advice, not listed as a sign

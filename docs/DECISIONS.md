@@ -20,5 +20,14 @@
 - **Placeholder page for unbuilt sections,** set to `noindex`, so navigation never leads to a 404.
 - **`marked` runs at build time** (`scripts/build-content.mjs`): Markdown becomes typed blocks, one lazy chunk per page and language. No parser is sent to phones, and an invalid status, source or internal link stops the build.
 - **Titles and key facts are translated before bodies:** an `ar` or `en` file without a body shows the French body with a notice, and is `noindex` until translated.
+- **Data files** (`data/*.json`) are compiled to typed modules with the content: a wrong field fails the type check, a duplicate id or unknown page stops the build. Labels are stored in the three languages.
+- **Checklist item ids are permanent:** they are the keys saved on students' devices.
+- **Saved progress is read after hydration,** so the first render matches the prerendered page.
+- **Scam signs are not saved:** each listing starts fresh.
 - **Own preview server** (`scripts/serve-dist.mjs`): reproduces static hosting 404s without a dependency.
 - **Canonical and hreflang links are omitted** until `SITE.url` is set, rather than pointing to a guessed domain.
+- **Programme filters live in the query string** (`?degree=master&lang=en`), read after hydration (no prerender mismatch) and written by the router with `replaceUrl` and `scroll: 'manual'`, so the language switcher keeps them.
+- **Shared favourites are an explicit list** (`?ids=a,b`): someone opening the link sees the sender's selection, not their own favourites.
+- **Fees and dates belong to the university,** not the programme: that is how the official sites publish them.
+- **Researched programmes stay "À vérifier"** until the owner reviews them, even when read on the official site; each card shows the reading date.
+- **`.ics` built in the browser** (`core/services/ics.ts`), all-day events, no reminder: no dependency, nothing sent.

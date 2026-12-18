@@ -16,6 +16,9 @@
     @case ('documents') {
       <app-document-cards class="mt-5 block" [items]="block.items" />
     }
+    @case ('redFlags') {
+      <app-red-flags class="mt-5 block" [items]="block.items" />
+    }
     @case ('callout') {
       <div role="note" [class]="'callout callout-' + block.kind">
         <app-icon [name]="icons[block.kind]" class="callout-icon" />

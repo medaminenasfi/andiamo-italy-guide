@@ -52,7 +52,8 @@
       "enrolment": {
         "when": "31 janvier 2027",
         "what": "Inscription Universitaly obligatoire pour 2026/27"
-      }
+      },
+      "all": "Toutes les dates limites"
     },
     "steps": {
       "title": "Les 8 étapes avant le départ",
@@ -101,6 +102,123 @@
   },
   "arrivalIndex": {
     "topics": "Vos démarches"
+  },
+  "checklists": {
+    "intro": "Cochez au fur et à mesure. Votre avancement reste sur cet appareil, rien n’est envoyé.",
+    "progress": "{{done}} sur {{total}}",
+    "progressLabel": "Avancement : {{group}}",
+    "optional": "Facultatif",
+    "more": "En savoir plus",
+    "groups": "Les listes",
+    "print": "Imprimer",
+    "export": "Télécharger en texte",
+    "reset": "Tout décocher",
+    "resetGroup": "Décocher cette liste",
+    "confirmTitle": "Décocher les cases ?",
+    "confirmText": "Les cases cochées seront effacées sur cet appareil. Cette action est définitive.",
+    "confirm": "Décocher",
+    "cancel": "Annuler"
+  },
+  "garantPage": {
+    "legend": "Quelle est la situation de votre garant ?",
+    "documents": "Les documents à réunir : {{profile}}",
+    "note": "Liste indicative : l’Ambassade peut demander d’autres documents."
+  },
+  "redFlags": {
+    "none": "Aucun signe coché. Visitez quand même le logement avant de payer.",
+    "some": "Signes cochés : {{count}}. N’envoyez pas d’argent et cherchez un autre logement."
+  },
+  "programs": {
+    "degree": {
+      "bachelor": "Licence",
+      "master": "Master"
+    },
+    "language": {
+      "it": "Cours en italien",
+      "en": "Cours en anglais",
+      "mixed": "Italien et anglais"
+    },
+    "field": {
+      "computer-science": "Informatique, IA et données",
+      "engineering": "Ingénierie",
+      "economics": "Économie et gestion",
+      "sciences": "Sciences",
+      "social-sciences": "Sciences humaines et sociales"
+    },
+    "access": {
+      "open": "Accès libre",
+      "restricted": "Places limitées"
+    },
+    "tests": {
+      "tolc": "TOLC (CISIA)",
+      "tolc-e": "TOLC-E (CISIA)",
+      "tolc-i": "TOLC-I (CISIA)",
+      "sat": "SAT",
+      "entry-test": "Test d’admission de l’université",
+      "assessment": "Vérification des connaissances, non éliminatoire",
+      "interview": "Entretien",
+      "interview-optional": "Entretien ou test si la commission le demande",
+      "cv": "Étude du dossier (CV, relevés de notes)",
+      "italian-b2": "Italien B2 (certificat ou test)",
+      "english-b2": "Anglais B2"
+    },
+    "noTests": "Non précisé sur la page officielle"
+  },
+  "programmesPage": {
+    "filters": "Filtrer les programmes",
+    "search": "Rechercher",
+    "searchHint": "Nom du programme, université ou ville",
+    "degree": "Niveau",
+    "language": "Langue des cours",
+    "field": "Domaine",
+    "city": "Ville",
+    "access": "Admission",
+    "sort": "Trier par",
+    "any": "Tous",
+    "sorts": {
+      "name": "Nom du programme",
+      "university": "Université",
+      "city": "Ville",
+      "fee": "Frais de candidature"
+    },
+    "favouritesOnly": "Seulement mes favoris",
+    "reset": "Effacer les filtres",
+    "share": "Copier le lien de cette recherche",
+    "copied": "Lien copié. Avec « Seulement mes favoris », il contient votre sélection.",
+    "copyFailed": "Copie impossible. Copiez ce lien : {{url}}",
+    "count": "Programmes affichés : {{count}} sur {{total}}",
+    "none": "Aucun programme ne correspond. Effacez un filtre pour en voir plus.",
+    "shared": "Vous voyez une sélection partagée avec vous.",
+    "showAll": "Voir tous les programmes",
+    "favourite": "Ajouter aux favoris : {{name}}",
+    "admission": "Admission",
+    "fee": "Frais de candidature",
+    "feeGuide": "{{amount}} (cités dans le guide)",
+    "officialPage": "Page officielle",
+    "dates": "Dates de l’université",
+    "read": "Lu sur le site officiel le {{date}}",
+    "resultsTitle": "Les programmes",
+    "universitiesTitle": "Les 5 universités du guide",
+    "universitiesIntro": "Liste partagée sur un groupe Facebook (section 15 du guide). Les sessions et les frais changent chaque année : vérifiez sur le portail.",
+    "guideFee": "Frais cités dans le guide : {{amount}}",
+    "officialFee": "Frais lus sur le site officiel : {{amount}}",
+    "officialFeeYear": "Frais {{year}} lus sur le site officiel : {{amount}}",
+    "portal": "Portail de candidature",
+    "source": "Source officielle"
+  },
+  "datesPage": {
+    "visaTitle": "Visa et inscription : règles {{rules}}",
+    "visaIntro": "Dernières dates officielles publiées. Celles de {{year}} ne sont pas encore connues.",
+    "universitiesTitle": "Calendriers des universités",
+    "universitiesIntro": "Dates lues sur les sites officiels. Elles peuvent changer selon votre nationalité et le programme.",
+    "noDates": "Pas de date relevée ici. Consultez le portail de l’université.",
+    "period": "Du {{start}} au {{end}}",
+    "academicYear": "Année universitaire {{year}}",
+    "add": "Ajouter à l’agenda",
+    "addAll": "Ajouter toutes les dates à l’agenda",
+    "addHint": "Télécharge un fichier .ics que Google Agenda, Outlook et le calendrier du téléphone savent ouvrir.",
+    "source": "Source",
+    "icsDescription": "Année universitaire {{year}}. Vérifiez sur le site officiel avant d’agir : {{url}}"
   },
   "pages": {
     "home": {
