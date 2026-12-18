@@ -64,7 +64,8 @@ export interface Program {
   readonly language: TeachingLanguage;
   readonly field: Field;
   readonly city: string;
-  readonly access: Access;
+  /** Null when the official page does not say. */
+  readonly access: Access | null;
   /** Empty when the official page does not say. */
   readonly tests: readonly AdmissionTest[];
   readonly note: LocalizedText | null;

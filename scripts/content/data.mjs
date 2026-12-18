@@ -88,3 +88,30 @@ export function checkDeadlines(deadlines, universities) {
     }
   }
 }
+
+/** Glossary terms link to existing pages. */
+export function checkGlossary(entries, pages) {
+  checkUnique('glossary', entries);
+  for (const { id, page } of entries) {
+    if (page && !pages.includes(page)) {
+      throw new Error(`data/glossary.json: unknown page "${page}" in "${id}"`);
+    }
+  }
+}
+
+/** Cost ranges need an official source and a sensible range. */
+export function checkCosts({ monthlyTransfer, cities }) {
+  if (!(monthlyTransfer > 0)) {
+    throw new Error('data/costs.json: monthlyTransfer must be positive');
+  }
+  checkUnique('costs', cities);
+  for (const city of cities) {
+    checkUrl('costs', city.id, city.sourceUrl);
+    checkDate('costs', city.id, city.lastVerified);
+    for (const item of city.items) {
+      if (!(item.min >= 0 && item.max >= item.min)) {
+        throw new Error(`data/costs.json: invalid range for ${item.category} in "${city.id}"`);
+      }
+    }
+  }
+}

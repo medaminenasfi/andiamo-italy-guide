@@ -29,6 +29,10 @@ export function buildPage(path, language, texts, badges) {
   const french = read(texts.fr, 'fr');
   const own = texts[language] ? read(texts[language], language) : french;
   const bodyLanguage = own.body ? language : 'fr';
+  // Languages with their own body: the page's real translations, for hreflang links.
+  const languages = Object.keys(texts).filter(
+    (code) => code === 'fr' || (texts[code] && read(texts[code], code).body),
+  );
   const markdownFor = (code) =>
     createMarkdown(
       Object.fromEntries(
@@ -66,6 +70,9 @@ export function buildPage(path, language, texts, badges) {
       // Summaries are plain text: badges only appear on the page itself.
       period: (facts.period ?? '').replace(/\s*\{\w+\}/g, ''),
       bodyLanguage,
+      languages,
+      // Arabic and English bodies are drafts until a reader sets `reviewed: true`.
+      reviewed: bodyLanguage === 'fr' || own.data.reviewed === 'true',
       lastVerified,
       facts: FACTS.filter((kind) => facts[kind]).map((kind) => ({
         kind,

@@ -2,7 +2,7 @@ import { inject } from '@angular/core';
 import { Route, Routes } from '@angular/router';
 import { CONTENT_PATHS, ContentPath } from '../generated/content-paths';
 import { Language } from './core/models/language';
-import { PAGE_IDS, PageId } from './core/routing/pages';
+import { PAGE_IDS } from './core/routing/pages';
 import { ContentService } from './core/services/content.service';
 import { LanguageService } from './core/services/language.service';
 
@@ -19,12 +19,16 @@ const SECTION_PAGES: Partial<Record<ContentPath, Route['loadComponent']>> = {
   programmes: () => import('./features/programmes/programmes').then((m) => m.Programmes),
   'dates-limites': () =>
     import('./features/dates-limites/dates-limites').then((m) => m.DatesLimites),
+  lexique: () => import('./features/lexique/lexique').then((m) => m.Lexique),
+  budget: () => import('./features/budget/budget').then((m) => m.Budget),
 };
 
 const checklists = () => import('../generated/data/checklists').then((m) => m.default);
 const guarantors = () => import('../generated/data/guarantors').then((m) => m.default);
 const programs = () => import('../generated/data/programs').then((m) => m.default);
 const deadlines = () => import('../generated/data/deadlines').then((m) => m.default);
+const glossary = () => import('../generated/data/glossary').then((m) => m.default);
+const costs = () => import('../generated/data/costs').then((m) => m.default);
 
 const contentIndex = () => inject(ContentService).index();
 
@@ -32,6 +36,8 @@ const SECTION_DATA: Partial<Record<ContentPath, Route['resolve']>> = {
   garant: { guarantors },
   programmes: { programs },
   'dates-limites': { deadlines, programs },
+  lexique: { glossary },
+  budget: { costs },
 };
 
 /** Interactive pages that are not written in Markdown. */
@@ -57,20 +63,16 @@ function contentRoute(path: ContentPath): Route {
   };
 }
 
-function comingSoon(id: PageId): Route {
-  return {
-    path: id,
-    title: `pages.${id}`,
-    data: { page: id, noindex: true },
-    loadComponent: () => import('./features/coming-soon/coming-soon').then((m) => m.ComingSoon),
-  };
-}
-
 function pageRoutes(): Routes {
   const built = new Set<string | undefined>([
     ...CONTENT_PATHS,
     ...TOOL_ROUTES.map(({ path }) => path),
   ]);
+  const missing = PAGE_IDS.filter((id) => !built.has(id));
+  if (missing.length) {
+    // Every menu entry must lead to a page: fail the build rather than ship a 404.
+    throw new Error(`No route for page ${missing.join(', ')}`);
+  }
   return [
     {
       path: '',
@@ -81,7 +83,6 @@ function pageRoutes(): Routes {
     },
     ...CONTENT_PATHS.map(contentRoute),
     ...TOOL_ROUTES,
-    ...PAGE_IDS.filter((id) => !built.has(id)).map(comingSoon),
     // Explicit path so the page is prerendered; the build copies it to 404.html.
     { path: '404', title: 'pages.notFound', data: { noindex: true }, loadComponent: notFound },
     { path: '**', title: 'pages.notFound', data: { noindex: true }, loadComponent: notFound },

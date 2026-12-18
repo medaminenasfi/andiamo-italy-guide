@@ -74,6 +74,10 @@ export interface ContentSummary {
 export interface ContentPage extends ContentSummary {
   /** Language of `blocks`: French when the page is not translated yet. */
   readonly bodyLanguage: Language;
+  /** Languages in which the body exists, French first. */
+  readonly languages: readonly Language[];
+  /** False for an Arabic or English body not yet reviewed by a human reader. */
+  readonly reviewed: boolean;
   /** ISO date of the last check against an official source, or null if never checked. */
   readonly lastVerified: string | null;
   readonly facts: readonly ContentFact[];

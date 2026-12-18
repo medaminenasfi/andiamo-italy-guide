@@ -1,0 +1,122 @@
+<div *transloco="let t" class="page py-6">
+  <app-page-header [page]="content()" />
+
+  <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start">
+    <section
+      class="rounded-card border border-line bg-surface p-4 sm:p-5"
+      aria-labelledby="budget-form"
+    >
+      <h2 id="budget-form" class="text-xl">{{ t('budgetPage.formTitle') }}</h2>
+
+      <div class="mt-4 flex flex-wrap items-end gap-3 print:hidden">
+        <div class="flex min-w-48 flex-1 flex-col gap-1">
+          <label for="budget-city" class="font-semibold">{{ t('budgetPage.city') }}</label>
+          <select #select id="budget-city" class="field" (change)="cityId.set(select.value)">
+            <option value="" [selected]="!cityId()">{{ t('budgetPage.noCity') }}</option>
+            @for (option of costs().cities; track option.id) {
+              <option [value]="option.id" [selected]="option.id === cityId()" lang="it">
+                {{ option.city }}
+              </option>
+            }
+          </select>
+        </div>
+        <button type="button" class="button-secondary" [disabled]="!city()" (click)="fill()">
+          {{ t('budgetPage.fill') }}
+        </button>
+      </div>
+      @if (city(); as city) {
+        <p class="mt-2 text-sm text-ink-soft">
+          {{ t('budgetPage.source', { source: city.source }) }}
+          <app-status-badge class="ms-1" status="unverified" />
+          @if (city.total; as total) {
+            <br />{{
+              t('budgetPage.cityTotal', {
+                amount:
+                  total.min === total.max
+                    ? euro(total.max)
+                    : euro(total.min) + ' – ' + euro(total.max),
+              })
+            }}
+          }
+        </p>
+      }
+
+      <ul class="mt-5 divide-y divide-line">
+        @for (category of categories; track category) {
+          <li class="grid gap-x-4 gap-y-1 py-3 sm:grid-cols-[1fr_9rem] sm:items-center">
+            <div>
+              <label class="font-semibold" [for]="'budget-' + category">{{
+                t('budgetPage.categories.' + category)
+              }}</label>
+              @if (range(category); as range) {
+                <p class="text-sm text-ink-soft">
+                  {{ t('budgetPage.range', { city: city()?.city, amount: rangeText(range) }) }}
+                </p>
+                @if (range.note; as note) {
+                  <p class="text-sm text-ink-soft">{{ note[language()] }}</p>
+                }
+              }
+            </div>
+            <div class="flex items-center gap-2">
+              <input
+                #amount
+                type="number"
+                inputmode="decimal"
+                min="0"
+                step="1"
+                class="field text-end"
+                [id]="'budget-' + category"
+                [value]="budget.amounts()[category]"
+                (change)="setAmount(category, amount.value)"
+              />
+              <span aria-hidden="true">€</span>
+            </div>
+          </li>
+        }
+      </ul>
+
+      @if (budget.hasSaved()) {
+        <button type="button" class="button-secondary mt-4 print:hidden" (click)="budget.reset()">
+          {{ t('budgetPage.reset') }}
+        </button>
+      }
+      <p class="mt-3 text-sm text-ink-soft">{{ t('budgetPage.saved') }}</p>
+    </section>
+
+    <section
+      class="rounded-card bg-primary-tint p-5 lg:sticky lg:top-24"
+      aria-labelledby="budget-summary"
+    >
+      <h2 id="budget-summary" class="text-xl">{{ t('budgetPage.summary') }}</h2>
+      <dl class="mt-4 space-y-3" aria-live="polite">
+        <div class="flex justify-between gap-4">
+          <dt>{{ t('budgetPage.total') }}</dt>
+          <dd class="font-bold whitespace-nowrap">{{ euro(budget.total()) }}</dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt>
+            {{ t('budgetPage.transfer') }}
+            <app-status-badge class="ms-1" status="official" />
+          </dt>
+          <dd class="font-bold whitespace-nowrap">{{ euro(costs().monthlyTransfer) }}</dd>
+        </div>
+        <div class="flex justify-between gap-4 border-t border-line pt-3">
+          <dt>{{ balance() >= 0 ? t('budgetPage.left') : t('budgetPage.missing') }}</dt>
+          <dd class="font-bold whitespace-nowrap" [class.text-danger]="balance() < 0">
+            {{ euro(balance() < 0 ? -balance() : balance()) }}
+          </dd>
+        </div>
+        <div class="flex justify-between gap-4">
+          <dt>{{ t('budgetPage.year') }}</dt>
+          <dd class="font-bold whitespace-nowrap">{{ euro(budget.total() * 12) }}</dd>
+        </div>
+      </dl>
+      <p class="mt-4 text-sm">{{ t('budgetPage.transferNote', { rules: rulesYear }) }}</p>
+    </section>
+  </div>
+
+  <div class="max-w-3xl">
+    <app-content-body class="mt-12 block" [page]="content()" />
+    <app-verification-note class="mt-10 block" [page]="content()" />
+  </div>
+</div>

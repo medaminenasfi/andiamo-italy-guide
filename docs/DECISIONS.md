@@ -4,7 +4,7 @@
 
 - **Target year 2027/28.** Rules shown are the latest published (2026/27), always labelled as such and "to be confirmed". A 2026/27 date is never presented as a 2027/28 date.
 - **Three statuses:** Officiel, À vérifier, Témoignage (facts the source guide marks neither way).
-- **French first.** Arabic and English content drafts come later, marked "traduction non relue" until reviewed.
+- **French first.** Every page has Arabic and English drafts, marked "traduction non relue" until reviewed; French is the reference.
 - **Official rule first** when a testimony contradicts it.
 
 ## Technical
@@ -17,9 +17,9 @@
 - **Tailwind 4 tokens live in `src/styles.css`** (`@theme`), since version 4 is configured in CSS. Colours are semantic, so components rarely need `dark:`.
 - **Inline script in `index.html`** sets the theme and remembered language before first paint.
 - **Native `<dialog>` for the menu:** focus trap, Escape and inert background without a library.
-- **Placeholder page for unbuilt sections,** set to `noindex`, so navigation never leads to a 404.
+- **Every menu page must have a route:** the placeholder used while sections were built is gone, and a page id without a route fails the build.
 - **`marked` runs at build time** (`scripts/build-content.mjs`): Markdown becomes typed blocks, one lazy chunk per page and language. No parser is sent to phones, and an invalid status, source or internal link stops the build.
-- **Titles and key facts are translated before bodies:** an `ar` or `en` file without a body shows the French body with a notice, and is `noindex` until translated.
+- **French fallback kept for new pages:** an `ar` or `en` file without a body shows the French body with a notice, and is `noindex` until translated.
 - **Data files** (`data/*.json`) are compiled to typed modules with the content: a wrong field fails the type check, a duplicate id or unknown page stops the build. Labels are stored in the three languages.
 - **Checklist item ids are permanent:** they are the keys saved on students' devices.
 - **Saved progress is read after hydration,** so the first render matches the prerendered page.
@@ -30,4 +30,9 @@
 - **Shared favourites are an explicit list** (`?ids=a,b`): someone opening the link sees the sender's selection, not their own favourites.
 - **Fees and dates belong to the university,** not the programme: that is how the official sites publish them.
 - **Researched programmes stay "À vérifier"** until the owner reviews them, even when read on the official site; each card shows the reading date.
+- **Budget starts empty** and is prefilled only when the visitor picks a city, with the top of each official range; weekly figures become monthly (× 52 ÷ 12).
+- **Programme access can be null** when the official page does not say it, rather than guessing open or limited.
 - **`.ics` built in the browser** (`core/services/ics.ts`), all-day events, no reminder: no dependency, nothing sent.
+- **Translations show "non relue"** until their front matter says `reviewed: true`; French stays the reference. Pages list the languages that have a body, for hreflang.
+- **Sitemap built after prerender** from the HTML files that are not `noindex`, only when `SITE.url` is set; robots.txt is always published.
+- **No offline mode for now:** it needs `@angular/service-worker` (a new dependency) and a cache strategy for content updates; to decide with the owner.

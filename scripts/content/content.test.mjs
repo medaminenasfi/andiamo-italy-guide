@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { checkChecklists, checkDeadlines, checkPrograms } from './data.mjs';
+import {
+  checkChecklists,
+  checkCosts,
+  checkDeadlines,
+  checkGlossary,
+  checkPrograms,
+} from './data.mjs';
 import { parseFrontMatter } from './front-matter.mjs';
 import { createMarkdown } from './markdown.mjs';
 import { buildPage } from './page.mjs';
@@ -56,6 +62,17 @@ test('an untranslated body falls back to French, with translated titles', () => 
   assert.equal(built.bodyLanguage, 'fr');
   assert.equal(built.period, 'Spring');
   assert.equal(built.blocks[0].html, '<p>Corps</p>\n');
+});
+
+test('a translated body is a draft until it is marked reviewed', () => {
+  const fr = page('status: testimony', 'Corps');
+  const draft = buildPage('x', 'en', { fr, en: page('', 'Body') }, badges).page;
+  const checked = buildPage('x', 'en', { fr, en: page('reviewed: true', 'Body') }, badges).page;
+  assert.equal(draft.bodyLanguage, 'en');
+  assert.equal(draft.reviewed, false);
+  assert.deepEqual(draft.languages, ['fr', 'en']);
+  assert.equal(checked.reviewed, true);
+  assert.equal(buildPage('x', 'fr', { fr }, badges).page.reviewed, true);
 });
 
 test('official pages must carry a verification date, sources an https URL', () => {
@@ -129,5 +146,20 @@ test('deadlines need real dates, an academic year and a known university', () =>
   assert.throws(
     () => checkDeadlines([{ ...deadline, academicYear: '2027' }], known),
     /academic year/,
+  );
+});
+
+test('glossary links and cost ranges are checked', () => {
+  assert.doesNotThrow(() => checkGlossary([{ id: 'a', page: 'logement' }], ['logement']));
+  assert.throws(() => checkGlossary([{ id: 'a', page: 'nope' }], ['logement']), /unknown page/);
+  const city = { id: 'pv', sourceUrl: 'https://x.it', lastVerified: '2026-12-18', items: [] };
+  assert.doesNotThrow(() => checkCosts({ monthlyTransfer: 783.06, cities: [city] }));
+  assert.throws(
+    () =>
+      checkCosts({
+        monthlyTransfer: 783.06,
+        cities: [{ ...city, items: [{ category: 'food', min: 9, max: 1 }] }],
+      }),
+    /invalid range/,
   );
 });

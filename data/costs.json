@@ -1,0 +1,74 @@
+{
+  "monthlyTransfer": 783.06,
+  "cities": [
+    {
+      "id": "pavia",
+      "city": "Pavia",
+      "source": "Università di Pavia",
+      "sourceUrl": "https://en.unipv.it/en/university/campus/town-pavia",
+      "lastVerified": "2026-12-18",
+      "total": { "min": 600, "max": 1000 },
+      "items": [
+        {
+          "category": "housing",
+          "min": 250,
+          "max": 600,
+          "period": "month",
+          "note": {
+            "fr": "Chambre en collegio : 250 à 350 €. Chambre en appartement privé : 300 à 450 €. Studio : 600 à 700 €.",
+            "ar": "غرفة في collegio: من 250 إلى 350 €. غرفة في شقة خاصة: من 300 إلى 450 €. استوديو: من 600 إلى 700 €.",
+            "en": "Room in a collegio: €250 to €350. Room in a private flat: €300 to €450. Studio: €600 to €700."
+          }
+        },
+        { "category": "food", "min": 150, "max": 200, "period": "month", "note": null },
+        {
+          "category": "transport",
+          "min": 25,
+          "max": 25,
+          "period": "month",
+          "note": {
+            "fr": "Abonnement étudiant UNIPASS 2026/27 : 27 € pour l’année.",
+            "ar": "اشتراك الطلبة UNIPASS 2026/27: 27 € للسنة.",
+            "en": "UNIPASS student pass 2026/27: €27 for the year."
+          }
+        },
+        { "category": "phone", "min": 15, "max": 30, "period": "month", "note": null },
+        { "category": "study", "min": 50, "max": 50, "period": "month", "note": null },
+        { "category": "leisure", "min": 100, "max": 100, "period": "month", "note": null }
+      ]
+    },
+    {
+      "id": "venezia",
+      "city": "Venezia",
+      "source": "Università Ca’ Foscari Venezia",
+      "sourceUrl": "https://www.unive.it/pag/12525/",
+      "lastVerified": "2026-12-18",
+      "total": { "min": 900, "max": 900 },
+      "items": [
+        {
+          "category": "housing",
+          "min": 300,
+          "max": 550,
+          "period": "month",
+          "note": {
+            "fr": "Hors charges. Centre historique : environ 550 € (chambre seule) ou 400 € (partagée). Terre ferme : environ 400 € ou 300 €.",
+            "ar": "دون المصاريف. المركز التاريخي: حوالي 550 € (غرفة فردية) أو 400 € (مشتركة). البر الرئيسي: حوالي 400 € أو 300 €.",
+            "en": "Excluding bills. Historic centre: about €550 (single room) or €400 (shared). Mainland: about €400 or €300."
+          }
+        },
+        { "category": "food", "min": 50, "max": 80, "period": "week", "note": null },
+        {
+          "category": "transport",
+          "min": 25,
+          "max": 25,
+          "period": "month",
+          "note": {
+            "fr": "Abonnement étudiant mensuel. Un ticket de vaporetto ou de bus coûte 1,50 €.",
+            "ar": "اشتراك شهري للطلبة. تذكرة vaporetto أو الحافلة بـ 1,50 €.",
+            "en": "Monthly student pass. A vaporetto or bus ticket costs €1.50."
+          }
+        }
+      ]
+    }
+  ]
+}

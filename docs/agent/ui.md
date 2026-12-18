@@ -26,7 +26,7 @@
 ## Adding a page
 
 - Id + menu group: `src/app/core/routing/pages.ts`
-- Route: `src/app/app.routes.ts`; replace `comingSoon(id)`, drop `noindex`
+- Route: `src/app/app.routes.ts` (the build fails if a page id has no route)
 - Text: `pages.<id>.title` and `.description` (also used for SEO)
 - Tool page: add to `TOOL_ROUTES`; Markdown page with own layout: `SECTION_PAGES`
 - Guide page: only add `content/fr/<path>.md`; route and menu title exist

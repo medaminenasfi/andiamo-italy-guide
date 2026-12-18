@@ -60,3 +60,38 @@ test('ticking a scam sign shows a warning', async ({ page }) => {
   await page.getByRole('checkbox', { name: /prix est trop bas/ }).check();
   await expect(page.getByText(/Signes cochés : 1\. N’envoyez pas d’argent/)).toBeVisible();
 });
+
+test('the budget compares monthly expenses with the blocked account transfer', async ({ page }) => {
+  await page.goto('/budget');
+  const summary = page.locator('section').filter({ has: page.locator('#budget-summary') });
+  // Retry until hydration has attached the handlers.
+  await expect(async () => {
+    await page.getByLabel('Ville de référence').selectOption('venezia');
+    await page
+      .getByRole('button', { name: 'Pré-remplir avec cette ville' })
+      .click({ timeout: 1000 });
+    await expect(page.getByLabel('Logement')).toHaveValue('550', { timeout: 500 });
+  }).toPass();
+  await expect(summary.getByText(/Il vous manque/)).toBeVisible();
+
+  await page.getByLabel('Logement').fill('300');
+  await page.getByLabel('Logement').blur();
+  await expect(summary.getByText(/Il vous reste/)).toBeVisible();
+
+  await page.reload();
+  await expect(page.getByLabel('Logement')).toHaveValue('300');
+  await page.getByRole('button', { name: 'Tout remettre à zéro' }).click();
+  await expect(page.getByLabel('Logement')).toHaveValue('0');
+});
+
+test('the glossary finds Italian and Tunisian words', async ({ page }) => {
+  await page.goto('/lexique');
+  await expect(async () => {
+    await page.getByLabel('Rechercher un mot').fill('questura');
+    await expect(page.getByText(/Mots affichés : 1 sur/)).toBeVisible({ timeout: 500 });
+  }).toPass();
+  await page.getByLabel('Rechercher un mot').fill('');
+  await page.getByLabel('Thème', { exact: true }).selectOption('tunisie');
+  await expect(page.getByText('Madhmoun', { exact: true })).toBeVisible();
+  await expect(page.getByText('Questura', { exact: true })).toBeHidden();
+});

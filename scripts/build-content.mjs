@@ -2,7 +2,13 @@
 import { glob, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { PAGE_IDS } from '../src/app/core/routing/pages.ts';
-import { checkChecklists, checkDeadlines, checkPrograms } from './content/data.mjs';
+import {
+  checkChecklists,
+  checkCosts,
+  checkDeadlines,
+  checkGlossary,
+  checkPrograms,
+} from './content/data.mjs';
 import { buildPage } from './content/page.mjs';
 
 const root = join(import.meta.dirname, '..');
@@ -47,7 +53,9 @@ for (const language of LANGUAGES) {
   const built = [];
   for (const path of paths) {
     const texts = { fr: await readText(join(root, `content/fr/${path}.md`)) };
-    texts[language] ??= await readOptional(join(root, `content/${language}/${path}.md`));
+    for (const other of LANGUAGES) {
+      texts[other] ??= await readOptional(join(root, `content/${other}/${path}.md`));
+    }
     try {
       const result = buildPage(path, language, texts, badges);
       checkLinks(result.page, paths);
@@ -90,6 +98,8 @@ const DATA = {
   guarantors: { type: 'GuarantorData', name: 'GuarantorData', model: 'guarantor' },
   programs: { type: 'ProgramData', name: 'ProgramData', model: 'program' },
   deadlines: { type: 'readonly Deadline[]', name: 'Deadline', model: 'deadline' },
+  glossary: { type: 'readonly GlossaryEntry[]', name: 'GlossaryEntry', model: 'glossary' },
+  costs: { type: 'CostData', name: 'CostData', model: 'budget' },
 };
 let universities = new Set();
 for (const [file, { type, name, model }] of Object.entries(DATA)) {
@@ -100,6 +110,10 @@ for (const [file, { type, name, model }] of Object.entries(DATA)) {
     universities = checkPrograms(data);
   } else if (file === 'deadlines') {
     checkDeadlines(data, universities);
+  } else if (file === 'glossary') {
+    checkGlossary(data, [...paths, ...PAGE_IDS]);
+  } else if (file === 'costs') {
+    checkCosts(data);
   }
   await write(
     `data/${file}.ts`,

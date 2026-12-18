@@ -6,7 +6,7 @@
 - Pages: `content/{fr,ar,en}/**/*.md`; path = URL; French required
 - Compiler: `scripts/build-content.mjs` → `src/generated/` (never edit); types: `src/app/core/models/content.ts`
 - Runs before start, build, test, lint. After editing Markdown during `npm start`: `npm run content`
-- Data: `data/{checklists,guarantors,programs,deadlines}.json` → `src/generated/data/`; types in `core/models/`; register new files in `DATA` (compiler), checks in `scripts/content/data.mjs`
+- Data: `data/{checklists,guarantors,programs,deadlines,glossary,costs}.json` → `src/generated/data/`; types in `core/models/`; register new files in `DATA` (compiler), checks in `scripts/content/data.mjs`
 - Labels: `{fr, ar, en}`. Never rename a checklist item id (saved on devices)
 
 ## Front matter
@@ -14,6 +14,7 @@
 - All languages: title, description, period?, where?, cost?, delay?
 - French only: order? (position in section), status, lastVerified? (required if official), sources? (`- Label | https url`)
 - ar/en without body: French body + notice + noindex
+- ar/en with body: "traduction non relue" notice until `reviewed: true`
 
 ## Markdown extras
 
@@ -29,8 +30,8 @@
 - Program: id, name (official), nameLang, university, degree (bachelor|master), language (it|en|mixed), field, city, access (open|restricted), tests[] (ids in `models/program.ts`, empty = not stated), note, officialUrl, lastVerified, status
 - Deadline (`deadlines.json`): id, label, start?, date, kind, academicYear, university?, sourceUrl, lastVerified, status
 - Fees and dates live on the university, not the programme. Never rename a programme id (saved as favourite)
-- Planned: GlossaryEntry: it, fr, ar, en?, category
-- CostEntry: city, category, min, max, currency (EUR), note?, lastVerified
+- GlossaryEntry: id, term, termLang, arabic?, category, definition {fr, ar, en}, page?
+- Costs: monthlyTransfer, cities[{id, city, source, sourceUrl, lastVerified, total, items[{category, min, max, period (month|week), note}]}]
 - Dated facts: `academicYear`. Samples: `sample: true`, unverified, "Exemple" badge
 
 ## Verification

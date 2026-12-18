@@ -1,6 +1,6 @@
 # Phases
 
-**Now: Phase 4 done. Phase 5 is next.** Section numbers (§) refer to `content/source/guide-etudes-italie-tunisie.md`.
+**Now: Phase 6 done except the steps that need the owner (domain, hosting account, error contact).** Section numbers (§) refer to `content/source/guide-etudes-italie-tunisie.md`.
 
 ## Phase 0: Plan ✅
 
@@ -56,22 +56,23 @@ Home:
 ## Phase 4: Programmes and Dates limites ✅
 
 - [x] §15 five universities with fee and portal, marked À vérifier; official fee shown beside it when found
-- [x] 24 programs researched on official sites (Pavia, Ca' Foscari, Messina); owner review pending (`docs/TODO-CONTENT.md`)
+- [x] 29 programs researched on official sites (Pavia, Ca' Foscari, Messina, Torino); owner review pending (`docs/TODO-CONTENT.md`)
 - [x] Filters, search, sort, favourites, shareable links
 - [x] Dated rules from §1 and §9 (30/11/2026, 31/01/2027), labelled 2026/27; university calendars 2027/28; `.ics` export
 
-## Phase 5: Remaining pages ⏳ next
+## Phase 5: Remaining pages ✅
 
-- [ ] Budget: editable amounts, researched costs, 783,06 €/month reference (§8.2)
-- [ ] Lexique: intro "Lexique rapide" and terms used across the guide
-- [ ] FAQ: answers taken from the guide only
-- [ ] Villes: Ancona and Fermo, researched (nothing in the guide)
-- [ ] À propos: sources, §17 links, verification dates, §18 open points, error contact
+- [x] Budget: editable amounts saved on the device, Pavia and Venezia official estimates, 783,06 €/month comparison (§8.2)
+- [x] Lexique: 41 terms ("Lexique rapide" + terms across the guide), search and themes
+- [x] FAQ: 14 answers taken from the guide only
+- [x] Villes: Ancona and Fermo from official sites (Fermo incomplete)
+- [x] À propos: sources, §17 links, verification dates, §18 open points; error contact not set yet
 
-## Phase 6: Polish and launch
+## Phase 6: Polish and launch ✅ (launch waits for the owner)
 
-- [ ] Arabic and English content drafts, marked "traduction non relue"
-- [ ] Responsive and RTL review at all widths, accessibility audit, Lighthouse
-- [ ] Sitemap, robots, canonical links (need the public URL)
-- [ ] Offline mode (optional)
-- [ ] README and Cloudflare Pages deployment guide
+- [x] Arabic and English bodies for all 31 pages, marked "traduction non relue" until `reviewed: true`
+- [x] Responsive and RTL review, axe on translated pages, Lighthouse mobile: Performance 94–99, other categories 100
+- [x] robots.txt; sitemap, canonical and hreflang generated once `SITE.url` is set
+- [ ] Offline mode: postponed, needs a new dependency (owner decision)
+- [x] README with content editing and Cloudflare Pages deployment
+- [ ] Owner: choose domain, deploy, publish error-report contact, find Arabic and English reviewers

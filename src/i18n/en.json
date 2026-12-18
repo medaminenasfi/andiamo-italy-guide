@@ -60,11 +60,6 @@
       "all": "See all the steps"
     }
   },
-  "comingSoon": {
-    "heading": "This page is being prepared",
-    "text": "It will be published once the information has been reviewed.",
-    "back": "Back to home"
-  },
   "notFound": {
     "text": "The address may be wrong, or the page has moved.",
     "back": "Back to home"
@@ -86,6 +81,7 @@
     "sources": "Official links",
     "confirm": "{{rules}} rules, to be confirmed for {{year}} before you act.",
     "notTranslated": "This content is not translated yet. It is shown in French.",
+    "notReviewed": "Translation not yet reviewed. If in doubt, the French version is the reference.",
     "previous": "Previous",
     "next": "Next",
     "pagination": "Next and previous pages",
@@ -219,6 +215,50 @@
     "addHint": "Downloads an .ics file that Google Calendar, Outlook and phone calendars can open.",
     "source": "Source",
     "icsDescription": "Academic year {{year}}. Check the official website before acting: {{url}}"
+  },
+  "glossary": {
+    "tunisie": "Tunisian words",
+    "candidature": "Application",
+    "visa": "Visa",
+    "arrivee": "Arrival in Italy",
+    "logement": "Housing"
+  },
+  "lexiquePage": {
+    "filters": "Search the glossary",
+    "search": "Search for a word",
+    "searchHint": "Italian, Tunisian or French word",
+    "category": "Topic",
+    "all": "All topics",
+    "count": "Words shown: {{count}} of {{total}}",
+    "none": "No word matches. Try another word or topic.",
+    "more": "Learn more"
+  },
+  "budgetPage": {
+    "formTitle": "Your monthly expenses",
+    "city": "Reference city",
+    "noCity": "Choose a city",
+    "fill": "Prefill with this city",
+    "source": "Estimates from: {{source}}",
+    "cityTotal": "Monthly budget advised by the university: {{amount}}",
+    "range": "{{city}}: {{amount}} per month",
+    "categories": {
+      "housing": "Housing",
+      "food": "Food",
+      "transport": "Transport",
+      "phone": "Phone",
+      "study": "Study (books, supplies)",
+      "leisure": "Leisure",
+      "other": "Other expenses"
+    },
+    "reset": "Reset everything to zero",
+    "saved": "Your amounts stay on this device; nothing is sent.",
+    "summary": "Your month",
+    "total": "Expenses per month",
+    "transfer": "Blocked account transfer",
+    "left": "You have left",
+    "missing": "You are short by",
+    "year": "Expenses over 12 months",
+    "transferNote": "The monthly transfer follows the {{rules}} rules. If it does not cover your expenses, plan other resources."
   },
   "pages": {
     "home": {

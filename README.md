@@ -40,3 +40,25 @@ npm run format
 | `docs/TODO-CONTENT.md` | Missing or unverified information                        |
 
 Site name, public URL and academic years are set in `src/app/core/config/site.config.ts`.
+
+## Edit the content
+
+- Guide pages: edit `content/fr/**/*.md`, then the same file in `content/ar/` and `content/en/`. Syntax and front matter: `docs/agent/content.md`.
+- Programmes, dates, costs, glossary, checklists: `data/*.json`. The build stops on a broken date, URL or duplicate id.
+- Every fact needs its official link. Anything not confirmed is marked `{verifier}` and listed in `docs/TODO-CONTENT.md`.
+- Arabic and English pages show "traduction non relue" until a reader checks them and adds `reviewed: true` to their front matter.
+
+## Deploy (Cloudflare Pages)
+
+The site is static files only: any free static host works. With Cloudflare Pages:
+
+1. Push the repository to GitHub or GitLab.
+2. In Cloudflare, create a Pages project connected to the repository.
+3. Build command: `npm run build`. Output directory: `dist/studia-italia/browser`.
+4. Add the environment variable `NODE_VERSION` with the Node version given above.
+5. Deploy, then open a few pages in each language and an unknown URL (it should show the 404 page).
+
+Once the public address is known:
+
+1. Put it in `url` in `src/app/core/config/site.config.ts`, without a trailing slash.
+2. Rebuild: canonical and language links are added to each page, and `sitemap.xml` is generated and referenced in `robots.txt`.

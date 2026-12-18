@@ -1,0 +1,498 @@
+[
+  {
+    "id": "million",
+    "term": "Million",
+    "termLang": "fr",
+    "arabic": "مليون",
+    "category": "tunisie",
+    "definition": {
+      "fr": "Dans le langage courant, « 1 million » veut dire 1 000 DT. « 24 millions » = 24 000 DT.",
+      "ar": "في الكلام اليومي «مليون» تعني 1000 دينار. «24 مليون» = 24000 دينار.",
+      "en": "In everyday speech, “1 million” means 1,000 TND. “24 millions” = 24,000 TND."
+    }
+  },
+  {
+    "id": "madhmoun",
+    "term": "Madhmoun",
+    "termLang": "ar",
+    "arabic": "مضمون",
+    "category": "tunisie",
+    "definition": {
+      "fr": "Extrait de naissance.",
+      "ar": "مضمون الولادة.",
+      "en": "Birth certificate extract."
+    },
+    "page": "parcours/dossier-visa"
+  },
+  {
+    "id": "vie-collective",
+    "term": "Vie collective",
+    "termLang": "fr",
+    "arabic": "الحياة الجماعية",
+    "category": "tunisie",
+    "definition": {
+      "fr": "Attestation de vie collective : la composition de la famille.",
+      "ar": "شهادة الحياة الجماعية: تركيبة العائلة.",
+      "en": "Certificate of household composition."
+    },
+    "page": "parcours/bourse-foyer"
+  },
+  {
+    "id": "qbadha",
+    "term": "Qbadha",
+    "termLang": "ar",
+    "arabic": "القباضة",
+    "category": "tunisie",
+    "definition": {
+      "fr": "Recette des finances, où l'on obtient par exemple la déclaration d'impôts des parents.",
+      "ar": "القباضة المالية، حيث تُستخرج مثلًا التصريح الجبائي للوالدين.",
+      "en": "Tax office, where for example parents' tax returns are obtained."
+    },
+    "page": "parcours/bourse-foyer"
+  },
+  {
+    "id": "baladiya",
+    "term": "Baladiya",
+    "termLang": "ar",
+    "arabic": "البلدية",
+    "category": "tunisie",
+    "definition": {
+      "fr": "Municipalité. Le garant y signe la prise en charge.",
+      "ar": "البلدية. يمضي فيها الضامن على التعهد بالتكفل.",
+      "en": "Municipality. The guarantor signs the financial support statement there."
+    },
+    "page": "garant"
+  },
+  {
+    "id": "dov",
+    "term": "Dichiarazione di valore (DoV)",
+    "termLang": "it",
+    "category": "candidature",
+    "definition": {
+      "fr": "Déclaration de valeur : document de l'Ambassade d'Italie qui accompagne votre diplôme. Rendez-vous sur Prenot@mi.",
+      "ar": "تصريح القيمة: وثيقة من سفارة إيطاليا ترافق شهادتك. الموعد عبر Prenot@mi.",
+      "en": "Declaration of value: an Italian Embassy document that goes with your diploma. Booked on Prenot@mi."
+    },
+    "page": "parcours/declaration-de-valeur"
+  },
+  {
+    "id": "cimea",
+    "term": "CIMEA",
+    "termLang": "it",
+    "category": "candidature",
+    "definition": {
+      "fr": "Organisme italien qui délivre une attestation de comparabilité, acceptée par certaines universités à la place de la DoV.",
+      "ar": "هيئة إيطالية تصدر شهادة مقارنة، تقبلها بعض الجامعات بدل DoV.",
+      "en": "Italian body that issues a statement of comparability, accepted by some universities instead of the DoV."
+    },
+    "page": "parcours/declaration-de-valeur"
+  },
+  {
+    "id": "prenotami",
+    "term": "Prenot@mi",
+    "termLang": "it",
+    "category": "candidature",
+    "definition": {
+      "fr": "Site de rendez-vous de l'Ambassade d'Italie, utilisé pour la DoV.",
+      "ar": "موقع مواعيد سفارة إيطاليا، يُستعمل لـ DoV.",
+      "en": "Italian Embassy booking website, used for the DoV."
+    },
+    "page": "parcours/declaration-de-valeur"
+  },
+  {
+    "id": "traducteur-assermente",
+    "term": "Traducteur assermenté",
+    "termLang": "fr",
+    "category": "candidature",
+    "definition": {
+      "fr": "Traducteur officiel qui traduit vos documents en italien. La liste est au ministère de la Justice.",
+      "ar": "مترجم محلف يترجم وثائقك إلى الإيطالية. القائمة لدى وزارة العدل.",
+      "en": "Sworn translator who translates your documents into Italian. The list is held by the Ministry of Justice."
+    },
+    "page": "parcours/traduction-diplomes"
+  },
+  {
+    "id": "apostille",
+    "term": "Apostille",
+    "termLang": "fr",
+    "category": "candidature",
+    "definition": {
+      "fr": "Tampon qui rend un document tunisien valable en Italie. En 2026/27, tous les documents du visa doivent être traduits et apostillés.",
+      "ar": "ختم يجعل الوثيقة التونسية صالحة في إيطاليا. في 2026/27 يجب ترجمة كل وثائق التأشيرة وختمها بالأبوستيل.",
+      "en": "Stamp that makes a Tunisian document valid in Italy. In 2026/27, all visa documents must be translated and apostilled."
+    },
+    "page": "parcours/traduction-diplomes"
+  },
+  {
+    "id": "universitaly",
+    "term": "Universitaly",
+    "termLang": "it",
+    "category": "candidature",
+    "definition": {
+      "fr": "Portail national où vous faites la pré-inscription après l'admission. Une seule université et un seul programme.",
+      "ar": "البوابة الوطنية للتسجيل المسبق بعد القبول. جامعة واحدة وبرنامج واحد فقط.",
+      "en": "National portal for pre-enrolment after admission. Only one university and one programme."
+    },
+    "page": "parcours/candidature-universitaly"
+  },
+  {
+    "id": "preiscrizione",
+    "term": "Preiscrizione",
+    "termLang": "it",
+    "category": "candidature",
+    "definition": {
+      "fr": "Pré-inscription sur Universitaly. L'université la valide et la transmet à l'Ambassade, ce qui déclenche l'e-mail d'Almaviva.",
+      "ar": "التسجيل المسبق في Universitaly. تصادق عليه الجامعة وترسله إلى السفارة، فيصلك بريد Almaviva.",
+      "en": "Pre-enrolment on Universitaly. The university validates and sends it to the Embassy, which triggers the Almaviva email."
+    },
+    "page": "parcours/candidature-universitaly"
+  },
+  {
+    "id": "cisia",
+    "term": "CISIA",
+    "termLang": "it",
+    "category": "candidature",
+    "definition": {
+      "fr": "Organisme qui fait passer les tests TOLC et le test d'italien en ligne ITA L2.",
+      "ar": "الهيئة التي تنظم اختبارات TOLC واختبار الإيطالية عبر الإنترنت ITA L2.",
+      "en": "Body that runs the TOLC tests and the ITA L2 online Italian test."
+    },
+    "page": "parcours/tests"
+  },
+  {
+    "id": "tolc",
+    "term": "TOLC",
+    "termLang": "it",
+    "category": "candidature",
+    "definition": {
+      "fr": "Test d'admission du CISIA. TOLC-I pour l'informatique et l'ingénierie, TOLC-E pour l'économie.",
+      "ar": "اختبار قبول من CISIA. TOLC-I للإعلامية والهندسة، TOLC-E للاقتصاد.",
+      "en": "CISIA admission test. TOLC-I for computing and engineering, TOLC-E for economics."
+    },
+    "page": "parcours/tests"
+  },
+  {
+    "id": "ita-l2",
+    "term": "ITA L2",
+    "termLang": "it",
+    "category": "candidature",
+    "definition": {
+      "fr": "Test d'italien en ligne du CISIA, noté sur 72. Certaines universités l'acceptent : demandez-leur.",
+      "ar": "اختبار الإيطالية عبر الإنترنت من CISIA، على 72. تقبله بعض الجامعات: اسألها.",
+      "en": "CISIA online Italian test, scored out of 72. Some universities accept it: ask them."
+    },
+    "page": "parcours/tests"
+  },
+  {
+    "id": "plida-celi",
+    "term": "PLIDA, CELI",
+    "termLang": "it",
+    "category": "candidature",
+    "definition": {
+      "fr": "Certificats officiels de langue italienne.",
+      "ar": "شهادات رسمية في اللغة الإيطالية.",
+      "en": "Official Italian language certificates."
+    },
+    "page": "parcours/tests"
+  },
+  {
+    "id": "numero-programmato",
+    "term": "Numero programmato",
+    "termLang": "it",
+    "category": "candidature",
+    "definition": {
+      "fr": "Programme à places limitées : un classement décide qui est admis.",
+      "ar": "برنامج بعدد مقاعد محدود: الترتيب يحدد من يُقبل.",
+      "en": "Programme with limited places: a ranking decides who is admitted."
+    },
+    "page": "programmes"
+  },
+  {
+    "id": "ofa",
+    "term": "OFA",
+    "termLang": "it",
+    "category": "candidature",
+    "definition": {
+      "fr": "Obblighi formativi aggiuntivi : rattrapages à valider en 1re année si votre niveau au test est trop bas.",
+      "ar": "التزامات تكوينية إضافية: مواد تدارك في السنة الأولى إذا كان مستواك في الاختبار ضعيفًا.",
+      "en": "Obblighi formativi aggiuntivi: catch-up requirements in year 1 if your test level is too low."
+    },
+    "page": "programmes"
+  },
+  {
+    "id": "laurea",
+    "term": "Laurea triennale, laurea magistrale",
+    "termLang": "it",
+    "category": "candidature",
+    "definition": {
+      "fr": "Licence (3 ans) et master (2 ans) en Italie.",
+      "ar": "الإجازة (3 سنوات) والماجستير (سنتان) في إيطاليا.",
+      "en": "Bachelor's (3 years) and master's (2 years) in Italy."
+    },
+    "page": "programmes"
+  },
+  {
+    "id": "visa-d",
+    "term": "Visa D",
+    "termLang": "fr",
+    "category": "visa",
+    "definition": {
+      "fr": "Visa long séjour pour études. Il est révoqué si vous n'êtes pas inscrit sur Universitaly à la date fixée.",
+      "ar": "تأشيرة إقامة طويلة للدراسة. تُلغى إذا لم تكن مسجلًا في Universitaly في الأجل المحدد.",
+      "en": "Long-stay study visa. It is revoked if you are not enrolled on Universitaly by the set date."
+    },
+    "page": "parcours/dossier-visa"
+  },
+  {
+    "id": "almaviva",
+    "term": "Almaviva",
+    "termLang": "fr",
+    "category": "visa",
+    "definition": {
+      "fr": "Centre de visa pour l'Italie à Tunis. Il vous contacte par e-mail pour fixer la date du dépôt, qui ne peut pas être changée.",
+      "ar": "مركز التأشيرات لإيطاليا في تونس. يتصل بك عبر البريد لتحديد موعد الإيداع، ولا يمكن تغييره.",
+      "en": "Visa centre for Italy in Tunis. It emails you a date to submit your file, which cannot be changed."
+    },
+    "page": "parcours/rendez-vous-visa"
+  },
+  {
+    "id": "compte-bloque",
+    "term": "Compte bloqué",
+    "termLang": "fr",
+    "category": "visa",
+    "definition": {
+      "fr": "Preuve financière : au moins 10 179,85 € bloqués 1 an, avec un virement de 783,06 € par mois vers l'Italie (règle 2026/27).",
+      "ar": "الإثبات المالي: 10 179,85 € على الأقل مجمدة لمدة سنة، مع تحويل 783,06 € شهريًا إلى إيطاليا (قاعدة 2026/27).",
+      "en": "Financial proof: at least €10,179.85 blocked for 1 year, with a €783.06 monthly transfer to Italy (2026/27 rule)."
+    },
+    "page": "parcours/dossier-visa"
+  },
+  {
+    "id": "prise-en-charge",
+    "term": "Prise en charge",
+    "termLang": "fr",
+    "category": "visa",
+    "definition": {
+      "fr": "Engagement du garant à payer vos frais. Il doit être un parent ou de la famille jusqu'au 4ᵉ degré.",
+      "ar": "تعهد الضامن بتحمل مصاريفك. يجب أن يكون من الوالدين أو العائلة حتى الدرجة الرابعة.",
+      "en": "The guarantor's commitment to pay your costs. They must be a parent or a relative up to the 4th degree."
+    },
+    "page": "garant"
+  },
+  {
+    "id": "permesso",
+    "term": "Permesso di soggiorno",
+    "termLang": "it",
+    "category": "arrivee",
+    "definition": {
+      "fr": "Titre de séjour. À demander dans les 8 jours après votre arrivée, avec le kit de la poste.",
+      "ar": "بطاقة الإقامة. تُطلب خلال 8 أيام من وصولك، بملف البريد (kit).",
+      "en": "Residence permit. Apply within 8 days of arrival, with the post office kit."
+    },
+    "page": "apres-arrivee/permesso-di-soggiorno"
+  },
+  {
+    "id": "kit",
+    "term": "Kit",
+    "termLang": "it",
+    "category": "arrivee",
+    "definition": {
+      "fr": "Enveloppe de formulaires pour le permesso, à demander à la Poste Italiane et à y déposer.",
+      "ar": "ظرف استمارات الإقامة، يُطلب من Poste Italiane ويُودع فيه.",
+      "en": "Envelope of permit forms, picked up and handed in at Poste Italiane."
+    },
+    "page": "apres-arrivee/permesso-di-soggiorno"
+  },
+  {
+    "id": "ricevuta",
+    "term": "Ricevuta",
+    "termLang": "it",
+    "category": "arrivee",
+    "definition": {
+      "fr": "Reçu remis au dépôt du kit. Gardez-le précieusement en attendant le permesso.",
+      "ar": "الوصل الذي تتسلمه عند إيداع الملف. احتفظ به جيدًا في انتظار الإقامة.",
+      "en": "Receipt you get when you hand in the kit. Keep it safe until the permit arrives."
+    },
+    "page": "apres-arrivee/permesso-di-soggiorno"
+  },
+  {
+    "id": "questura",
+    "term": "Questura",
+    "termLang": "it",
+    "category": "arrivee",
+    "definition": {
+      "fr": "Préfecture de police. Elle vous convoque pour les empreintes digitales et délivre le permesso.",
+      "ar": "مركز الشرطة. يستدعيك لأخذ البصمات ويسلم الإقامة.",
+      "en": "Police headquarters. It calls you in for fingerprints and issues the permit."
+    },
+    "page": "apres-arrivee/permesso-di-soggiorno"
+  },
+  {
+    "id": "codice-fiscale",
+    "term": "Codice fiscale",
+    "termLang": "it",
+    "category": "arrivee",
+    "definition": {
+      "fr": "Code fiscal, demandé à l'Agenzia delle Entrate. Nécessaire pour la banque, le logement, la SIM.",
+      "ar": "الرمز الجبائي، يُطلب من Agenzia delle Entrate. ضروري للبنك والسكن وشريحة الهاتف.",
+      "en": "Tax code, from the Agenzia delle Entrate. Needed for a bank account, housing and a SIM."
+    },
+    "page": "apres-arrivee/codice-fiscale"
+  },
+  {
+    "id": "immatricolazione",
+    "term": "Immatricolazione",
+    "termLang": "it",
+    "category": "arrivee",
+    "definition": {
+      "fr": "Inscription définitive à l'université, faite sur place après l'arrivée.",
+      "ar": "التسجيل النهائي في الجامعة، يتم بعد الوصول.",
+      "en": "Final enrolment at the university, done after arrival."
+    },
+    "page": "apres-arrivee/inscription-universite"
+  },
+  {
+    "id": "ssn",
+    "term": "SSN",
+    "termLang": "it",
+    "category": "arrivee",
+    "definition": {
+      "fr": "Servizio Sanitario Nazionale : le système de santé public, avec une cotisation annuelle.",
+      "ar": "المنظومة الصحية العمومية الإيطالية، باشتراك سنوي.",
+      "en": "Servizio Sanitario Nazionale: the public health system, with a yearly fee."
+    },
+    "page": "apres-arrivee/sante"
+  },
+  {
+    "id": "erdis",
+    "term": "ERDIS, EDISU",
+    "termLang": "it",
+    "category": "arrivee",
+    "definition": {
+      "fr": "Organismes régionaux des bourses et des foyers (ERDIS dans les Marches, EDISU au Piémont). Chaque région a ses dates.",
+      "ar": "هيئات جهوية للمنح والمبيتات (ERDIS في Marche، EDISU في Piemonte). لكل جهة آجالها.",
+      "en": "Regional grant and housing bodies (ERDIS in Marche, EDISU in Piedmont). Each region has its own dates."
+    },
+    "page": "parcours/bourse-foyer"
+  },
+  {
+    "id": "mensa",
+    "term": "Mensa",
+    "termLang": "it",
+    "category": "arrivee",
+    "definition": {
+      "fr": "Restaurant universitaire.",
+      "ar": "المطعم الجامعي.",
+      "en": "University canteen."
+    },
+    "page": "villes"
+  },
+  {
+    "id": "stanza-singola",
+    "term": "Stanza singola",
+    "termLang": "it",
+    "category": "logement",
+    "definition": {
+      "fr": "Chambre individuelle.",
+      "ar": "غرفة فردية.",
+      "en": "Single room."
+    },
+    "page": "logement"
+  },
+  {
+    "id": "posto-letto",
+    "term": "Posto letto",
+    "termLang": "it",
+    "category": "logement",
+    "definition": {
+      "fr": "Lit dans une chambre partagée.",
+      "ar": "سرير في غرفة مشتركة.",
+      "en": "Bed in a shared room."
+    },
+    "page": "logement"
+  },
+  {
+    "id": "monolocale",
+    "term": "Monolocale",
+    "termLang": "it",
+    "category": "logement",
+    "definition": {
+      "fr": "Studio.",
+      "ar": "استوديو.",
+      "en": "Studio flat."
+    },
+    "page": "logement"
+  },
+  {
+    "id": "affitto",
+    "term": "Affitto",
+    "termLang": "it",
+    "category": "logement",
+    "definition": {
+      "fr": "Loyer, location.",
+      "ar": "الكراء.",
+      "en": "Rent, rental."
+    },
+    "page": "logement"
+  },
+  {
+    "id": "contratto-registrato",
+    "term": "Contratto registrato",
+    "termLang": "it",
+    "category": "logement",
+    "definition": {
+      "fr": "Contrat de location enregistré : il vous donne une adresse officielle pour vos papiers.",
+      "ar": "عقد كراء مسجل: يمنحك عنوانًا رسميًا لوثائقك.",
+      "en": "Registered rental contract: it gives you an official address for your papers."
+    },
+    "page": "logement"
+  },
+  {
+    "id": "caparra",
+    "term": "Caparra, cauzione",
+    "termLang": "it",
+    "category": "logement",
+    "definition": {
+      "fr": "Caution, dépôt de garantie.",
+      "ar": "الضمان.",
+      "en": "Deposit."
+    },
+    "page": "logement"
+  },
+  {
+    "id": "spese-incluse",
+    "term": "Spese incluse",
+    "termLang": "it",
+    "category": "logement",
+    "definition": {
+      "fr": "Charges comprises.",
+      "ar": "المصاريف مشمولة.",
+      "en": "Bills included."
+    },
+    "page": "logement"
+  },
+  {
+    "id": "bollette",
+    "term": "Bollette",
+    "termLang": "it",
+    "category": "logement",
+    "definition": {
+      "fr": "Factures d'eau, de gaz et d'électricité.",
+      "ar": "فواتير الماء والغاز والكهرباء.",
+      "en": "Water, gas and electricity bills."
+    },
+    "page": "logement"
+  },
+  {
+    "id": "in-nero",
+    "term": "In nero",
+    "termLang": "it",
+    "category": "logement",
+    "definition": {
+      "fr": "Sans contrat : impossible à utiliser pour vos papiers, et sans protection.",
+      "ar": "دون عقد: لا يصلح لوثائقك ولا يحميك.",
+      "en": "Without a contract: unusable for your papers, and no protection."
+    },
+    "page": "logement"
+  }
+]

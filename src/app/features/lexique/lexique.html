@@ -1,0 +1,66 @@
+<div *transloco="let t" class="page py-6">
+  <app-page-header [page]="content()" />
+  <app-content-body class="mt-6 block max-w-3xl" [page]="content()" />
+
+  <section
+    class="mt-8 rounded-card border border-line bg-surface p-4 sm:p-5 print:hidden"
+    aria-labelledby="glossary-filters"
+  >
+    <h2 id="glossary-filters" class="sr-only">{{ t('lexiquePage.filters') }}</h2>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="flex flex-col gap-1">
+        <label for="glossary-query" class="font-semibold">{{ t('lexiquePage.search') }}</label>
+        <input
+          #search
+          id="glossary-query"
+          type="search"
+          class="field"
+          [placeholder]="t('lexiquePage.searchHint')"
+          [value]="query()"
+          (input)="query.set(search.value)"
+        />
+      </div>
+      <div class="flex flex-col gap-1">
+        <label for="glossary-category" class="font-semibold">{{ t('lexiquePage.category') }}</label>
+        <select #select id="glossary-category" class="field" (change)="choose(select.value)">
+          <option value="" [selected]="!category()">{{ t('lexiquePage.all') }}</option>
+          @for (option of categories; track option) {
+            <option [value]="option" [selected]="option === category()">
+              {{ t('glossary.' + option) }}
+            </option>
+          }
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <p class="mt-6 text-ink-soft" aria-live="polite">
+    {{ t('lexiquePage.count', { count: results().length, total: glossary().length }) }}
+  </p>
+
+  @if (results().length) {
+    <dl class="mt-4 grid gap-4 md:grid-cols-2">
+      @for (entry of results(); track entry.id) {
+        <div class="break-inside-avoid rounded-card border border-line bg-surface p-5">
+          <dt class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span class="text-lg font-bold" [attr.lang]="entry.termLang">{{ entry.term }}</span>
+            @if (entry.arabic; as arabic) {
+              <span class="font-semibold text-ink-soft" lang="ar" dir="rtl">{{ arabic }}</span>
+            }
+            <span class="tag text-sm">{{ t('glossary.' + entry.category) }}</span>
+          </dt>
+          <dd class="mt-2">
+            {{ entry.definition[language()] }}
+            @if (entry.page; as page) {
+              <a class="text-link print:hidden" [routerLink]="page | localePath: language()"
+                >{{ t('lexiquePage.more') }}<span class="sr-only"> : {{ entry.term }}</span></a
+              >
+            }
+          </dd>
+        </div>
+      }
+    </dl>
+  } @else {
+    <p class="mt-4 rounded-card bg-sunken p-5">{{ t('lexiquePage.none') }}</p>
+  }
+</div>

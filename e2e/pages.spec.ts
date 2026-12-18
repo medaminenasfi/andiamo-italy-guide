@@ -46,6 +46,17 @@ for (const url of [
   '/programmes',
   '/ar/programmes',
   '/dates-limites',
+  '/budget',
+  '/lexique',
+  '/ar/lexique',
+  '/faq',
+  '/a-propos',
+  '/villes/ancona',
+  '/ar/parcours/dossier-visa',
+  '/ar/logement',
+  '/ar/faq',
+  '/en/parcours/temoignage',
+  '/en/a-propos',
 ]) {
   for (const colorScheme of ['light', 'dark'] as const) {
     test(`${url} has no accessibility violation in ${colorScheme} mode`, async ({ page }) => {
@@ -70,6 +81,8 @@ for (const [width, url] of [
   [320, '/programmes'],
   [1440, '/programmes'],
   [320, '/dates-limites'],
+  [320, '/budget'],
+  [320, '/lexique'],
 ] as const) {
   test(`touch targets of ${url} are at least 44px at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });

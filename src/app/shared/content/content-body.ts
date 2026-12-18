@@ -19,6 +19,11 @@ import { ContentBlocks } from './content-blocks';
         <app-content-blocks [blocks]="page().blocks" />
       </div>
     } @else {
+      @if (!page().reviewed) {
+        <p *transloco="let t" class="mb-8 rounded-control bg-sunken px-4 py-3 text-sm">
+          {{ t('content.notReviewed') }}
+        </p>
+      }
       <app-content-blocks [blocks]="page().blocks" />
     }
   `,

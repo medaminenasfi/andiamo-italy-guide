@@ -39,7 +39,7 @@
     "kind": "application",
     "academicYear": "2027/28",
     "university": "pavia",
-    "sourceUrl": "https://en.unipv.it/en/node/1148",
+    "sourceUrl": "https://apply.unipv.eu/en_GB/news/new/93-application-calendar-202728",
     "lastVerified": "2026-12-18",
     "status": "unverified"
   },
@@ -148,6 +148,100 @@
     "academicYear": "2027/28",
     "university": "venezia",
     "sourceUrl": "https://www.unive.it/pag/12520/",
+    "lastVerified": "2026-12-18",
+    "status": "unverified"
+  },
+  {
+    "id": "pavia-window-2",
+    "label": {
+      "fr": "2e période de candidature, selon les places restantes après la 1re",
+      "ar": "الفترة الثانية للترشح، حسب المقاعد المتبقية بعد الأولى",
+      "en": "2nd application window, depending on places left after the 1st"
+    },
+    "start": "2027-01-12",
+    "date": "2027-01-20",
+    "kind": "application",
+    "academicYear": "2027/28",
+    "university": "pavia",
+    "sourceUrl": "https://apply.unipv.eu/en_GB/news/new/93-application-calendar-202728",
+    "lastVerified": "2026-12-18",
+    "status": "unverified"
+  },
+  {
+    "id": "torino-call-1",
+    "label": {
+      "fr": "1er appel : masters",
+      "ar": "الدعوة الأولى: الماجستير",
+      "en": "1st call: master's programmes"
+    },
+    "start": "2026-11-25",
+    "date": "2027-01-29",
+    "kind": "application",
+    "academicYear": "2027/28",
+    "university": "torino",
+    "sourceUrl": "https://apply.unito.it/en_GB/news/new/26-can-i-apply",
+    "lastVerified": "2026-12-18",
+    "status": "unverified"
+  },
+  {
+    "id": "torino-call-2",
+    "label": {
+      "fr": "2e appel : licences en accès libre",
+      "ar": "الدعوة الثانية: الإجازات ذات الدخول الحر",
+      "en": "2nd call: open-access bachelor's programmes"
+    },
+    "start": "2027-02-19",
+    "date": "2027-04-15",
+    "kind": "application",
+    "academicYear": "2027/28",
+    "university": "torino",
+    "sourceUrl": "https://apply.unito.it/en_GB/news/new/26-can-i-apply",
+    "lastVerified": "2026-12-18",
+    "status": "unverified"
+  },
+  {
+    "id": "bicocca-call-1",
+    "label": {
+      "fr": "1er appel : programmes sans limite de places",
+      "ar": "الدعوة الأولى: البرامج دون عدد محدود",
+      "en": "1st call: programmes without a limit on places"
+    },
+    "start": "2026-10-22",
+    "date": "2026-12-22",
+    "kind": "application",
+    "academicYear": "2027/28",
+    "university": "milano-bicocca",
+    "sourceUrl": "https://apply.unimib.it/en_GB/news/new/39-202728-applications-now-open",
+    "lastVerified": "2026-12-18",
+    "status": "unverified"
+  },
+  {
+    "id": "bicocca-language",
+    "label": {
+      "fr": "Certificat de langue pour le 1er appel",
+      "ar": "شهادة اللغة للدعوة الأولى",
+      "en": "Language certificate for the 1st call"
+    },
+    "date": "2027-02-05",
+    "kind": "application",
+    "academicYear": "2027/28",
+    "university": "milano-bicocca",
+    "sourceUrl": "https://apply.unimib.it/en_GB/news/new/39-202728-applications-now-open",
+    "lastVerified": "2026-12-18",
+    "status": "unverified"
+  },
+  {
+    "id": "bicocca-arrival",
+    "label": {
+      "fr": "Arrivée en Italie au plus tard (candidats avec visa)",
+      "ar": "الوصول إلى إيطاليا كآخر أجل (المترشحون بالتأشيرة)",
+      "en": "Latest arrival in Italy (visa applicants)"
+    },
+    "date": "2028-01-31",
+    "kind": "enrolment",
+    "academicYear": "2027/28",
+    "university": "milano-bicocca",
+    "sourceUrl": "https://apply.unimib.it/en_GB/news/new/39-202728-applications-now-open",
     "lastVerified": "2026-12-18",
     "status": "unverified"
   }

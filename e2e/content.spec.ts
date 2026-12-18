@@ -42,16 +42,16 @@ test('tables become cards on phones', async ({ page }) => {
   await expect(row).toHaveCSS('display', 'block');
 });
 
-test('untranslated pages say so, keep French left to right and stay out of search', async ({
+test('translated pages are flagged as unreviewed, can be indexed and link within their language', async ({
   page,
 }) => {
   await page.goto('/ar/parcours/rendez-vous-visa');
   await expect(page.locator('h1')).toHaveText('الذهاب إلى موعد التأشيرة');
-  await expect(page.getByText('هذا المحتوى غير مترجم بعد')).toBeVisible();
-  await expect(page.locator('app-content-body [lang=fr]')).toHaveAttribute('dir', 'ltr');
-  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex');
+  await expect(page.getByText('ترجمة لم تتم مراجعتها بعد')).toBeVisible();
+  await expect(page.locator('app-content-body [lang=fr]')).toHaveCount(0);
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'index, follow');
 
-  await page.getByRole('link', { name: 'liste des documents' }).click();
+  await page.getByRole('link', { name: 'قائمة الوثائق' }).click();
   await expect(page).toHaveURL('/ar/parcours/dossier-visa');
 });
 

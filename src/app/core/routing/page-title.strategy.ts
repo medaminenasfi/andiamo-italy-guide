@@ -34,7 +34,7 @@ export class PageTitleStrategy extends TitleStrategy {
       description: text.description,
       language,
       path: stripLocale(snapshot.url),
-      alternates: content ? (translated ? [language] : []) : LANGUAGES,
+      alternates: content ? (translated ? content.languages : []) : LANGUAGES,
       indexable: translated && data['noindex'] !== true,
     });
   }

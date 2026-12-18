@@ -20,6 +20,11 @@
 - App tests use `localizationProviders` + `provideRouter`, not `appConfig` (its blocking navigation hangs)
 - e2e: a select or a link query changed before hydration is reset by it; retry with `expect(...).toPass()` or wait for a post-hydration `href`
 
+## Lighthouse
+
+- `npm run build && npm run preview`, then `npx lighthouse http://localhost:4300/<page>` with `CHROME_PATH` set to Playwright's Chromium
+- Last run 2026-12-18 (home, /ar/parcours/dossier-visa, /programmes, /budget): Performance 94–99, others 100
+
 ## Targets
 
 - Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 95

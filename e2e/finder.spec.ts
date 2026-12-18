@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, Page, test } from '@playwright/test';
 
-const count = (shown: number) => new RegExp(`Programmes affichés : ${shown} sur 24`);
+const count = (shown: number) => new RegExp(`Programmes affichés : ${shown} sur 29`);
 
 /** A choice made before hydration is reset by it: retry until the app has applied it. */
 async function choose(page: Page, label: string, value: string): Promise<void> {
@@ -14,7 +14,7 @@ async function choose(page: Page, label: string, value: string): Promise<void> {
 test('filters narrow the list and live in a shareable link', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/programmes');
-  await expect(page.getByText(count(24))).toBeVisible();
+  await expect(page.getByText(count(29))).toBeVisible();
 
   await choose(page, 'Niveau', 'master');
   await choose(page, 'Langue des cours', 'en');
@@ -35,7 +35,7 @@ test('filters narrow the list and live in a shareable link', async ({ page, cont
   await page.getByLabel('Rechercher').fill('universita messina security');
   await expect(page.getByText(count(1))).toBeVisible();
   await page.getByRole('button', { name: 'Effacer les filtres' }).click();
-  await expect(page.getByText(count(24))).toBeVisible();
+  await expect(page.getByText(count(29))).toBeVisible();
   await expect(page).toHaveURL(/\/programmes$/);
 });
 
@@ -62,7 +62,7 @@ test('favourites are saved and can be shared as a selection', async ({ page, con
   await expect(friend.getByText(count(2))).toBeVisible();
   await expect(friend.getByText('Vous voyez une sélection partagée avec vous.')).toBeVisible();
   await friend.getByRole('button', { name: 'Voir tous les programmes' }).click();
-  await expect(friend.getByText(count(24))).toBeVisible();
+  await expect(friend.getByText(count(29))).toBeVisible();
 });
 
 test('deadlines can be added to a calendar', async ({ page }) => {
@@ -81,7 +81,7 @@ test('deadlines can be added to a calendar', async ({ page }) => {
   expect(ics.replace(/\r\n /g, '')).toContain(
     'SUMMARY:2e appel : candidats qui demandent un visa (Università di Messina)',
   );
-  expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(10);
+  expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(16);
 });
 
 test('a programme links to its university dates', async ({ page }) => {

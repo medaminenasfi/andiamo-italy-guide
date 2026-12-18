@@ -7,7 +7,17 @@
       "region": "Piemonte",
       "portal": "https://apply.unito.it",
       "guideFee": 60,
-      "fee": null,
+      "fee": {
+        "amount": 70,
+        "academicYear": "2027/28",
+        "note": {
+          "fr": "Même montant en licence et en master. Non remboursable.",
+          "ar": "نفس المبلغ للإجازة والماجستير. غير قابلة للاسترجاع.",
+          "en": "Same amount for bachelor's and master's. Non-refundable."
+        },
+        "sourceUrl": "https://apply.unito.it/en_GB/courses/course/282-economics",
+        "lastVerified": "2026-12-18"
+      },
       "note": null
     },
     {
@@ -19,16 +29,20 @@
       "guideFee": 30,
       "fee": {
         "amount": 30,
-        "academicYear": null,
+        "academicYear": "2026/27",
         "note": {
-          "fr": "Pour les candidatures en master.",
-          "ar": "لملفات الترشح إلى الماجستير.",
-          "en": "For master's applications."
+          "fr": "Pour les masters. En licence, pas de frais de dossier, mais le TOLC ou le CEnT-S est obligatoire.",
+          "ar": "للماجستير. في الإجازة لا توجد رسوم ملف، لكن اختبار TOLC أو CEnT-S إجباري.",
+          "en": "For master's programmes. Bachelor's: no application fee, but the TOLC or CEnT-S test is required."
         },
-        "sourceUrl": "https://apply.unimib.it/",
+        "sourceUrl": "https://apply.unimib.it/en_GB/contents/content/10-fees-and-funding",
         "lastVerified": "2026-12-18"
       },
-      "note": null
+      "note": {
+        "fr": "Certificat de langue (anglais, ou italien / TOLC ITA L2 à 48 minimum) à fournir avant le 5 février 2027 pour le 1er appel 2027/28.",
+        "ar": "شهادة اللغة (الإنجليزية، أو الإيطالية / TOLC ITA L2 بـ 48 على الأقل) قبل 5 فيفري 2027 للدعوة الأولى 2027/28.",
+        "en": "Language certificate (English, or Italian / TOLC ITA L2 with at least 48) due by 5 February 2027 for the 1st 2027/28 call."
+      }
     },
     {
       "id": "pavia",
@@ -184,9 +198,13 @@
       "field": "engineering",
       "city": "Pavia",
       "access": "open",
-      "tests": ["interview-optional"],
-      "note": null,
-      "officialUrl": "https://en.unipv.it/en/education/bachelors-and-masters-degree-programs/second-cycle-degree-course/computer-engineering",
+      "tests": ["interview-optional", "english-b2"],
+      "note": {
+        "fr": "Anglais B2 : IELTS 5.5 ou TOEFL iBT 77 minimum, entre autres. Nombre de places limité pour les candidats non européens.",
+        "ar": "الإنجليزية B2: IELTS 5.5 أو TOEFL iBT 77 على الأقل، من بين شهادات أخرى. عدد محدود من المقاعد للمترشحين من خارج الاتحاد الأوروبي.",
+        "en": "English B2: IELTS 5.5 or TOEFL iBT 77 minimum, among others. Limited number of places for non-EU applicants."
+      },
+      "officialUrl": "https://unipv.dreamapply.com/en_GB/courses/course/34-computer-engineering",
       "lastVerified": "2026-12-18",
       "status": "unverified"
     },
@@ -499,6 +517,106 @@
       "tests": ["english-b2"],
       "note": null,
       "officialUrl": "https://global-security-studies.cdl.unime.it/en",
+      "lastVerified": "2026-12-18",
+      "status": "unverified"
+    },
+    {
+      "id": "to-ai-hpc",
+      "name": "Artificial Intelligence and High Performance Computing Technologies",
+      "nameLang": "en",
+      "university": "torino",
+      "degree": "master",
+      "language": "en",
+      "field": "computer-science",
+      "city": "Torino",
+      "access": null,
+      "tests": ["cv", "interview", "english-b2"],
+      "note": {
+        "fr": "Examen oral, sauf avec une très bonne note de licence récente. Au moins 48 crédits en informatique et 18 en mathématiques.",
+        "ar": "امتحان شفوي، إلا مع معدل ممتاز في إجازة حديثة. 48 رصيدًا على الأقل في الإعلامية و18 في الرياضيات.",
+        "en": "Oral exam, unless you have a very good recent bachelor's grade. At least 48 credits in computing and 18 in mathematics."
+      },
+      "officialUrl": "https://apply.unito.it/en_GB/courses/course/709-artificial-intelligence-and-high-performance-computing-technologies",
+      "lastVerified": "2026-12-18",
+      "status": "unverified"
+    },
+    {
+      "id": "to-quantitative-finance-insurance",
+      "name": "Quantitative Finance and Insurance",
+      "nameLang": "en",
+      "university": "torino",
+      "degree": "master",
+      "language": "en",
+      "field": "economics",
+      "city": "Torino",
+      "access": null,
+      "tests": ["cv", "english-b2"],
+      "note": {
+        "fr": "Lettre de motivation demandée.",
+        "ar": "رسالة تحفيز مطلوبة.",
+        "en": "Motivation letter required."
+      },
+      "officialUrl": "https://apply.unito.it/en_GB/courses/course/288-quantitative-finance-and-insurance",
+      "lastVerified": "2026-12-18",
+      "status": "unverified"
+    },
+    {
+      "id": "to-economics",
+      "name": "Economics",
+      "nameLang": "en",
+      "university": "torino",
+      "degree": "master",
+      "language": "en",
+      "field": "economics",
+      "city": "Torino",
+      "access": null,
+      "tests": ["cv", "english-b2"],
+      "note": {
+        "fr": "Lettre de motivation demandée.",
+        "ar": "رسالة تحفيز مطلوبة.",
+        "en": "Motivation letter required."
+      },
+      "officialUrl": "https://apply.unito.it/en_GB/courses/course/282-economics",
+      "lastVerified": "2026-12-18",
+      "status": "unverified"
+    },
+    {
+      "id": "to-stochastics-data-science",
+      "name": "Stochastics and Data Science",
+      "nameLang": "en",
+      "university": "torino",
+      "degree": "master",
+      "language": "en",
+      "field": "sciences",
+      "city": "Torino",
+      "access": null,
+      "tests": ["cv", "english-b2"],
+      "note": {
+        "fr": "Licence en mathématiques, statistique ou physique de préférence. Lettre de motivation demandée.",
+        "ar": "يُفضَّل إجازة في الرياضيات أو الإحصاء أو الفيزياء. رسالة تحفيز مطلوبة.",
+        "en": "A bachelor's in mathematics, statistics or physics is preferred. Motivation letter required."
+      },
+      "officialUrl": "https://apply.unito.it/en_GB/courses/course/384-stochastics-and-data-science",
+      "lastVerified": "2026-12-18",
+      "status": "unverified"
+    },
+    {
+      "id": "to-global-law",
+      "name": "Global Law and Transnational Legal Studies",
+      "nameLang": "en",
+      "university": "torino",
+      "degree": "bachelor",
+      "language": "en",
+      "field": "social-sciences",
+      "city": "Torino",
+      "access": null,
+      "tests": [],
+      "note": {
+        "fr": "Conditions d’admission 2027/28 pas encore publiées.",
+        "ar": "شروط القبول 2027/28 لم تُنشر بعد.",
+        "en": "2027/28 admission requirements not published yet."
+      },
+      "officialUrl": "https://apply.unito.it/en_GB/courses/course/543-global-law-and-transnational-legal-studies",
       "lastVerified": "2026-12-18",
       "status": "unverified"
     }

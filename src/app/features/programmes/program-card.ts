@@ -42,7 +42,9 @@ import { StatusBadge } from '../../shared/ui/status-badge';
         <li class="tag">{{ t('programs.degree.' + program().degree) }}</li>
         <li class="tag">{{ t('programs.language.' + program().language) }}</li>
         <li class="tag">{{ t('programs.field.' + program().field) }}</li>
-        <li class="tag">{{ t('programs.access.' + program().access) }}</li>
+        @if (program().access; as access) {
+          <li class="tag">{{ t('programs.access.' + access) }}</li>
+        }
       </ul>
 
       <dl class="mt-4 space-y-3 text-sm">

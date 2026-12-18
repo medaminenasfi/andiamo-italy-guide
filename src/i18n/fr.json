@@ -60,11 +60,6 @@
       "all": "Voir tout le parcours"
     }
   },
-  "comingSoon": {
-    "heading": "Cette page est en préparation",
-    "text": "Son contenu sera publié une fois les informations relues.",
-    "back": "Retour à l’accueil"
-  },
   "notFound": {
     "text": "L’adresse est peut-être incorrecte, ou la page a été déplacée.",
     "back": "Retour à l’accueil"
@@ -86,6 +81,7 @@
     "sources": "Liens officiels",
     "confirm": "Règles {{rules}}, à confirmer pour {{year}} avant d’agir.",
     "notTranslated": "Ce contenu n’est pas encore traduit. Il s’affiche en français.",
+    "notReviewed": "Traduction non relue. En cas de doute, la version française fait foi.",
     "previous": "Précédent",
     "next": "Suivant",
     "pagination": "Pages suivante et précédente",
@@ -219,6 +215,50 @@
     "addHint": "Télécharge un fichier .ics que Google Agenda, Outlook et le calendrier du téléphone savent ouvrir.",
     "source": "Source",
     "icsDescription": "Année universitaire {{year}}. Vérifiez sur le site officiel avant d’agir : {{url}}"
+  },
+  "glossary": {
+    "tunisie": "Mots tunisiens",
+    "candidature": "Candidature",
+    "visa": "Visa",
+    "arrivee": "Arrivée en Italie",
+    "logement": "Logement"
+  },
+  "lexiquePage": {
+    "filters": "Rechercher dans le lexique",
+    "search": "Rechercher un mot",
+    "searchHint": "Mot italien, tunisien ou français",
+    "category": "Thème",
+    "all": "Tous les thèmes",
+    "count": "Mots affichés : {{count}} sur {{total}}",
+    "none": "Aucun mot ne correspond. Essayez un autre mot ou un autre thème.",
+    "more": "En savoir plus"
+  },
+  "budgetPage": {
+    "formTitle": "Vos dépenses par mois",
+    "city": "Ville de référence",
+    "noCity": "Choisir une ville",
+    "fill": "Pré-remplir avec cette ville",
+    "source": "Estimations de : {{source}}",
+    "cityTotal": "Budget mensuel conseillé par l’université : {{amount}}",
+    "range": "{{city}} : {{amount}} par mois",
+    "categories": {
+      "housing": "Logement",
+      "food": "Nourriture",
+      "transport": "Transport",
+      "phone": "Téléphone",
+      "study": "Études (livres, fournitures)",
+      "leisure": "Loisirs",
+      "other": "Autres dépenses"
+    },
+    "reset": "Tout remettre à zéro",
+    "saved": "Vos montants restent sur cet appareil, rien n’est envoyé.",
+    "summary": "Votre mois",
+    "total": "Dépenses par mois",
+    "transfer": "Virement du compte bloqué",
+    "left": "Il vous reste",
+    "missing": "Il vous manque",
+    "year": "Dépenses sur 12 mois",
+    "transferNote": "Le virement mensuel suit les règles {{rules}}. S’il ne couvre pas vos dépenses, prévoyez d’autres ressources."
   },
   "pages": {
     "home": {
