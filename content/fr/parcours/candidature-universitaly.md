@@ -23,6 +23,12 @@ sources:
 > [!WARNING] Un seul choix possible
 > Sur Universitaly, la pré-inscription se fait pour **une seule université et un seul programme**.
 
+## Suivre le statut
+
+La rubrique « Lista domande » d'Universitaly affiche le statut de chaque pré-inscription : _Inviata all'Istituzione_, puis _Inoltrata all'Ambasciata_ ou _Rifiutata dall'Istituzione_. Leur sens est expliqué dans les [checklists](/checklists#universitaly). {temoignage}
+
+Après un refus, un étudiant a pu commencer une nouvelle pré-inscription pour une autre université. {temoignage}
+
 ## Les documents
 
 Universitaly indique ce que votre université exige : DoV ou CIMEA, test, etc. {officiel}

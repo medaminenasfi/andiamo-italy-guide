@@ -25,6 +25,8 @@
 - `appReveal`: fades in below-the-fold content on scroll; never with reduced motion or in print
 - `app-route-map`: animated Tunis → Italia SVG route (`shape` wide or tall, milestone states, progress 0–1); geometry in `core/services/route-geometry.ts`
 - `/parcours` journey: `buildJourney` (`core/services/journey.ts`) maps guide steps to checklist items; icons in `features/parcours/step-icons.ts`
+- `app-progress-ring`: decorative percent ring (`large` for the page total); `.checkbox` is a custom box, native in forced-colours mode
+- `/checklists#universitaly` (`features/checklists/universitaly-statuses`): status flow; pill colours follow Universitaly (navy sent, red refused, green forwarded); hidden in print
 - `appRichHtml`: compiled HTML only; localizes internal links
 
 ## Adding a page

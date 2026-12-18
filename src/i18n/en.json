@@ -111,7 +111,9 @@
     "confirmTitle": "Untick these items?",
     "confirmText": "Ticked items will be cleared on this device. This cannot be undone.",
     "confirm": "Untick",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "eyebrow": "Your steps, box by box",
+    "overall": "Your progress"
   },
   "garantPage": {
     "legend": "What is your guarantor’s situation?",
@@ -346,5 +348,14 @@
     "noItems": "No checkbox for this step.",
     "read": "Read the step",
     "legend": "Key"
+  },
+  "universitaly": {
+    "title": "Track my Universitaly pre-enrolment",
+    "intro": "In “Lista domande”, each pre-enrolment shows a status. Here is what each one means and what to do next.",
+    "decision": "Then the university decides:",
+    "next": "Next:",
+    "source": "Statuses taken from a real 2026/27 pre-enrolment; what happens at the Embassy follows the official {{year}} rules.",
+    "open": "Open Universitaly",
+    "read": "Read the Application step"
   }
 }

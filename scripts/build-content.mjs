@@ -7,6 +7,7 @@ import {
   checkCosts,
   checkDeadlines,
   checkGlossary,
+  checkUniversitalyStatuses,
   checkPrograms,
 } from './content/data.mjs';
 import { buildPage } from './content/page.mjs';
@@ -100,6 +101,11 @@ const DATA = {
   deadlines: { type: 'readonly Deadline[]', name: 'Deadline', model: 'deadline' },
   glossary: { type: 'readonly GlossaryEntry[]', name: 'GlossaryEntry', model: 'glossary' },
   costs: { type: 'CostData', name: 'CostData', model: 'budget' },
+  'universitaly-statuses': {
+    type: 'readonly UniversitalyStatus[]',
+    name: 'UniversitalyStatus',
+    model: 'universitaly',
+  },
 };
 let universities = new Set();
 for (const [file, { type, name, model }] of Object.entries(DATA)) {
@@ -114,6 +120,8 @@ for (const [file, { type, name, model }] of Object.entries(DATA)) {
     checkGlossary(data, [...paths, ...PAGE_IDS]);
   } else if (file === 'costs') {
     checkCosts(data);
+  } else if (file === 'universitaly-statuses') {
+    checkUniversitalyStatuses(data);
   }
   await write(
     `data/${file}.ts`,

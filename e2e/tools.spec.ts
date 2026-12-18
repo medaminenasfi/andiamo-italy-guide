@@ -34,6 +34,27 @@ test('progress follows the visitor into Arabic', async ({ page }) => {
   await expect(page.getByRole('checkbox', { name: /الحصول على القبول/ })).toBeChecked();
 });
 
+test('the Universitaly statuses explain each step and link to the official site', async ({
+  page,
+}) => {
+  await page.goto('/checklists');
+  await page.getByRole('link', { name: 'Suivre ma pré-inscription Universitaly' }).click();
+  const block = page.locator('#universitaly');
+  await expect(block).toBeInViewport();
+  for (const status of [
+    'Iniziata',
+    "Inviata all'Istituzione",
+    "Rifiutata dall'Istituzione",
+    "Inoltrata all'Ambasciata",
+  ]) {
+    await expect(block.getByText(status, { exact: true })).toBeVisible();
+  }
+  await expect(block.getByRole('link', { name: 'Ouvrir Universitaly' })).toHaveAttribute(
+    'href',
+    'https://www.universitaly.it/',
+  );
+});
+
 test('printing keeps the lists and hides the interface', async ({ page }) => {
   await page.goto('/checklists');
   await page.emulateMedia({ media: 'print' });

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "iniziata",
+    "label": "Iniziata",
+    "tone": "draft",
+    "status": "testimony",
+    "meaning": {
+      "fr": "Vous avez commencé la pré-inscription, mais elle n’est pas encore envoyée.",
+      "ar": "بدأت التسجيل المسبق، لكنه لم يُرسل بعد.",
+      "en": "You have started the pre-enrolment, but it is not sent yet."
+    },
+    "next": {
+      "fr": "Complétez-la puis envoyez-la. Vous pouvez interrompre et reprendre la saisie.",
+      "ar": "أكمله ثم أرسله. يمكنك التوقف ثم مواصلة التعمير لاحقًا.",
+      "en": "Complete it, then send it. You can stop and come back to it later."
+    }
+  },
+  {
+    "id": "inviata",
+    "label": "Inviata all'Istituzione",
+    "tone": "waiting",
+    "status": "testimony",
+    "meaning": {
+      "fr": "La pré-inscription est envoyée à l’université. Elle doit maintenant l’examiner.",
+      "ar": "أُرسل التسجيل المسبق إلى الجامعة. يجب عليها الآن دراسته.",
+      "en": "The pre-enrolment has been sent to the university, which now has to review it."
+    },
+    "next": {
+      "fr": "Attendez la décision de l’université et vérifiez que votre adresse e-mail est juste sur Universitaly.",
+      "ar": "انتظر قرار الجامعة وتحقق من صحة بريدك الإلكتروني على Universitaly.",
+      "en": "Wait for the university’s decision and check that your e-mail address on Universitaly is correct."
+    }
+  },
+  {
+    "id": "rifiutata",
+    "label": "Rifiutata dall'Istituzione",
+    "tone": "refused",
+    "status": "testimony",
+    "meaning": {
+      "fr": "L’université a refusé cette pré-inscription. Elle ne sera pas transmise à l’Ambassade.",
+      "ar": "رفضت الجامعة هذا التسجيل المسبق. لن يُحال إلى السفارة.",
+      "en": "The university refused this pre-enrolment. It will not be sent to the Embassy."
+    },
+    "next": {
+      "fr": "Dans un témoignage de 2026/27, l’étudiant a pu commencer une nouvelle pré-inscription pour une autre université. Il n’y en a toujours qu’une en cours à la fois.",
+      "ar": "في شهادة من سنة 2026/27، تمكّن الطالب من بدء تسجيل مسبق جديد لجامعة أخرى. يبقى هناك تسجيل واحد جارٍ في كل مرة.",
+      "en": "In a 2026/27 testimony, the student could start a new pre-enrolment for another university. There is still only one in progress at a time."
+    }
+  },
+  {
+    "id": "inoltrata",
+    "label": "Inoltrata all'Ambasciata",
+    "tone": "forwarded",
+    "status": "official",
+    "meaning": {
+      "fr": "L’université a validé votre pré-inscription et l’a transmise à l’Ambassade d’Italie à Tunis.",
+      "ar": "صادقت الجامعة على تسجيلك المسبق وأحالته إلى سفارة إيطاليا بتونس.",
+      "en": "The university validated your pre-enrolment and sent it to the Italian Embassy in Tunis."
+    },
+    "next": {
+      "fr": "Surveillez vos e-mails, spams compris : Almaviva vous écrit pour fixer la date du dépôt. Cette date ne peut pas être changée.",
+      "ar": "راقب بريدك الإلكتروني، بما في ذلك البريد غير المرغوب فيه: تراسلك Almaviva لتحديد تاريخ الإيداع. لا يمكن تغيير هذا التاريخ.",
+      "en": "Watch your e-mails, spam included: Almaviva writes to you to set the submission date. That date cannot be changed."
+    }
+  }
+]

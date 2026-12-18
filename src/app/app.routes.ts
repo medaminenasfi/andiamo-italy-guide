@@ -29,6 +29,8 @@ const programs = () => import('../generated/data/programs').then((m) => m.defaul
 const deadlines = () => import('../generated/data/deadlines').then((m) => m.default);
 const glossary = () => import('../generated/data/glossary').then((m) => m.default);
 const costs = () => import('../generated/data/costs').then((m) => m.default);
+const universitalyStatuses = () =>
+  import('../generated/data/universitaly-statuses').then((m) => m.default);
 
 const contentIndex = () => inject(ContentService).index();
 
@@ -46,7 +48,7 @@ const TOOL_ROUTES: Routes = [
   {
     path: 'checklists',
     title: 'pages.checklists',
-    resolve: { groups: checklists },
+    resolve: { groups: checklists, statuses: universitalyStatuses },
     loadComponent: () => import('./features/checklists/checklists').then((m) => m.Checklists),
   },
 ];

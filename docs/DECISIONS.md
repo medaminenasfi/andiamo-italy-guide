@@ -41,3 +41,4 @@
 - **Journey progress comes from the checklists** ticked on the device: a step is done when all its checklist items are, untracked when it has none. No other progress is assumed or stored.
 - **Route drawn from Bézier maths** (`route-geometry.ts`), not measured in the DOM, so markers are prerendered and unit-tested.
 - **Initial bundle warning raised to 425 kB** for the redesign's CSS; transfer stays about 106 kB and Lighthouse targets still apply.
+- **Universitaly statuses as data** (`data/universitaly-statuses.json`): labels kept in Italian as on the site so students can match them; taken from one 2026/27 application, so marked Témoignage except the official Embassy step. The owner's screenshot itself (dates, universities) is never published.

@@ -17,6 +17,12 @@ cost: Application fee set by the university
 > [!WARNING] Only one choice
 > On Universitaly, pre-enrolment is for **one university and one programme only**.
 
+## Tracking the status
+
+Universitaly's "Lista domande" section shows the status of each pre-enrolment: _Inviata all'Istituzione_, then _Inoltrata all'Ambasciata_ or _Rifiutata dall'Istituzione_. What they mean is explained in the [checklists](/checklists#universitaly). {temoignage}
+
+After a refusal, one student could start a new pre-enrolment for another university. {temoignage}
+
 ## Documents
 
 Universitaly shows what your university requires: DoV or CIMEA, test, and so on. {officiel}

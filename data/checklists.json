@@ -106,9 +106,9 @@
           "en": "Universitaly pre-enrolment done"
         },
         "details": {
-          "fr": "Un seul programme possible",
-          "ar": "برنامج واحد فقط",
-          "en": "One program only"
+          "fr": "Un seul programme à la fois. Statut « Inviata all'Istituzione » dans « Lista domande »",
+          "ar": "برنامج واحد في كل مرة. الحالة «Inviata all'Istituzione» في «Lista domande»",
+          "en": "One programme at a time. Status “Inviata all'Istituzione” in “Lista domande”"
         },
         "page": "parcours/candidature-universitaly",
         "required": true,
@@ -203,6 +203,11 @@
           "fr": "Pré-inscription validée et transmise par l’université",
           "ar": "مصادقة الجامعة على التسجيل الأولي وإرساله",
           "en": "Pre-enrolment validated and sent by the university"
+        },
+        "details": {
+          "fr": "Statut « Inoltrata all'Ambasciata » sur Universitaly",
+          "ar": "الحالة «Inoltrata all'Ambasciata» على Universitaly",
+          "en": "Status “Inoltrata all'Ambasciata” on Universitaly"
         },
         "page": "parcours/candidature-universitaly",
         "required": true,

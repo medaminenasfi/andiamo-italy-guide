@@ -5,6 +5,7 @@ import {
   checkCosts,
   checkDeadlines,
   checkGlossary,
+  checkUniversitalyStatuses,
   checkPrograms,
 } from './data.mjs';
 import { parseFrontMatter } from './front-matter.mjs';
@@ -161,5 +162,15 @@ test('glossary links and cost ranges are checked', () => {
         cities: [{ ...city, items: [{ category: 'food', min: 9, max: 1 }] }],
       }),
     /invalid range/,
+  );
+});
+
+test('Universitaly statuses need unique ids and known tones', () => {
+  const status = { id: 'a', tone: 'waiting', status: 'testimony' };
+  assert.doesNotThrow(() => checkUniversitalyStatuses([status]));
+  assert.throws(() => checkUniversitalyStatuses([status, status]), /duplicate/);
+  assert.throws(
+    () => checkUniversitalyStatuses([{ ...status, tone: 'lost' }]),
+    /invalid tone or status/,
   );
 });

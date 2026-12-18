@@ -17,6 +17,12 @@ cost: رسوم الملف حسب الجامعة
 > [!WARNING] اختيار واحد فقط
 > على Universitaly، يكون التسجيل المسبق **لجامعة واحدة وبرنامج واحد فقط**.
 
+## متابعة الحالة
+
+يعرض قسم «Lista domande» في Universitaly حالة كل تسجيل مسبق: _Inviata all'Istituzione_، ثم _Inoltrata all'Ambasciata_ أو _Rifiutata dall'Istituzione_. معنى كل حالة مشروح في [قوائم التحقق](/checklists#universitaly). {temoignage}
+
+بعد الرفض، تمكّن أحد الطلبة من بدء تسجيل مسبق جديد لجامعة أخرى. {temoignage}
+
 ## الوثائق
 
 يبيّن Universitaly ما تطلبه جامعتك: تصريح القيمة أو CIMEA، اختبار، إلخ. {officiel}

@@ -111,7 +111,9 @@
     "confirmTitle": "Décocher les cases ?",
     "confirmText": "Les cases cochées seront effacées sur cet appareil. Cette action est définitive.",
     "confirm": "Décocher",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "eyebrow": "Vos démarches, case par case",
+    "overall": "Votre avancement"
   },
   "garantPage": {
     "legend": "Quelle est la situation de votre garant ?",
@@ -346,5 +348,14 @@
     "noItems": "Pas de case à cocher pour cette étape.",
     "read": "Lire l’étape",
     "legend": "Légende"
+  },
+  "universitaly": {
+    "title": "Suivre ma pré-inscription Universitaly",
+    "intro": "Dans « Lista domande », chaque pré-inscription affiche un statut. Voici ce qu’ils veulent dire et ce qu’il faut faire ensuite.",
+    "decision": "Puis l’université décide :",
+    "next": "Ensuite :",
+    "source": "Statuts relevés sur une vraie pré-inscription de 2026/27 ; la suite à l’Ambassade suit les règles officielles {{year}}.",
+    "open": "Ouvrir Universitaly",
+    "read": "Lire l’étape Candidature"
   }
 }

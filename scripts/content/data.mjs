@@ -115,3 +115,15 @@ export function checkCosts({ monthlyTransfer, cities }) {
     }
   }
 }
+
+const TONES = ['draft', 'waiting', 'refused', 'forwarded'];
+const VERIFICATION = ['official', 'unverified', 'testimony'];
+
+export function checkUniversitalyStatuses(statuses) {
+  checkUnique('universitaly-statuses', statuses);
+  for (const { id, tone, status } of statuses) {
+    if (!TONES.includes(tone) || !VERIFICATION.includes(status)) {
+      throw new Error(`data/universitaly-statuses.json: invalid tone or status in "${id}"`);
+    }
+  }
+}

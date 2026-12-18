@@ -1,47 +1,102 @@
-<div *transloco="let t" class="page py-6">
-  <h1 class="text-3xl sm:text-4xl lg:text-5xl">{{ t('pages.checklists.title') }}</h1>
-  <span aria-hidden="true" dir="ltr" class="tricolore mt-5 block w-16 rounded-full"></span>
-  <p class="mt-5 max-w-prose text-lg text-ink-soft print:hidden">{{ t('checklists.intro') }}</p>
+<div *transloco="let t">
+  <section class="relative isolate overflow-x-clip">
+    <div
+      aria-hidden="true"
+      class="drift pointer-events-none absolute -start-32 -top-32 -z-10 size-[26rem] rounded-full bg-brand/12 blur-3xl print:hidden"
+    ></div>
+    <div
+      class="page grid items-center gap-8 pt-6 pb-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] print:block print:pb-2"
+    >
+      <div>
+        <p class="eyebrow print:hidden">{{ t('checklists.eyebrow') }}</p>
+        <h1 class="mt-3 text-3xl sm:text-4xl lg:text-5xl">{{ t('pages.checklists.title') }}</h1>
+        <span aria-hidden="true" dir="ltr" class="tricolore mt-5 block w-16 rounded-full"></span>
+        <p class="mt-5 max-w-prose text-lg text-ink-soft print:hidden">
+          {{ t('checklists.intro') }}
+        </p>
+      </div>
 
-  <nav class="mt-6 print:hidden" [attr.aria-label]="t('checklists.groups')">
-    <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      @for (group of groups(); track group.id) {
+      <div class="card flex flex-col gap-5 p-6 sm:flex-row sm:items-center print:hidden">
+        <app-progress-ring [done]="doneCount()" [total]="itemCount()" [large]="true" />
+        <div class="min-w-0">
+          <p class="text-sm font-bold text-ink-soft">{{ t('checklists.overall') }}</p>
+          <p class="text-2xl font-extrabold tracking-tight">
+            {{ t('checklists.progress', { done: doneCount(), total: itemCount() }) }}
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button type="button" class="button-secondary" (click)="print()">
+              {{ t('checklists.print') }}
+            </button>
+            <button type="button" class="button-secondary" (click)="export()">
+              {{ t('checklists.export') }}
+            </button>
+            @if (anyDone()) {
+              <button type="button" class="button-secondary" (click)="askReset(groups())">
+                {{ t('checklists.reset') }}
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="page">
+    <nav class="print:hidden" [attr.aria-label]="t('checklists.groups')">
+      <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        @for (group of groups(); track group.id) {
+          <li>
+            <a
+              class="page-link h-full flex-row items-center gap-4"
+              [routerLink]="[]"
+              [fragment]="group.id"
+            >
+              <app-progress-ring [done]="checklist.doneIn(group)" [total]="group.items.length" />
+              <span class="min-w-0 flex-1">
+                <span class="block font-semibold">{{ group.title[language()] }}</span>
+                <span class="text-sm text-ink-soft">{{
+                  t('checklists.progress', {
+                    done: checklist.doneIn(group),
+                    total: group.items.length,
+                  })
+                }}</span>
+              </span>
+              <app-icon name="down" class="text-primary" />
+            </a>
+          </li>
+        }
         <li>
-          <a class="page-link h-full" [routerLink]="[]" [fragment]="group.id">
-            <span class="mb-2 font-semibold">{{ group.title[language()] }}</span>
-            <app-progress-bar
-              [done]="checklist.doneIn(group)"
-              [total]="group.items.length"
-              [label]="group.title[language()]"
-            />
+          <a
+            class="page-link h-full flex-row items-center gap-4"
+            [routerLink]="[]"
+            fragment="universitaly"
+          >
+            <span
+              aria-hidden="true"
+              class="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary-tint text-primary"
+            >
+              <app-icon name="send" />
+            </span>
+            <span class="min-w-0 flex-1 font-semibold">{{ t('universitaly.title') }}</span>
+            <app-icon name="down" class="text-primary" />
           </a>
         </li>
+      </ul>
+    </nav>
+
+    <div class="max-w-4xl">
+      @for (group of groups(); track group.id) {
+        <app-checklist-section
+          class="mt-10 block print:mt-6"
+          appReveal
+          [group]="group"
+          (resetRequested)="askReset([group])"
+        />
+        @if (group.id === 'candidature') {
+          <app-universitaly-statuses class="mt-10 block print:hidden" [statuses]="statuses()" />
+        }
       }
-    </ul>
-  </nav>
-
-  <div class="mt-6 flex flex-wrap gap-3 print:hidden">
-    <button type="button" class="button-secondary" (click)="print()">
-      {{ t('checklists.print') }}
-    </button>
-    <button type="button" class="button-secondary" (click)="export()">
-      {{ t('checklists.export') }}
-    </button>
-    @if (anyDone()) {
-      <button type="button" class="button-secondary" (click)="askReset(groups())">
-        {{ t('checklists.reset') }}
-      </button>
-    }
-  </div>
-
-  <div class="max-w-3xl">
-    @for (group of groups(); track group.id) {
-      <app-checklist-section
-        class="mt-12 block print:mt-6"
-        [group]="group"
-        (resetRequested)="askReset([group])"
-      />
-    }
+    </div>
   </div>
 
   <app-confirm-dialog

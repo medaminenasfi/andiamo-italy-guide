@@ -51,6 +51,11 @@
 - [ ] All Arabic and English page bodies (`content/ar`, `content/en`): drafts, add `reviewed: true` after a native reader checks each one
 - [ ] Sources labels stay in French on Arabic and English pages (front matter is French only)
 
+## Universitaly statuses (owner's 2026/27 screenshot, 2026-12-18)
+
+- [ ] Statuses seen: Iniziata, Inviata all'Istituzione, Rifiutata dall'Istituzione, Inoltrata all'Ambasciata (`data/universitaly-statuses.json`); other statuses may exist
+- [ ] After a refusal, a new pre-enrolment for another university was possible: one case only
+
 ## Missing from the source guide
 
 - [ ] SIM cards and local transport

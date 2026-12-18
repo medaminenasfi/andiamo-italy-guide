@@ -11,22 +11,36 @@ import { RouterLink } from '@angular/router';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { SITE } from '../../core/config/site.config';
 import { ChecklistGroup } from '../../core/models/checklist';
+import { UniversitalyStatus } from '../../core/models/universitaly';
 import { ChecklistService } from '../../core/services/checklist.service';
 import { DownloadService } from '../../core/services/download.service';
 import { LanguageService } from '../../core/services/language.service';
 import { ConfirmDialog } from '../../shared/ui/confirm-dialog';
-import { ProgressBar } from '../../shared/ui/progress-bar';
+import { Icon } from '../../shared/ui/icon';
+import { ProgressRing } from '../../shared/ui/progress-ring';
+import { Reveal } from '../../shared/ui/reveal';
 import { ChecklistSection } from './checklist-section';
 import { checklistText } from './checklist-text';
+import { UniversitalyStatuses } from './universitaly-statuses';
 
 @Component({
   selector: 'app-checklists',
-  imports: [ChecklistSection, ConfirmDialog, ProgressBar, RouterLink, TranslocoDirective],
+  imports: [
+    ChecklistSection,
+    ConfirmDialog,
+    Icon,
+    ProgressRing,
+    Reveal,
+    RouterLink,
+    TranslocoDirective,
+    UniversitalyStatuses,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './checklists.html',
 })
 export class Checklists {
   readonly groups = input.required<readonly ChecklistGroup[]>();
+  readonly statuses = input.required<readonly UniversitalyStatus[]>();
 
   protected readonly checklist = inject(ChecklistService);
   protected readonly language = inject(LanguageService).language;
@@ -34,6 +48,13 @@ export class Checklists {
   private readonly download = inject(DownloadService);
   private readonly window = inject(DOCUMENT).defaultView;
   private readonly dialog = viewChild.required(ConfirmDialog);
+
+  protected readonly itemCount = computed(() =>
+    this.groups().reduce((sum, group) => sum + group.items.length, 0),
+  );
+  protected readonly doneCount = computed(() =>
+    this.groups().reduce((sum, group) => sum + this.checklist.doneIn(group), 0),
+  );
 
   protected readonly anyDone = computed(() =>
     this.groups().some((group) => this.checklist.doneIn(group) > 0),

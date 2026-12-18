@@ -6,11 +6,12 @@ import { ChecklistService } from '../../core/services/checklist.service';
 import { LanguageService } from '../../core/services/language.service';
 import { LocalePathPipe } from '../../shared/pipes/locale-path.pipe';
 import { ProgressBar } from '../../shared/ui/progress-bar';
+import { ProgressRing } from '../../shared/ui/progress-ring';
 import { StatusBadge } from '../../shared/ui/status-badge';
 
 @Component({
   selector: 'app-checklist-section',
-  imports: [LocalePathPipe, ProgressBar, RouterLink, StatusBadge, TranslocoDirective],
+  imports: [LocalePathPipe, ProgressBar, ProgressRing, RouterLink, StatusBadge, TranslocoDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './checklist-section.html',
 })

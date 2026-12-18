@@ -6,7 +6,7 @@
 - Pages: `content/{fr,ar,en}/**/*.md`; path = URL; French required
 - Compiler: `scripts/build-content.mjs` → `src/generated/` (never edit); types: `src/app/core/models/content.ts`
 - Runs before start, build, test, lint. After editing Markdown during `npm start`: `npm run content`
-- Data: `data/{checklists,guarantors,programs,deadlines,glossary,costs}.json` → `src/generated/data/`; types in `core/models/`; register new files in `DATA` (compiler), checks in `scripts/content/data.mjs`
+- Data: `data/{checklists,guarantors,programs,deadlines,glossary,costs,universitaly-statuses}.json` → `src/generated/data/`; types in `core/models/`; register new files in `DATA` (compiler), checks in `scripts/content/data.mjs`. `universitaly-statuses`: `label` exactly as Universitaly shows it (Italian, never translated), `tone` draft/waiting/refused/forwarded, `meaning` + `next` in 3 languages
 - Labels: `{fr, ar, en}`. Never rename a checklist item id (saved on devices)
 
 ## Front matter

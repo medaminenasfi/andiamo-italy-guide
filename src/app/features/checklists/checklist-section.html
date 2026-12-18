@@ -1,15 +1,31 @@
-<section *transloco="let t">
-  <h2 class="text-2xl" [id]="group().id">{{ group().title[language()] }}</h2>
-  <app-progress-bar
-    class="mt-3 block print:hidden"
-    [done]="checklist.doneIn(group())"
-    [total]="group().items.length"
-    [label]="group().title[language()]"
-  />
+<section
+  *transloco="let t"
+  class="card overflow-hidden print:rounded-none print:border-0 print:shadow-none"
+>
+  <header
+    class="flex items-center gap-4 border-b border-line bg-sunken/60 px-5 py-4 sm:px-6 print:border-0 print:bg-transparent print:p-0"
+  >
+    <app-progress-ring
+      class="print:hidden"
+      [done]="checklist.doneIn(group())"
+      [total]="group().items.length"
+    />
+    <div class="min-w-0 flex-1">
+      <h2 class="text-2xl" [id]="group().id">{{ group().title[language()] }}</h2>
+      <app-progress-bar
+        class="mt-2 block print:hidden"
+        [done]="checklist.doneIn(group())"
+        [total]="group().items.length"
+        [label]="group().title[language()]"
+      />
+    </div>
+  </header>
 
-  <ul class="mt-4 divide-y divide-line card">
+  <ul class="divide-y divide-line">
     @for (item of group().items; track item.id) {
-      <li class="break-inside-avoid p-4 print:py-1.5">
+      <li
+        class="break-inside-avoid px-5 py-4 transition-colors has-checked:bg-primary-tint/50 sm:px-6 print:px-0 print:py-1.5"
+      >
         <label class="flex min-h-touch cursor-pointer items-start gap-4 print:min-h-0">
           <input
             type="checkbox"
@@ -18,7 +34,11 @@
             (change)="checklist.toggle(item.id)"
           />
           <span class="min-w-0" [class.text-ink-soft]="checklist.isChecked(item.id)">
-            <span class="font-semibold">{{ item.label[language()] }}</span>
+            <span
+              class="font-semibold decoration-ink-soft/60 decoration-2 transition-colors"
+              [class.line-through]="checklist.isChecked(item.id)"
+              >{{ item.label[language()] }}</span
+            >
             @if (!item.required) {
               <span class="text-sm text-ink-soft"> ({{ t('checklists.optional') }})</span>
             }
@@ -31,7 +51,7 @@
           <app-status-badge [status]="item.status" />
           @if (item.page; as page) {
             <a
-              class="inline-flex min-h-touch items-center text-sm text-primary underline underline-offset-4 hover:text-primary-strong"
+              class="inline-flex min-h-touch items-center text-sm text-primary underline decoration-primary/40 underline-offset-4 hover:text-primary-strong hover:decoration-current"
               [routerLink]="page | localePath: language()"
               >{{ t('checklists.more')
               }}<span class="sr-only"> : {{ item.label[language()] }}</span></a
@@ -43,12 +63,10 @@
   </ul>
 
   @if (checklist.doneIn(group())) {
-    <button
-      type="button"
-      class="button-secondary mt-3 print:hidden"
-      (click)="resetRequested.emit()"
-    >
-      {{ t('checklists.resetGroup') }}
-    </button>
+    <div class="border-t border-line px-5 py-4 sm:px-6 print:hidden">
+      <button type="button" class="button-secondary" (click)="resetRequested.emit()">
+        {{ t('checklists.resetGroup') }}
+      </button>
+    </div>
   }
 </section>
