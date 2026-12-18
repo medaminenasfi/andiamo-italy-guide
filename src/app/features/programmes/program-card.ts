@@ -15,10 +15,7 @@ import { StatusBadge } from '../../shared/ui/status-badge';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block h-full' },
   template: `
-    <article
-      *transloco="let t"
-      class="flex h-full flex-col rounded-card border border-line bg-surface p-5"
-    >
+    <article *transloco="let t" class="flex h-full flex-col card p-5">
       <div class="flex items-start justify-between gap-2">
         <div class="min-w-0">
           <h3 class="text-lg" [attr.lang]="program().nameLang">{{ program().name }}</h3>

@@ -1,6 +1,6 @@
 <table
   role="table"
-  class="block w-full text-start md:table md:overflow-hidden md:rounded-card md:bg-surface"
+  class="block w-full text-start md:table md:overflow-hidden md:rounded-card md:bg-surface md:shadow-card md:ring-1 md:ring-line"
 >
   <thead role="rowgroup" class="sr-only md:not-sr-only md:table-header-group">
     <tr role="row" class="md:bg-sunken">
@@ -18,7 +18,7 @@
     @for (row of table().rows; track $index) {
       <tr
         role="row"
-        class="block rounded-card border border-line bg-surface p-4 md:table-row md:border-0 md:border-t md:p-0"
+        class="block card p-4 md:table-row md:rounded-none md:border-0 md:shadow-none md:border-t md:p-0"
       >
         @for (cell of row; track $index) {
           <td

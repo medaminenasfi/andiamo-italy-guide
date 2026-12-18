@@ -13,7 +13,7 @@ import { StatusBadge } from '../ui/status-badge';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <a
-      class="flex h-full items-start gap-4 rounded-card border border-line bg-surface p-4 hover:border-primary sm:p-5"
+      class="flex h-full items-start gap-4 card-interactive p-4 sm:p-5"
       [routerLink]="step().path | localePath: language()"
     >
       <div class="min-w-0 flex-1">

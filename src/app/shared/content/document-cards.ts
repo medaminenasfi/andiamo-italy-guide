@@ -10,7 +10,7 @@ import { RichHtml } from './rich-html';
   template: `
     <ul class="grid gap-3 sm:grid-cols-2">
       @for (item of items(); track item.title) {
-        <li class="rounded-card border border-line bg-surface p-4">
+        <li class="card p-4">
           <p class="font-semibold">{{ item.title }}</p>
           @if (item.form) {
             <p class="text-sm text-ink-soft">{{ item.form }}</p>

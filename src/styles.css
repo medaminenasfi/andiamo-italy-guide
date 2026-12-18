@@ -8,18 +8,24 @@
 
 /* Design tokens. Colours are semantic: each one switches value with the theme. */
 :root {
-  --canvas: #f4f7fa;
+  /* Italian identity: green leads, red highlights, deep navy carries the text. */
+  --canvas: #f7f9fc;
   --surface: #ffffff;
-  --sunken: #e8eef4;
-  --ink: #12263a;
-  --ink-soft: #465a6e;
-  --line: #cbd6e1;
-  --control: #74879a;
-  --primary: #1b4f8f;
-  --primary-strong: #123a6c;
+  --sunken: #eef2f7;
+  --ink: #19324d;
+  --ink-soft: #4a5d72;
+  --line: #dbe3ec;
+  --control: #7b8da0;
+  /* #009246 is the flag green; text and buttons use a deeper shade: 4.5:1 or more on every light surface. */
+  --primary: #007a3a;
+  --primary-strong: #006130;
   --on-primary: #ffffff;
-  --primary-tint: #e3edf8;
-  --accent: #f0b23e;
+  --primary-tint: #e7f5ed;
+  --brand: #009246;
+  --accent: #ce2b37;
+  --accent-tint: #fdecee;
+  --on-accent: #ffffff;
+  --navy: #19324d;
   --official: #17603a;
   --official-tint: #dcf2e4;
   --unverified: #744600;
@@ -28,22 +34,27 @@
   --testimony-tint: #ece5f8;
   --danger: #9b1f1b;
   --danger-tint: #fbe5e3;
+  --shadow-color: 25 50 77;
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  --canvas: #0d1823;
-  --surface: #15232f;
-  --sunken: #1d2f3e;
-  --ink: #e9f0f6;
-  --ink-soft: #a9bac9;
-  --line: #2f4557;
-  --control: #7b91a4;
-  --primary: #8fc0f5;
-  --primary-strong: #b9d8fa;
-  --on-primary: #0d1823;
-  --primary-tint: #1b3550;
-  --accent: #f0b23e;
+  --canvas: #0b1622;
+  --surface: #122234;
+  --sunken: #1a2d43;
+  --ink: #eaf1f8;
+  --ink-soft: #a9bccf;
+  --line: #263d57;
+  --control: #7891aa;
+  --primary: #4fd08b;
+  --primary-strong: #8de4b4;
+  --on-primary: #052615;
+  --primary-tint: #10352a;
+  --brand: #3cc47b;
+  --accent: #ff6d76;
+  --accent-tint: #3f1c22;
+  --on-accent: #2a080c;
+  --navy: #081320;
   --official: #97dfb4;
   --official-tint: #163a28;
   --unverified: #f6cd78;
@@ -52,7 +63,20 @@
   --testimony-tint: #34294e;
   --danger: #f8aea9;
   --danger-tint: #4a2020;
+  --shadow-color: 0 0 0;
   color-scheme: dark;
+}
+
+/* Text on the navy footer and bands, whatever the theme. */
+.on-navy {
+  --ink: #ffffff;
+  --ink-soft: #c5d3e2;
+  --line: #34506e;
+  --primary: #7fe0aa;
+  --primary-strong: #b5efcd;
+  --sunken: #22405f;
+  background-color: var(--navy);
+  color: var(--ink);
 }
 
 @theme inline {
@@ -68,6 +92,10 @@
   --color-on-primary: var(--on-primary);
   --color-primary-tint: var(--primary-tint);
   --color-accent: var(--accent);
+  --color-accent-tint: var(--accent-tint);
+  --color-on-accent: var(--on-accent);
+  --color-brand: var(--brand);
+  --color-navy: var(--navy);
   --color-official: var(--official);
   --color-official-tint: var(--official-tint);
   --color-unverified: var(--unverified);
@@ -80,8 +108,13 @@
 
 @theme {
   --font-sans: 'Inter Variable', 'IBM Plex Sans Arabic', system-ui, sans-serif;
-  --radius-control: 0.5rem;
-  --radius-card: 0.875rem;
+  --radius-control: 0.625rem;
+  --radius-card: 1.125rem;
+  --shadow-card:
+    0 1px 2px rgb(var(--shadow-color) / 0.06), 0 4px 16px -6px rgb(var(--shadow-color) / 0.12);
+  --shadow-lifted:
+    0 2px 4px rgb(var(--shadow-color) / 0.06), 0 16px 36px -12px rgb(var(--shadow-color) / 0.24);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --container-page: 72rem;
   --spacing-touch: 2.75rem; /* 44px: minimum touch target */
 }
@@ -100,8 +133,16 @@
   h1,
   h2,
   h3 {
-    @apply font-bold leading-tight;
+    @apply font-bold leading-tight tracking-tight;
     text-wrap: balance;
+  }
+
+  h1 {
+    @apply font-extrabold;
+  }
+
+  ::selection {
+    @apply bg-primary-tint text-ink;
   }
 
   /* Arabic glyphs are taller and joined: more leading, never letter-spacing. */
@@ -172,7 +213,70 @@
   }
 
   .icon-button {
-    @apply inline-flex size-touch shrink-0 items-center justify-center rounded-control text-ink hover:bg-sunken;
+    @apply inline-flex size-touch shrink-0 items-center justify-center rounded-full text-ink transition-colors hover:bg-sunken;
+  }
+
+  .nav-link {
+    @apply relative flex min-h-touch items-center rounded-full px-3 font-medium text-ink-soft transition-colors hover:text-ink;
+
+    &::after {
+      @apply absolute inset-x-3 bottom-1.5 h-0.5 origin-center scale-x-0 rounded-full bg-brand transition-transform duration-300 ease-out-soft content-[''];
+    }
+
+    &:hover::after {
+      @apply scale-x-50;
+    }
+  }
+
+  .nav-link-active {
+    @apply font-semibold text-ink;
+
+    &::after {
+      @apply scale-x-100;
+    }
+
+    &:hover::after {
+      @apply scale-x-100;
+    }
+  }
+
+  .card {
+    @apply rounded-card border border-line bg-surface shadow-card;
+  }
+
+  /* A whole card that is a link: lifts on hover, presses on tap. */
+  .card-interactive {
+    @apply rounded-card border border-line bg-surface shadow-card transition-[translate,box-shadow,border-color] duration-300 ease-out-soft hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-lifted active:translate-y-0;
+  }
+
+  .eyebrow {
+    @apply text-sm font-bold tracking-[0.08em] text-primary uppercase;
+  }
+
+  :lang(ar) .eyebrow {
+    @apply tracking-normal normal-case;
+  }
+
+  /* The Italian flag as a thin line: identity without colouring the whole page. */
+  .tricolore {
+    @apply h-1 w-full;
+    background: linear-gradient(
+      90deg,
+      var(--brand) 0 33.3%,
+      #ffffff 33.3% 66.6%,
+      var(--accent) 66.6%
+    );
+    /* Keeps the white band visible on white and light backgrounds. */
+    box-shadow: inset 0 0 0 1px rgb(var(--shadow-color) / 0.12);
+  }
+
+  [data-theme='dark'] .tricolore {
+    background: linear-gradient(
+      90deg,
+      var(--brand) 0 33.3%,
+      #e8eef4 33.3% 66.6%,
+      var(--accent) 66.6%
+    );
   }
 
   .breadcrumb-link {
@@ -180,15 +284,15 @@
   }
 
   .page-link {
-    @apply flex flex-col rounded-card border border-line bg-surface p-4 hover:border-primary;
+    @apply flex flex-col rounded-card border border-line bg-surface p-4 shadow-card transition-[translate,box-shadow,border-color] duration-300 ease-out-soft hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-lifted;
   }
 
   .button-secondary {
-    @apply inline-flex min-h-touch items-center justify-center rounded-control border border-control bg-surface px-5 py-2 font-semibold hover:bg-sunken;
+    @apply inline-flex min-h-touch items-center justify-center gap-2 rounded-full border border-control bg-surface px-5 py-2 font-semibold transition-[background-color,border-color,translate] duration-200 hover:border-primary hover:bg-primary-tint active:translate-y-px;
   }
 
   .choice {
-    @apply flex min-h-touch cursor-pointer items-center gap-3 rounded-control border border-control px-4 py-2 font-semibold has-checked:border-primary has-checked:bg-primary-tint;
+    @apply flex min-h-touch cursor-pointer items-center gap-3 rounded-control border border-control bg-surface px-4 py-2 font-semibold transition-colors hover:border-primary has-checked:border-primary has-checked:bg-primary-tint;
   }
 
   .checkbox {
@@ -212,15 +316,15 @@
   }
 
   .dialog {
-    @apply m-auto w-[min(28rem,calc(100vw-2rem))] rounded-card bg-surface p-6 text-ink;
+    @apply m-auto w-[min(28rem,calc(100vw-2rem))] rounded-card bg-surface p-6 text-ink shadow-lifted;
   }
 
   .field {
-    @apply min-h-touch w-full rounded-control border border-control bg-surface px-3 py-2 text-ink;
+    @apply min-h-touch w-full rounded-control border border-control bg-surface px-3 py-2 text-ink transition-[border-color,box-shadow] hover:border-primary focus:border-primary;
   }
 
   .text-link {
-    @apply inline-flex min-h-touch items-center text-primary underline underline-offset-4 hover:text-primary-strong;
+    @apply inline-flex min-h-touch items-center text-primary underline decoration-primary/40 underline-offset-4 transition-colors hover:text-primary-strong hover:decoration-current;
   }
 
   .tag {
@@ -228,7 +332,17 @@
   }
 
   .button-primary {
-    @apply inline-flex min-h-touch items-center justify-center gap-2 rounded-control bg-primary px-5 py-2 font-semibold text-on-primary hover:bg-primary-strong;
+    @apply inline-flex min-h-touch items-center justify-center gap-2 rounded-full bg-primary px-6 py-2 font-semibold text-on-primary shadow-[0_6px_16px_-6px_rgb(0_122_58/0.55)] transition-[background-color,translate,box-shadow] duration-200 hover:-translate-y-px hover:bg-primary-strong hover:shadow-[0_10px_22px_-8px_rgb(0_122_58/0.6)] active:translate-y-0;
+  }
+
+  .button-primary app-icon,
+  .button-secondary app-icon {
+    @apply transition-transform duration-200;
+  }
+
+  .button-primary:hover app-icon[name='arrow'],
+  .button-secondary:hover app-icon[name='arrow'] {
+    @apply translate-x-0.5 rtl:-translate-x-0.5;
   }
 }
 
@@ -278,7 +392,7 @@
   }
 
   .callout {
-    @apply mt-5 flex gap-3 rounded-card border-s-4 p-4;
+    @apply mt-5 flex gap-3 rounded-card border-s-4 p-4 sm:p-5;
   }
 
   .callout-info,
@@ -332,5 +446,148 @@
 
   html:has(.drawer[open]) {
     overflow: hidden;
+  }
+}
+
+/* Motion. Everything here is skipped when the visitor asks for reduced motion. */
+@layer components {
+  /* Set by the appReveal directive on elements below the fold, removed when they scroll in. */
+  .reveal-ready {
+    transition:
+      opacity 700ms var(--ease-out-soft),
+      translate 700ms var(--ease-out-soft);
+  }
+
+  .reveal-hidden {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+
+  @media print {
+    .on-navy {
+      --ink: #000000;
+      --ink-soft: #333333;
+      background: none;
+    }
+
+    .reveal-hidden {
+      opacity: 1;
+      translate: none;
+    }
+  }
+
+  /* Dots that drift along a dotted route. */
+  .route-flow {
+    animation: route-flow 1.6s linear infinite;
+  }
+
+  .route-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: route-draw 1.8s var(--ease-out-soft) 0.2s forwards;
+  }
+
+  .pulse-ring {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulse-ring 2.2s ease-out infinite;
+  }
+
+  .drift {
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+
+  /* Journey: the line to the next step draws itself when the step scrolls in. */
+  .journey-segment {
+    transform-origin: top;
+    transition: scale 900ms var(--ease-out-soft) 250ms;
+  }
+
+  .reveal-hidden .journey-segment {
+    scale: 1 0;
+  }
+
+  .reveal-hidden .journey-marker {
+    scale: 0.6;
+  }
+
+  .journey-marker {
+    transition: scale 500ms var(--ease-out-soft);
+  }
+
+  /* Details open smoothly where the browser can animate to auto height. */
+  @supports (interpolate-size: allow-keywords) {
+    .journey-details {
+      interpolate-size: allow-keywords;
+    }
+
+    .journey-details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 300ms var(--ease-out-soft),
+        content-visibility 300ms allow-discrete;
+    }
+
+    .journey-details[open]::details-content {
+      block-size: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .route-flow,
+    .pulse-ring,
+    .drift {
+      animation: none;
+    }
+
+    .route-draw {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+@keyframes route-flow {
+  to {
+    stroke-dashoffset: -15;
+  }
+}
+
+@keyframes route-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulse-ring {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@keyframes drift {
+  to {
+    translate: 3rem 2rem;
+  }
+}
+
+/* Page changes cross-fade (router view transitions); header and footer stay still. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: var(--ease-out-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
   }
 }

@@ -10,7 +10,7 @@ import { RichHtml } from './rich-html';
   imports: [RichHtml, TranslocoDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div *transloco="let t" class="rounded-card border border-line bg-surface">
+    <div *transloco="let t" class="card">
       <ul class="divide-y divide-line">
         @for (item of items(); track item) {
           <li>

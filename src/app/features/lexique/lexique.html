@@ -2,10 +2,7 @@
   <app-page-header [page]="content()" />
   <app-content-body class="mt-6 block max-w-3xl" [page]="content()" />
 
-  <section
-    class="mt-8 rounded-card border border-line bg-surface p-4 sm:p-5 print:hidden"
-    aria-labelledby="glossary-filters"
-  >
+  <section class="mt-8 card p-4 sm:p-5 print:hidden" aria-labelledby="glossary-filters">
     <h2 id="glossary-filters" class="sr-only">{{ t('lexiquePage.filters') }}</h2>
     <div class="grid gap-4 sm:grid-cols-2">
       <div class="flex flex-col gap-1">
@@ -41,7 +38,7 @@
   @if (results().length) {
     <dl class="mt-4 grid gap-4 md:grid-cols-2">
       @for (entry of results(); track entry.id) {
-        <div class="break-inside-avoid rounded-card border border-line bg-surface p-5">
+        <div class="break-inside-avoid card p-5">
           <dt class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <span class="text-lg font-bold" [attr.lang]="entry.termLang">{{ entry.term }}</span>
             @if (entry.arabic; as arabic) {

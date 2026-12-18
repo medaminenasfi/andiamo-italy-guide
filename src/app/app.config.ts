@@ -11,11 +11,13 @@ import {
   withComponentInputBinding,
   withEnabledBlockingInitialNavigation,
   withInMemoryScrolling,
+  withViewTransitions,
 } from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
 import { routes } from './app.routes';
 import { DEFAULT_LANGUAGE, LANGUAGES } from './core/models/language';
 import { PageTitleStrategy } from './core/routing/page-title.strategy';
+import { onViewTransitionCreated } from './core/routing/view-transitions';
 import { TranslationLoader } from './core/services/translation-loader';
 
 export const localizationProviders: ApplicationConfig['providers'] = [
@@ -40,6 +42,7 @@ export const appConfig: ApplicationConfig = {
       withComponentInputBinding(),
       withEnabledBlockingInitialNavigation(),
       withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
+      withViewTransitions({ onViewTransitionCreated }),
     ),
     provideClientHydration(),
     ...localizationProviders,

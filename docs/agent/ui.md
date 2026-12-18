@@ -2,12 +2,13 @@
 
 ## Tokens (`src/styles.css`)
 
-- Surfaces: canvas, surface, sunken, primary-tint
-- Text: ink, ink-soft, primary-strong, on-primary
+- Identity: Italian green leads, red highlights, deep navy text. Flag colours as thin accents only
+- Surfaces: canvas, surface, sunken, primary-tint, accent-tint, navy (footer, `.on-navy` resets text colours)
+- Text: ink, ink-soft, primary (#007a3a, AA on every light surface), primary-strong, on-primary, on-accent
 - Status: official, unverified, testimony, danger (+ `-tint`)
-- Lines and accents: line, control, primary, accent (decorative only, not text)
-- Sizes: `touch` (44px), `rounded-control`, `rounded-card`, `max-w-page`
-- Classes: `page` (container), `button-primary`, `icon-button`, `drawer`
+- Decorative: brand (#009246 flag green), accent (#ce2b37 flag red, also AA text), line, control
+- Sizes: `touch` (44px), `rounded-control`, `rounded-card`, `max-w-page`, `shadow-card`, `shadow-lifted`, `ease-out-soft`
+- Classes: `page`, `card`, `card-interactive` (whole-card link), `eyebrow`, `tricolore`, `nav-link`, `button-primary`, `button-secondary`, `icon-button`, `drawer`
 
 ## Shared (`src/app/shared/`)
 
@@ -21,6 +22,9 @@
 - `content/`: page-header, page-facts, content-body, content-blocks, responsive-table, document-cards, table-of-contents, step-card, step-timeline, verification-note, page-navigation
 - `app-progress-bar`, `app-confirm-dialog`; classes `button-secondary`, `checkbox`, `choice`, `field` (input, select), `text-link` (44px link), `tag`
 - `app-icon [filled]`: solid icon, e.g. a saved favourite star
+- `appReveal`: fades in below-the-fold content on scroll; never with reduced motion or in print
+- `app-route-map`: animated Tunis → Italia SVG route (`shape` wide or tall, milestone states, progress 0–1); geometry in `core/services/route-geometry.ts`
+- `/parcours` journey: `buildJourney` (`core/services/journey.ts`) maps guide steps to checklist items; icons in `features/parcours/step-icons.ts`
 - `appRichHtml`: compiled HTML only; localizes internal links
 
 ## Adding a page
@@ -38,3 +42,4 @@
 - RTL: logical utilities; mirror directional icons; `dir="ltr"` on brand, codes, URLs
 - Maps and geography are never mirrored
 - Hide chrome in print: `print:hidden`
+- Motion: CSS transitions, router view transitions, `requestAnimationFrame` for the route; no animation library. Infinite animations stop under `prefers-reduced-motion`

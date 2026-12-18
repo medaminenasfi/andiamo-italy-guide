@@ -10,7 +10,7 @@
 ## What to test
 
 - Unit: every service, key components, data files against their schema
-- e2e per page and language: one h1, no console error or warning, no overflow at 9 widths (`e2e/pages.spec.ts`)
+- e2e per page and language: one h1, no console error or warning, no overflow at 11 widths, 320 to 1920 (`e2e/pages.spec.ts`)
 - e2e: axe in light and dark, touch targets ≥ 44px, keyboard flows
 - New non-content page: add its path to `PAGES` in `e2e/pages.spec.ts`
 - Look at screenshots at QA sizes, in fr and ar
@@ -28,4 +28,4 @@
 ## Targets
 
 - Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 95
-- Initial bundle: warning 400 kB, error 500 kB raw (`angular.json`)
+- Initial bundle: warning 425 kB, error 500 kB raw (`angular.json`); about 106 kB transferred

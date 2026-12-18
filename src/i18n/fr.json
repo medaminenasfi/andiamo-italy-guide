@@ -58,7 +58,8 @@
     "steps": {
       "title": "Les 8 étapes avant le départ",
       "all": "Voir tout le parcours"
-    }
+    },
+    "route": "Itinéraire de Tunis à l’Italie. Nombre d’étapes : {{count}}."
   },
   "notFound": {
     "text": "L’adresse est peut-être incorrecte, ou la page a été déplacée.",
@@ -92,9 +93,6 @@
     "official": "Document de l’Ambassade ou d’Almaviva.",
     "unverified": "Information à confirmer avant d’agir.",
     "testimony": "Expérience d’étudiants, sans valeur officielle."
-  },
-  "parcoursIndex": {
-    "steps": "Les 8 étapes"
   },
   "arrivalIndex": {
     "topics": "Vos démarches"
@@ -317,5 +315,36 @@
       "title": "Page introuvable",
       "description": "Cette page n’existe pas."
     }
+  },
+  "journey": {
+    "eyebrow": "De Tunis à l’Italie",
+    "progressTitle": "Votre avancement",
+    "progress": "Étapes terminées : {{done}} sur {{total}}",
+    "progressHint": "Calculé avec les cases cochées dans vos checklists, sur cet appareil. Rien n’est envoyé.",
+    "updateChecklists": "Cocher mes démarches",
+    "route": "Itinéraire de Tunis à l’Italie. Étapes terminées : {{done}} sur {{total}}.",
+    "stages": {
+      "tunisia": {
+        "title": "En Tunisie : préparer le départ",
+        "text": "Diplômes, candidature, dossier de visa : tout se joue avant le voyage."
+      },
+      "italy": {
+        "title": "En Italie : arriver et s’installer",
+        "text": "Les premières démarches, puis la vie d’étudiant."
+      }
+    },
+    "departure": "Départ de Tunis",
+    "arrival": "Benvenuto in Italia",
+    "arrivalText": "Le parcours s’arrête ici : la suite, c’est votre vie d’étudiant.",
+    "state": {
+      "done": "Fait",
+      "progress": "En cours",
+      "todo": "À faire",
+      "current": "Vous êtes ici"
+    },
+    "items": "Vos cases à cocher ({{done}}/{{total}})",
+    "noItems": "Pas de case à cocher pour cette étape.",
+    "read": "Lire l’étape",
+    "legend": "Légende"
   }
 }

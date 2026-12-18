@@ -16,4 +16,5 @@ export class Footer {
   protected readonly language = inject(LanguageService).language;
   protected readonly groups = NAV_GROUPS;
   protected readonly years = { rules: SITE.rulesYear, year: SITE.targetYear };
+  protected readonly siteName = SITE.name;
 }

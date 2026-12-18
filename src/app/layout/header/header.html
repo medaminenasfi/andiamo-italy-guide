@@ -1,20 +1,30 @@
-<header *transloco="let t" class="border-b border-line bg-surface">
+<header
+  *transloco="let t"
+  class="border-b border-line/80 bg-surface/85 backdrop-blur-md supports-[backdrop-filter]:bg-surface/75"
+>
+  <div class="tricolore" aria-hidden="true" dir="ltr"></div>
   <div class="page flex min-h-16 items-center gap-1">
     <a
-      class="me-auto inline-flex min-h-touch items-center gap-2 font-bold"
+      class="group me-auto inline-flex min-h-touch items-center gap-2.5 text-lg font-extrabold tracking-tight"
       [routerLink]="'' | localePath: language()"
     >
-      <img src="favicon.svg" alt="" width="28" height="28" class="hidden min-[360px]:block" />
+      <img
+        src="favicon.svg"
+        alt=""
+        width="32"
+        height="32"
+        class="hidden transition-transform duration-300 group-hover:-rotate-6 min-[360px]:block"
+      />
       <span dir="ltr">{{ siteName }}</span>
     </a>
 
     <nav class="hidden lg:block" [attr.aria-label]="t('common.mainNavigation')">
-      <ul class="flex items-center">
+      <ul class="flex items-center gap-0.5">
         @for (page of pages; track page) {
           <li>
             <a
-              class="flex min-h-touch items-center rounded-control px-3 hover:bg-sunken"
-              routerLinkActive="bg-primary-tint font-semibold text-primary-strong"
+              class="nav-link"
+              routerLinkActive="nav-link-active"
               ariaCurrentWhenActive="page"
               [routerLink]="page | localePath: language()"
               >{{ t('pages.' + page + '.title') }}</a

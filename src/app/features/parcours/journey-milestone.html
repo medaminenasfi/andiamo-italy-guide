@@ -1,0 +1,93 @@
+<ng-container *transloco="let t">
+  @let m = milestone();
+  @if (!last()) {
+    <span
+      aria-hidden="true"
+      class="journey-segment absolute start-6 top-14 -bottom-1 -ms-[1.5px] border-s-[3px] md:start-1/2 md:bottom-23"
+      [class]="m.state === 'done' ? 'border-solid border-brand' : 'border-dotted border-control'"
+    ></span>
+  }
+
+  <span
+    class="journey-marker relative row-start-1 flex size-12 items-center justify-center rounded-full md:col-start-2 md:mx-auto"
+    [class]="markerClass()"
+  >
+    @if (m.state === 'current') {
+      <span aria-hidden="true" class="pulse-ring absolute inset-0 rounded-full bg-accent/40"></span>
+    }
+    <app-icon class="relative" [name]="icon()" />
+  </span>
+
+  <article
+    class="card pointer-events-auto row-start-1 min-w-0 p-5 transition-shadow duration-300 hover:shadow-lifted sm:p-6"
+    [class]="cardClass()"
+  >
+    <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+      <span class="font-bold text-primary">{{ t('content.step', { number: m.number }) }}</span>
+      @if (m.step.period) {
+        <span aria-hidden="true" class="text-control">•</span>
+        <span class="text-ink-soft">{{ m.step.period }}</span>
+      }
+      @if (m.state === 'current') {
+        <span
+          class="ms-auto rounded-full bg-accent px-2.5 py-0.5 text-xs font-bold text-on-accent"
+          >{{ t('journey.state.current') }}</span
+        >
+      }
+    </div>
+
+    <h3 class="mt-1 text-xl">
+      <a
+        class="inline-flex min-h-touch items-center transition-colors hover:text-primary"
+        [routerLink]="m.step.path | localePath: language()"
+        >{{ m.step.title }}</a
+      >
+    </h3>
+    <p class="mt-2 text-ink-soft">{{ m.step.description }}</p>
+
+    <div class="mt-4 flex flex-wrap items-center gap-2">
+      <app-status-badge [status]="m.step.status" />
+      @if (chip(); as chip) {
+        <span
+          class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold"
+          [class]="chip.classes"
+        >
+          {{ t('journey.state.' + chip.progress) }} · {{ m.done }}/{{ m.items.length }}
+        </span>
+      }
+    </div>
+
+    @if (m.items.length) {
+      <details class="journey-details group mt-4 border-t border-line">
+        <summary
+          class="flex min-h-touch cursor-pointer list-none items-center justify-between gap-3 font-semibold [&::-webkit-details-marker]:hidden"
+        >
+          {{ t('journey.items', { done: m.done, total: m.items.length }) }}
+          <app-icon name="down" class="transition-transform duration-300 group-open:rotate-180" />
+        </summary>
+        <ul class="space-y-2 pb-2">
+          @for (entry of m.items; track entry.item.id) {
+            <li class="flex gap-2">
+              <app-icon
+                [name]="entry.checked ? 'check' : 'circle'"
+                [class]="entry.checked ? 'text-primary' : 'text-control'"
+              />
+              <span [class.text-ink-soft]="!entry.checked">{{ entry.item.label[language()] }}</span>
+            </li>
+          }
+        </ul>
+        <a class="text-link text-sm" [routerLink]="'checklists' | localePath: language()">{{
+          t('journey.updateChecklists')
+        }}</a>
+      </details>
+    }
+
+    <a
+      class="text-link mt-1 gap-1.5 font-semibold no-underline hover:underline"
+      [routerLink]="m.step.path | localePath: language()"
+    >
+      {{ t('journey.read') }}
+      <app-icon name="arrow" />
+    </a>
+  </article>
+</ng-container>

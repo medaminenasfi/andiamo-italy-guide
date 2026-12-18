@@ -16,7 +16,7 @@ import { StatusBadge } from '../../shared/ui/status-badge';
       <p class="mt-2 max-w-prose text-ink-soft">{{ t('programmesPage.universitiesIntro') }}</p>
       <ul class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         @for (university of universities(); track university.id) {
-          <li class="flex flex-col rounded-card border border-line bg-surface p-5">
+          <li class="flex flex-col card p-5">
             <h3 class="text-lg" lang="it">{{ university.name }}</h3>
             <p class="text-sm text-ink-soft" lang="it">
               {{ university.city }}, {{ university.region }}

@@ -33,6 +33,7 @@ const costs = () => import('../generated/data/costs').then((m) => m.default);
 const contentIndex = () => inject(ContentService).index();
 
 const SECTION_DATA: Partial<Record<ContentPath, Route['resolve']>> = {
+  parcours: { checklists },
   garant: { guarantors },
   programmes: { programs },
   'dates-limites': { deadlines, programs },

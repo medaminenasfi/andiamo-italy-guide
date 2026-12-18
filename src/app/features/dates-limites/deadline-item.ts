@@ -11,10 +11,7 @@ import { StatusBadge } from '../../shared/ui/status-badge';
   imports: [StatusBadge, TranslocoDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <article
-      *transloco="let t"
-      class="break-inside-avoid rounded-card border border-line bg-surface p-4"
-    >
+    <article *transloco="let t" class="break-inside-avoid card p-4">
       <p class="font-semibold text-primary-strong">
         <time [attr.datetime]="deadline().date">
           @if (deadline().start; as start) {

@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { PAGE_IDS } from '../src/app/core/routing/pages';
 import { CONTENT_PATHS } from '../src/generated/content-paths';
 
-const WIDTHS = [320, 360, 390, 414, 768, 1024, 1280, 1440, 1920];
+const WIDTHS = [320, 360, 390, 414, 430, 768, 1024, 1280, 1366, 1440, 1920];
 const PAGES = new Set<string>(['', ...CONTENT_PATHS, ...PAGE_IDS]);
 
 for (const language of ['', 'ar', 'en']) {
@@ -74,6 +74,8 @@ for (const url of [
 
 for (const [width, url] of [
   [320, '/'],
+  [320, '/parcours'],
+  [1440, '/parcours'],
   [320, '/parcours/dossier-visa'],
   [1440, '/parcours/dossier-visa'],
   [320, '/checklists'],

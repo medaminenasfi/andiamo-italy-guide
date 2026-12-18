@@ -58,7 +58,8 @@
     "steps": {
       "title": "The 8 steps before you leave",
       "all": "See all the steps"
-    }
+    },
+    "route": "Route from Tunis to Italy. Number of steps: {{count}}."
   },
   "notFound": {
     "text": "The address may be wrong, or the page has moved.",
@@ -92,9 +93,6 @@
     "official": "From an Embassy or Almaviva document.",
     "unverified": "Confirm this before you act.",
     "testimony": "Students’ experience, not an official rule."
-  },
-  "parcoursIndex": {
-    "steps": "The 8 steps"
   },
   "arrivalIndex": {
     "topics": "What you need to do"
@@ -317,5 +315,36 @@
       "title": "Page not found",
       "description": "This page does not exist."
     }
+  },
+  "journey": {
+    "eyebrow": "From Tunis to Italy",
+    "progressTitle": "Your progress",
+    "progress": "Steps done: {{done}} of {{total}}",
+    "progressHint": "Worked out from the boxes you ticked in your checklists, on this device. Nothing is sent.",
+    "updateChecklists": "Tick off my steps",
+    "route": "Route from Tunis to Italy. Steps done: {{done}} of {{total}}.",
+    "stages": {
+      "tunisia": {
+        "title": "In Tunisia: getting ready to leave",
+        "text": "Diplomas, application, visa file: it all happens before the trip."
+      },
+      "italy": {
+        "title": "In Italy: arriving and settling in",
+        "text": "The first formalities, then student life."
+      }
+    },
+    "departure": "Leaving Tunis",
+    "arrival": "Benvenuto in Italia",
+    "arrivalText": "The route ends here: what comes next is your student life.",
+    "state": {
+      "done": "Done",
+      "progress": "In progress",
+      "todo": "To do",
+      "current": "You are here"
+    },
+    "items": "Your checkboxes ({{done}}/{{total}})",
+    "noItems": "No checkbox for this step.",
+    "read": "Read the step",
+    "legend": "Key"
   }
 }

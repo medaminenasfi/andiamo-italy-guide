@@ -36,3 +36,8 @@
 - **Translations show "non relue"** until their front matter says `reviewed: true`; French stays the reference. Pages list the languages that have a body, for hreflang.
 - **Sitemap built after prerender** from the HTML files that are not `noindex`, only when `SITE.url` is set; robots.txt is always published.
 - **No offline mode for now:** it needs `@angular/service-worker` (a new dependency) and a cache strategy for content updates; to decide with the owner.
+- **Italian identity, redesign 2026-12:** green primary, red for highlights, navy text and footer, flag only as thin tricolour lines. Text green is #007a3a, not the flag's #009246, to pass WCAG AA on light surfaces.
+- **No animation library:** CSS transitions, router view transitions (`withViewTransitions`, skipped for query-only changes and reduced motion) and one `requestAnimationFrame` loop. Framer Motion is React-only.
+- **Journey progress comes from the checklists** ticked on the device: a step is done when all its checklist items are, untracked when it has none. No other progress is assumed or stored.
+- **Route drawn from Bézier maths** (`route-geometry.ts`), not measured in the DOM, so markers are prerendered and unit-tested.
+- **Initial bundle warning raised to 425 kB** for the redesign's CSS; transfer stays about 106 kB and Lighthouse targets still apply.

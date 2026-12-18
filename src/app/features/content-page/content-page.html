@@ -1,7 +1,7 @@
 <article *transloco="let t" class="page py-6">
   <app-page-header [page]="content()">
     @if (stepNumber(); as number) {
-      <p class="mb-1 font-semibold text-primary">{{ t('content.step', { number }) }}</p>
+      <p class="eyebrow mb-2">{{ t('content.step', { number }) }}</p>
     }
   </app-page-header>
 

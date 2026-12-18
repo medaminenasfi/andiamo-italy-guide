@@ -1,6 +1,7 @@
 <div *transloco="let t" class="page py-6">
-  <h1 class="text-3xl sm:text-4xl">{{ t('pages.checklists.title') }}</h1>
-  <p class="mt-3 max-w-prose text-lg text-ink-soft print:hidden">{{ t('checklists.intro') }}</p>
+  <h1 class="text-3xl sm:text-4xl lg:text-5xl">{{ t('pages.checklists.title') }}</h1>
+  <span aria-hidden="true" dir="ltr" class="tricolore mt-5 block w-16 rounded-full"></span>
+  <p class="mt-5 max-w-prose text-lg text-ink-soft print:hidden">{{ t('checklists.intro') }}</p>
 
   <nav class="mt-6 print:hidden" [attr.aria-label]="t('checklists.groups')">
     <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
