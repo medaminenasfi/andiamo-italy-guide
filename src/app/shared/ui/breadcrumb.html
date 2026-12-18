@@ -1,0 +1,29 @@
+<ng-container *transloco="let t">
+  @if (section(); as id) {
+    <nav class="page pt-4 text-sm" [attr.aria-label]="t('common.breadcrumb')">
+      <ol class="flex flex-wrap items-center gap-x-1 text-ink-soft">
+        <li>
+          <a class="breadcrumb-link" [routerLink]="'' | localePath: language()">{{
+            t('common.home')
+          }}</a>
+        </li>
+        <li class="flex items-center gap-x-1">
+          <app-icon name="chevron" class="scale-75" />
+          @if (isChild()) {
+            <a class="breadcrumb-link" [routerLink]="id | localePath: language()">{{
+              t('pages.' + id + '.title')
+            }}</a>
+          } @else {
+            <span aria-current="page">{{ t('pages.' + id + '.title') }}</span>
+          }
+        </li>
+        @if (isChild() && current.contentTitle()) {
+          <li class="flex min-w-0 items-center gap-x-1">
+            <app-icon name="chevron" class="scale-75" />
+            <span aria-current="page">{{ current.contentTitle() }}</span>
+          </li>
+        }
+      </ol>
+    </nav>
+  }
+</ng-container>

@@ -55,4 +55,30 @@
       }
     </ul>
   </section>
+
+  <div class="page grid gap-12 pb-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+    <section>
+      <h2 class="text-2xl">{{ t('home.steps.title') }}</h2>
+      <app-step-timeline compact class="mt-5 block" [steps]="index().parcours" />
+      <a class="button-primary mt-2" [routerLink]="'parcours' | localePath: language()">{{
+        t('home.steps.all')
+      }}</a>
+    </section>
+
+    <section>
+      <h2 class="text-2xl">{{ t('home.dates.title') }}</h2>
+      <p class="mt-2 text-ink-soft">{{ t('home.dates.note', years) }}</p>
+      <dl class="mt-5 rounded-card border border-line bg-surface px-5">
+        @for (date of dates; track date.id) {
+          <div class="border-line py-4 not-first:border-t">
+            <dt class="font-semibold">{{ t('home.dates.' + date.id + '.when') }}</dt>
+            <dd class="mt-1">
+              {{ t('home.dates.' + date.id + '.what') }}
+              <app-status-badge class="mt-2 block" [status]="date.status" />
+            </dd>
+          </div>
+        }
+      </dl>
+    </section>
+  </div>
 </ng-container>

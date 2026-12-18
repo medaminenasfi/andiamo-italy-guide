@@ -1,0 +1,22 @@
+<article *transloco="let t" class="page py-6">
+  <app-page-header [page]="content()">
+    @if (stepNumber(); as number) {
+      <p class="mb-1 font-semibold text-primary">{{ t('content.step', { number }) }}</p>
+    }
+  </app-page-header>
+
+  @if (content().facts.length) {
+    <section class="mt-8" [attr.aria-label]="t('content.facts')">
+      <app-page-facts [facts]="content().facts" />
+    </section>
+  }
+
+  <div class="mt-8 gap-12 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem]">
+    <app-table-of-contents class="mb-8 block lg:order-last" [blocks]="content().blocks" />
+    <div class="max-w-3xl">
+      <app-content-body [page]="content()" />
+      <app-verification-note class="mt-10 block" [page]="content()" />
+      <app-page-navigation class="mt-8 block" [previous]="previous()" [next]="next()" />
+    </div>
+  </div>
+</article>

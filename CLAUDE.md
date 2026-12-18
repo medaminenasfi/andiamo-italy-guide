@@ -32,8 +32,8 @@ Guide + tools site for Tunisian students going to study in Italy (target year 20
 - `src/app/layout/`: header, drawer, footer
 - `src/app/features/`: one folder per page
 - `src/i18n/`: interface text per language
-- `content/source/`: source guide, only source of truth
-- `scripts/`: postbuild and local preview server
+- `content/`: Markdown pages; `content/source/` is the only source of truth
+- `scripts/`: content compiler, postbuild, preview server
 - `e2e/`: browser tests
 
 ## Hard rules
@@ -54,5 +54,5 @@ Guide + tools site for Tunisian students going to study in Italy (target year 20
 - Components or styling: `docs/agent/ui.md`
 - Text or languages: `docs/agent/i18n.md`
 - Tests or audits: `docs/agent/testing.md`
-- Progress: `docs/agent/status.md`
+- Progress: `docs/agent/status.md`; full plan: `docs/PHASES.md`
 - Why a choice was made: `docs/DECISIONS.md`

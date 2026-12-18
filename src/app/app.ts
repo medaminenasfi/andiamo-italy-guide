@@ -6,6 +6,7 @@ import {
   inject,
   viewChild,
 } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
 import { RouterOutlet } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { CurrentPageService } from './core/services/current-page.service';
@@ -27,6 +28,9 @@ export class App {
   private previousPath: string | null = null;
 
   constructor() {
+    // Keeps headings reached from a link below the sticky header.
+    inject(ViewportScroller).setOffset([0, 80]);
+
     // After an in-app page change, move focus to the content for keyboard and screen reader users.
     effect(() => {
       const path = this.page.path();

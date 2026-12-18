@@ -33,3 +33,11 @@
 - [ ] City information for Ancona and Fermo
 - [ ] Monthly living costs
 - [ ] SIM cards and local transport
+- [ ] Cost of the DoV and of the language tests
+
+## Written for the site, to review
+
+- [ ] Housing vocabulary in Logement (Italian, French, Arabic): general vocabulary, not in the source guide
+- [ ] Order of "Votre première semaine": only the 8-day rule is official, the order is our advice
+- [ ] Guarantor documents grouped by situation in "Dossier de visa": the source gives one indicative list
+- [ ] Arabic and English titles and key facts (`content/ar`, `content/en`)

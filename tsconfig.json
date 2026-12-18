@@ -5,6 +5,7 @@
   "compilerOptions": {
     "strict": true,
     "resolveJsonModule": true,
+    "paths": { "@models/*": ["./src/app/core/models/*"] },
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
     "noImplicitReturns": true,

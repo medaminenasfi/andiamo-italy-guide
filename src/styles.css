@@ -20,6 +20,14 @@
   --on-primary: #ffffff;
   --primary-tint: #e3edf8;
   --accent: #f0b23e;
+  --official: #17603a;
+  --official-tint: #dcf2e4;
+  --unverified: #744600;
+  --unverified-tint: #fdecc8;
+  --testimony: #56388a;
+  --testimony-tint: #ece5f8;
+  --danger: #9b1f1b;
+  --danger-tint: #fbe5e3;
   color-scheme: light;
 }
 
@@ -36,6 +44,14 @@
   --on-primary: #0d1823;
   --primary-tint: #1b3550;
   --accent: #f0b23e;
+  --official: #97dfb4;
+  --official-tint: #163a28;
+  --unverified: #f6cd78;
+  --unverified-tint: #40310f;
+  --testimony: #d1bdf6;
+  --testimony-tint: #34294e;
+  --danger: #f8aea9;
+  --danger-tint: #4a2020;
   color-scheme: dark;
 }
 
@@ -52,6 +68,14 @@
   --color-on-primary: var(--on-primary);
   --color-primary-tint: var(--primary-tint);
   --color-accent: var(--accent);
+  --color-official: var(--official);
+  --color-official-tint: var(--official-tint);
+  --color-unverified: var(--unverified);
+  --color-unverified-tint: var(--unverified-tint);
+  --color-testimony: var(--testimony);
+  --color-testimony-tint: var(--testimony-tint);
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
 }
 
 @theme {
@@ -87,6 +111,10 @@
 
   html[lang='ar'] body {
     @apply leading-loose;
+  }
+
+  html[lang='ar'] [lang='fr'] {
+    @apply leading-relaxed;
   }
 
   html[lang='ar'] :is(h1, h2, h3) {
@@ -143,8 +171,83 @@
     @apply inline-flex size-touch shrink-0 items-center justify-center rounded-control text-ink hover:bg-sunken;
   }
 
+  .breadcrumb-link {
+    @apply inline-flex min-h-touch min-w-touch items-center underline underline-offset-4 hover:text-ink;
+  }
+
+  .page-link {
+    @apply flex flex-col rounded-card border border-line bg-surface p-4 hover:border-primary;
+  }
+
   .button-primary {
     @apply inline-flex min-h-touch items-center justify-center gap-2 rounded-control bg-primary px-5 py-2 font-semibold text-on-primary hover:bg-primary-strong;
+  }
+}
+
+/* Compiled Markdown: these classes style HTML that comes from content/. */
+@layer components {
+  .badge {
+    @apply inline-block rounded px-2 py-0.5 text-xs font-semibold whitespace-nowrap;
+  }
+
+  .badge-official {
+    @apply bg-official-tint text-official;
+  }
+
+  .badge-unverified {
+    @apply bg-unverified-tint text-unverified;
+  }
+
+  .badge-testimony {
+    @apply bg-testimony-tint text-testimony;
+  }
+
+  .rich-text {
+    :is(p, ul, ol) + :is(p, ul, ol) {
+      @apply mt-4;
+    }
+
+    ul,
+    ol {
+      @apply space-y-2 ps-6;
+    }
+
+    ul {
+      @apply list-disc;
+    }
+
+    ol {
+      @apply list-decimal;
+    }
+
+    li::marker {
+      @apply font-semibold text-primary;
+    }
+
+    a {
+      @apply text-primary underline underline-offset-4 hover:text-primary-strong;
+    }
+  }
+
+  .callout {
+    @apply mt-5 flex gap-3 rounded-card border-s-4 p-4;
+  }
+
+  .callout-info,
+  .callout-tip {
+    @apply border-primary bg-primary-tint;
+  }
+
+  .callout-warning {
+    @apply border-unverified bg-unverified-tint;
+  }
+
+  .callout-danger {
+    @apply border-danger bg-danger-tint;
+  }
+
+  .callout-danger .callout-icon {
+    @apply text-danger;
   }
 }
 

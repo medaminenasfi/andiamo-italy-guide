@@ -1,0 +1,29 @@
+<ng-container *transloco="let t">
+  <details class="group rounded-card border border-line bg-surface lg:hidden">
+    <summary class="flex min-h-touch cursor-pointer items-center px-4 font-semibold">
+      <span class="me-auto">{{ t('content.toc') }}</span>
+      <app-icon name="down" class="group-open:rotate-180" />
+    </summary>
+    <div class="px-4 pb-2"><ng-container [ngTemplateOutlet]="list" /></div>
+  </details>
+
+  <nav class="sticky top-24 hidden lg:block" [attr.aria-label]="t('content.toc')">
+    <p class="px-3 text-sm font-semibold" aria-hidden="true">{{ t('content.toc') }}</p>
+    <ng-container [ngTemplateOutlet]="list" />
+  </nav>
+</ng-container>
+
+<ng-template #list>
+  <ul>
+    @for (heading of headings(); track heading.id) {
+      <li>
+        <a
+          class="flex min-h-touch items-center rounded-control py-1 text-ink-soft hover:text-ink hover:underline lg:px-3"
+          [routerLink]="[]"
+          [fragment]="heading.id"
+          [appRichHtml]="heading.html"
+        ></a>
+      </li>
+    }
+  </ul>
+</ng-template>

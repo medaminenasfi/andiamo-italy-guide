@@ -33,6 +33,30 @@
       "before": "Déclaration de valeur, Universitaly, garant, dossier de visa : chaque étape avec ses documents.",
       "find": "Filtrez les programmes par langue, domaine, ville et frais de candidature.",
       "after": "Permesso di soggiorno, codice fiscale, logement, banque : vos premières semaines sans panique."
+    },
+    "dates": {
+      "title": "Dates repères",
+      "note": "Les dates {{year}} ne sont pas encore connues. Celles de {{rules}} donnent un ordre d’idée.",
+      "september": {
+        "when": "Septembre",
+        "what": "Début des traductions et des rendez-vous pour la déclaration de valeur"
+      },
+      "january": {
+        "when": "Janvier à février",
+        "what": "Ouverture de nombreuses candidatures et des sessions CISIA"
+      },
+      "appointment": {
+        "when": "30 novembre 2026",
+        "what": "Dernier rendez-vous visa pour 2026/27"
+      },
+      "enrolment": {
+        "when": "31 janvier 2027",
+        "what": "Inscription Universitaly obligatoire pour 2026/27"
+      }
+    },
+    "steps": {
+      "title": "Les 8 étapes avant le départ",
+      "all": "Voir tout le parcours"
     }
   },
   "comingSoon": {
@@ -43,6 +67,40 @@
   "notFound": {
     "text": "L’adresse est peut-être incorrecte, ou la page a été déplacée.",
     "back": "Retour à l’accueil"
+  },
+  "badges": {
+    "official": "Officiel {{year}}",
+    "unverified": "À vérifier",
+    "testimony": "Témoignage"
+  },
+  "content": {
+    "period": "Quand",
+    "where": "Où",
+    "cost": "Coût",
+    "delay": "Délai",
+    "facts": "En bref",
+    "toc": "Sur cette page",
+    "lastVerified": "Dernière vérification : {{date}}",
+    "neverVerified": "Pas encore vérifié auprès d’une source officielle",
+    "sources": "Liens officiels",
+    "confirm": "Règles {{rules}}, à confirmer pour {{year}} avant d’agir.",
+    "notTranslated": "Ce contenu n’est pas encore traduit. Il s’affiche en français.",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "pagination": "Pages suivante et précédente",
+    "step": "Étape {{number}}"
+  },
+  "legend": {
+    "title": "Comprendre les badges",
+    "official": "Document de l’Ambassade ou d’Almaviva.",
+    "unverified": "Information à confirmer avant d’agir.",
+    "testimony": "Expérience d’étudiants, sans valeur officielle."
+  },
+  "parcoursIndex": {
+    "steps": "Les 8 étapes"
+  },
+  "arrivalIndex": {
+    "topics": "Vos démarches"
   },
   "pages": {
     "home": {

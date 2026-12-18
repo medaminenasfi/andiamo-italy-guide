@@ -18,6 +18,7 @@
 - **Inline script in `index.html`** sets the theme and remembered language before first paint.
 - **Native `<dialog>` for the menu:** focus trap, Escape and inert background without a library.
 - **Placeholder page for unbuilt sections,** set to `noindex`, so navigation never leads to a 404.
-- **`marked` runs at build time** (Phase 2): no Markdown parser is sent to phones.
+- **`marked` runs at build time** (`scripts/build-content.mjs`): Markdown becomes typed blocks, one lazy chunk per page and language. No parser is sent to phones, and an invalid status, source or internal link stops the build.
+- **Titles and key facts are translated before bodies:** an `ar` or `en` file without a body shows the French body with a notice, and is `noindex` until translated.
 - **Own preview server** (`scripts/serve-dist.mjs`): reproduces static hosting 404s without a dependency.
 - **Canonical and hreflang links are omitted** until `SITE.url` is set, rather than pointing to a guessed domain.

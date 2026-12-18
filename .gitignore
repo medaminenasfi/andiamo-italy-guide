@@ -46,3 +46,6 @@ Thumbs.db
 # Playwright
 /test-results
 /playwright-report
+
+# Built from content/ by scripts/build-content.mjs
+/src/generated

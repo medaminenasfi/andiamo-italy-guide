@@ -2,13 +2,15 @@ import { inject, Injectable } from '@angular/core';
 import { ActivatedRouteSnapshot, RouterStateSnapshot, TitleStrategy } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
 import { SITE } from '../config/site.config';
+import { ContentPage } from '../models/content';
+import { LANGUAGES } from '../models/language';
 import { LanguageService } from '../services/language.service';
 import { SeoService } from '../services/seo.service';
 import { stripLocale } from './locale-path';
 
 /**
- * Route `title` holds a translation scope such as `pages.parcours`.
- * Its `title` and `description` entries feed the document title and the meta tags.
+ * Document title and meta tags. They come from the resolved content page when there is one;
+ * otherwise the route `title` holds a translation scope such as `pages.budget`.
  */
 @Injectable({ providedIn: 'root' })
 export class PageTitleStrategy extends TitleStrategy {
@@ -17,18 +19,32 @@ export class PageTitleStrategy extends TitleStrategy {
   private readonly seo = inject(SeoService);
 
   override updateTitle(snapshot: RouterStateSnapshot): void {
+    const { data } = deepest(snapshot.root);
+    const content = data['content'] as ContentPage | undefined;
     const scope = this.buildTitle(snapshot);
-    if (!scope) {
+    const text = content ?? (scope ? this.translated(scope) : null);
+    if (!text) {
       return;
     }
-    const years = { year: SITE.targetYear };
+    const language = this.language.language();
+    // A French body under an Arabic or English URL is a duplicate until it is translated.
+    const translated = !content || content.bodyLanguage === language;
     this.seo.update({
-      title: `${this.transloco.translate(`${scope}.title`, years)} | ${SITE.name}`,
-      description: this.transloco.translate(`${scope}.description`, years),
-      language: this.language.language(),
+      title: `${text.title} | ${SITE.name}`,
+      description: text.description,
+      language,
       path: stripLocale(snapshot.url),
-      indexable: deepest(snapshot.root).data['noindex'] !== true,
+      alternates: content ? (translated ? [language] : []) : LANGUAGES,
+      indexable: translated && data['noindex'] !== true,
     });
+  }
+
+  private translated(scope: string): { title: string; description: string } {
+    const years = { year: SITE.targetYear };
+    return {
+      title: this.transloco.translate(`${scope}.title`, years),
+      description: this.transloco.translate(`${scope}.description`, years),
+    };
   }
 }
 

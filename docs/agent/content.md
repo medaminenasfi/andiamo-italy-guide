@@ -1,32 +1,35 @@
 # Content and data
 
-Status: only `content/source/` exists. The rest is the agreed plan (Phases 2–5); update this file once built.
-
 ## Locations
 
-- Source guide: `content/source/guide-etudes-italie-tunisie.md` (read by section, not whole)
-- Pages: `content/{fr,ar,en}/*.md`
-- Data: `data/*.json`: programs, universities, deadlines, checklists, guarantor-profiles, glossary, costs, cities, faq, links
-- Gaps: `docs/TODO-CONTENT.md`
+- Source guide: `content/source/guide-etudes-italie-tunisie.md` (read by section; `docs/` copy is outdated)
+- Pages: `content/{fr,ar,en}/**/*.md`; path = URL; French required
+- Compiler: `scripts/build-content.mjs` → `src/generated/` (never edit); types: `src/app/core/models/content.ts`
+- Runs before start, build, test, lint. After editing Markdown during `npm start`: `npm run content`
+- Data (Phases 3–5, not built): `data/*.json`
 
-## Page front matter
+## Front matter
 
-- `title`, `description`, `lastVerified`, `status`, `sources[]`, `reviewed` (false = show "traduction non relue")
+- All languages: title, description, period?, where?, cost?, delay?
+- French only: order? (position in section), status, lastVerified? (required if official), sources? (`- Label | https url`)
+- ar/en without body: French body + notice + noindex
 
-## JSON fields (`?` = optional)
+## Markdown extras
+
+- `{officiel}` `{verifier}` `{temoignage}`: inline badges
+- `*term*`: Italian only; `##` and `###` only; no raw HTML; internal links `/path`
+- `> [!NOTE|TIP|WARNING|CAUTION] Title`: callout (title required)
+- `> [!DOCUMENTS]` + `> - Titre | statut | forme | détail`: document cards
+
+## JSON fields, planned (`?` = optional)
 
 - Program: id, university, name, degree (licence|master), language (it|en), field, city, region, applicationFee?, deadlines[{label, date}], testsRequired[], officialUrl, lastVerified, status
 - ChecklistItem: id, group, label, details?, required, status
-- Deadline: id, label, date, type, sourceUrl?, status
-- GlossaryEntry: it, fr, ar, en?, category
+- Deadline: id, label, date, type, sourceUrl?, status; GlossaryEntry: it, fr, ar, en?, category
 - CostEntry: city, category, min, max, currency (EUR), note?, lastVerified
-- Dated facts also carry `academicYear`
-- Samples: `sample: true` + `status: unverified`, shown with "Exemple" badge
+- Dated facts: `academicYear`. Samples: `sample: true`, unverified, "Exemple" badge
 
 ## Verification
 
-- `status`: official | unverified | testimony
-- ✅ → official; 🔍 → unverified; no mark → testimony
-- `lastVerified` of ✅ facts: 2026-11-25 (official checklist date), not the guide's edit date
-- Researched data (programs, cities, costs): official sites only, with URL and date, then user review
-- Credit the community guide of section 8.5; omit the link labelled "concurrent"
+- ✅ → official; 🔍 → unverified; no mark → testimony. `lastVerified` of ✅ facts: 2026-11-25
+- Researched data: official sites only, URL + date, then user review

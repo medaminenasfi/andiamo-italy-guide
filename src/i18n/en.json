@@ -33,6 +33,30 @@
       "before": "Declaration of value, Universitaly, guarantor, visa file: each step with its documents.",
       "find": "Filter programs by language, field, city and application fee.",
       "after": "Residence permit, tax code, housing, bank: your first weeks without the panic."
+    },
+    "dates": {
+      "title": "Dates to keep in mind",
+      "note": "Dates for {{year}} are not known yet. Those for {{rules}} give you an idea.",
+      "september": {
+        "when": "September",
+        "what": "Start translations and look for a declaration of value appointment"
+      },
+      "january": {
+        "when": "January to February",
+        "what": "Many applications and CISIA test sessions open"
+      },
+      "appointment": {
+        "when": "30 November 2026",
+        "what": "Last visa appointment for 2026/27"
+      },
+      "enrolment": {
+        "when": "31 January 2027",
+        "what": "Universitaly enrolment required for 2026/27"
+      }
+    },
+    "steps": {
+      "title": "The 8 steps before you leave",
+      "all": "See all the steps"
     }
   },
   "comingSoon": {
@@ -43,6 +67,40 @@
   "notFound": {
     "text": "The address may be wrong, or the page has moved.",
     "back": "Back to home"
+  },
+  "badges": {
+    "official": "Official {{year}}",
+    "unverified": "To verify",
+    "testimony": "Student account"
+  },
+  "content": {
+    "period": "When",
+    "where": "Where",
+    "cost": "Cost",
+    "delay": "Waiting time",
+    "facts": "At a glance",
+    "toc": "On this page",
+    "lastVerified": "Last checked: {{date}}",
+    "neverVerified": "Not yet checked against an official source",
+    "sources": "Official links",
+    "confirm": "{{rules}} rules, to be confirmed for {{year}} before you act.",
+    "notTranslated": "This content is not translated yet. It is shown in French.",
+    "previous": "Previous",
+    "next": "Next",
+    "pagination": "Next and previous pages",
+    "step": "Step {{number}}"
+  },
+  "legend": {
+    "title": "What the badges mean",
+    "official": "From an Embassy or Almaviva document.",
+    "unverified": "Confirm this before you act.",
+    "testimony": "Students’ experience, not an official rule."
+  },
+  "parcoursIndex": {
+    "steps": "The 8 steps"
+  },
+  "arrivalIndex": {
+    "topics": "What you need to do"
   },
   "pages": {
     "home": {

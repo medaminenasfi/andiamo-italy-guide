@@ -1,0 +1,29 @@
+@for (block of blocks(); track $index) {
+  @switch (block.type) {
+    @case ('heading') {
+      @if (block.level === 2) {
+        <h2 class="mt-10 text-2xl first:mt-0" [id]="block.id" [appRichHtml]="block.html"></h2>
+      } @else {
+        <h3 class="mt-8 text-xl" [id]="block.id" [appRichHtml]="block.html"></h3>
+      }
+    }
+    @case ('html') {
+      <div class="rich-text mt-4 first:mt-0" [appRichHtml]="block.html"></div>
+    }
+    @case ('table') {
+      <app-responsive-table class="mt-5 block" [table]="block" />
+    }
+    @case ('documents') {
+      <app-document-cards class="mt-5 block" [items]="block.items" />
+    }
+    @case ('callout') {
+      <div role="note" [class]="'callout callout-' + block.kind">
+        <app-icon [name]="icons[block.kind]" class="callout-icon" />
+        <div class="min-w-0">
+          <p class="font-semibold">{{ block.title }}</p>
+          <app-content-blocks class="mt-1 block" [blocks]="block.blocks" />
+        </div>
+      </div>
+    }
+  }
+}

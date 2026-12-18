@@ -1,7 +1,7 @@
 import { DOCUMENT, inject, Injectable } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { SITE } from '../config/site.config';
-import { DEFAULT_LANGUAGE, Language, LANGUAGE_INFO, LANGUAGES } from '../models/language';
+import { DEFAULT_LANGUAGE, Language, LANGUAGE_INFO } from '../models/language';
 import { localePath } from '../routing/locale-path';
 
 export interface SeoTags {
@@ -10,6 +10,8 @@ export interface SeoTags {
   readonly language: Language;
   /** Page path without language prefix. */
   readonly path: string;
+  /** Languages in which this page really exists. */
+  readonly alternates: readonly Language[];
   readonly indexable: boolean;
 }
 
@@ -43,8 +45,10 @@ export class SeoService {
     const url = (language: Language) => SITE.url + localePath(tags.path, language);
     this.meta.updateTag({ property: 'og:url', content: url(tags.language) });
     this.addLink('canonical', url(tags.language));
-    LANGUAGES.forEach((language) => this.addLink('alternate', url(language), language));
-    this.addLink('alternate', url(DEFAULT_LANGUAGE), 'x-default');
+    tags.alternates.forEach((language) => this.addLink('alternate', url(language), language));
+    if (tags.alternates.includes(DEFAULT_LANGUAGE)) {
+      this.addLink('alternate', url(DEFAULT_LANGUAGE), 'x-default');
+    }
   }
 
   private addLink(rel: string, href: string, hreflang?: string): void {

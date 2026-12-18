@@ -4,6 +4,7 @@
 
 - Surfaces: canvas, surface, sunken, primary-tint
 - Text: ink, ink-soft, primary-strong, on-primary
+- Status: official, unverified, testimony, danger (+ `-tint`)
 - Lines and accents: line, control, primary, accent (decorative only, not text)
 - Sizes: `touch` (44px), `rounded-control`, `rounded-card`, `max-w-page`
 - Classes: `page` (container), `button-primary`, `icon-button`, `drawer`
@@ -16,13 +17,16 @@
 - `app-theme-toggle`: light/dark
 - `app-back-to-top`: appears after one screen
 - `localePath` pipe: adds language prefix to links
-- Phase 2, to build: status badge, callout, step card, document card, responsive table, TOC
+- `app-status-badge`, `app-badge-legend`: verification status
+- `content/`: page-header, page-facts, content-body, content-blocks, responsive-table, document-cards, table-of-contents, step-card, step-timeline, verification-note, page-navigation
+- `appRichHtml`: compiled HTML only; localizes internal links
 
 ## Adding a page
 
 - Id + menu group: `src/app/core/routing/pages.ts`
 - Route: `src/app/app.routes.ts`; replace `comingSoon(id)`, drop `noindex`
 - Text: `pages.<id>.title` and `.description` (also used for SEO)
+- Guide page: only add `content/fr/<path>.md`; route and menu title exist
 
 ## Rules
 

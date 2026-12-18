@@ -1,0 +1,41 @@
+<table
+  role="table"
+  class="block w-full text-start md:table md:overflow-hidden md:rounded-card md:bg-surface"
+>
+  <thead role="rowgroup" class="sr-only md:not-sr-only md:table-header-group">
+    <tr role="row" class="md:bg-sunken">
+      @for (cell of table().head; track $index) {
+        <th
+          role="columnheader"
+          scope="col"
+          class="px-4 py-3 text-start text-sm font-semibold"
+          [appRichHtml]="cell"
+        ></th>
+      }
+    </tr>
+  </thead>
+  <tbody role="rowgroup" class="block space-y-3 md:table-row-group">
+    @for (row of table().rows; track $index) {
+      <tr
+        role="row"
+        class="block rounded-card border border-line bg-surface p-4 md:table-row md:border-0 md:border-t md:p-0"
+      >
+        @for (cell of row; track $index) {
+          <td
+            role="cell"
+            class="block align-top not-first:mt-2 md:table-cell md:px-4 md:py-3 md:not-first:mt-0"
+          >
+            @if ($index > 0) {
+              <span
+                aria-hidden="true"
+                class="block text-sm text-ink-soft md:hidden"
+                [appRichHtml]="table().head[$index]"
+              ></span>
+            }
+            <span class="rich-text" [appRichHtml]="cell"></span>
+          </td>
+        }
+      </tr>
+    }
+  </tbody>
+</table>

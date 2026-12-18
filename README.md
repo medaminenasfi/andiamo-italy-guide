@@ -30,6 +30,7 @@ npm run format
 | Path                   | Content                                                  |
 | ---------------------- | -------------------------------------------------------- |
 | `content/source/`      | Source guide: the only source of truth for procedures    |
+| `content/{fr,ar,en}/`  | Guide pages in Markdown, compiled by `npm run content`   |
 | `src/i18n/`            | Interface text, one file per language with the same keys |
 | `src/styles.css`       | Design tokens, light and dark themes                     |
 | `src/app/core/`        | Configuration, routing and services                      |
